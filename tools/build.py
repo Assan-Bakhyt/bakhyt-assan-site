@@ -23,6 +23,7 @@ PAGES = ["index", "education", "portfolio", "life", "plans", "contact"]
 EMAIL = "asanbahit@gmail.com"
 LINKEDIN = "https://www.linkedin.com/in/bakhyt-assan/"
 GITHUB = "https://github.com/Assan-Bakhyt"
+TELEGRAM = "https://t.me/Sandew"      # public username, published at the student's request (2026-12-06)
 CSS = ["fonts", "tokens", "base", "layout", "components"]
 # JS feature modules per page (progressive enhancement, all loaded with defer)
 JS = {
@@ -37,13 +38,17 @@ def e(text):
 
 
 # Technologies the student really used (see the "stack" lines in content/*.json).
-# Icons: Simple Icons, CC0 (LICENSES.md). Shown faintly behind the page, decorative only.
+# Icons: Simple Icons (CC0) redrawn on a 32x32 pixel grid by tools/icon2pixel.py
+# (LICENSES.md). Shown faintly behind the page and always gently moving; decorative only.
 TECH = ["python", "django", "fastapi", "react", "streamlit", "pandas",
         "numpy", "sqlite", "html5", "jinja", "git", "github"]
 
 # Loaded in <head> WITHOUT defer on purpose: it sets data-theme before the page is
 # painted, so a visitor who chose the light theme never sees a dark flash (FR-15).
 THEME_JS = "feature-theme"
+# Same reason: data-motion="paused" must be set before the background starts moving (FR-16).
+MOTION_JS = "feature-motion"
+HEAD_JS = [THEME_JS, MOTION_JS]
 
 
 def tech_sky():
@@ -58,6 +63,17 @@ def theme_button(c, prefix="../"):
             f'data-to-light="{e(t["toLight"])}" data-to-dark="{e(t["toDark"])}" aria-label="{e(t["toLight"])}">'
             f'<img class="sprite theme-toggle__sun" src="{prefix}assets/sprites/sun.svg" alt="" width="22" height="22">'
             f'<img class="sprite theme-toggle__moon" src="{prefix}assets/sprites/moon.svg" alt="" width="22" height="22">'
+            f'</button>')
+
+
+def motion_button(c, prefix="../"):
+    """Pause / play for the always-moving background (WCAG 2.2.2). Hidden without JS;
+    reduced-motion in the system settings stops all motion anyway."""
+    m = c["ui"]["motion"]
+    return (f'<button class="theme-toggle motion-toggle" type="button" data-motion-toggle hidden '
+            f'data-pause="{e(m["pause"])}" data-play="{e(m["play"])}" aria-label="{e(m["pause"])}">'
+            f'<img class="sprite motion-toggle__pause" src="{prefix}assets/sprites/pause.svg" alt="" width="22" height="22">'
+            f'<img class="sprite motion-toggle__play" src="{prefix}assets/sprites/play.svg" alt="" width="22" height="22">'
             f'</button>')
 
 
@@ -76,7 +92,7 @@ def head(c, page, title, description, prefix="../"):
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{prefix}{l}/{page}.html">' for l in LANGS)
     css = "\n".join(f'<link rel="stylesheet" href="{prefix}assets/css/{n}.css">' for n in CSS)
-    js = f'<script src="{prefix}assets/js/{THEME_JS}.js"></script>\n' + "\n".join(
+    js = "".join(f'<script src="{prefix}assets/js/{n}.js"></script>\n' for n in HEAD_JS) + "\n".join(
         f'<script src="{prefix}assets/js/{n}.js" defer></script>' for n in JS.get(page, ["feature-toasts"]))
     return f"""<!DOCTYPE html>
 <html lang="{c['lang']}">
@@ -115,6 +131,7 @@ def header(c, page):
   <div class="hud__bar">
     <a class="hud__home" href="index.html">{sprite('avatar', 2)}<span>{e(c['index']['h1'])}</span></a>
     <div class="hud__tools">
+      {motion_button(c)}
       {theme_button(c)}
       <ul class="lang-switch" aria-label="{e(ui['langLabel'])}">
       {nl.join(langs)}
@@ -223,8 +240,8 @@ def body_education(c):
     items = []
     for i, lv in enumerate(p["levels"], 1):
         if lv.get("logo"):   # the university's own logo on a white tile (LICENSES.md), name is in the h2
-            icon = (f'<img class="level__sprite level__logo" src="../assets/img/{lv["logo"]}.png" '
-                    f'alt="" width="80" height="80" aria-hidden="true">')
+            icon = (f'<img class="sprite level__sprite level__logo" src="../assets/icons/{lv["logo"]}.svg" '
+                    f'alt="" width="75" height="57" aria-hidden="true">')
         else:
             icon = sprite(lv['sprite'], 5, cls='level__sprite')
         items.append(f"""<li class="level level--{lv['kind']}" data-achievement="{e(lv['name'])}">
@@ -379,6 +396,7 @@ def body_contact(c):
         <li><span class="links__label">{e(p['emailLabel'])}</span> <a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><span class="links__label">{e(p['linkedinLabel'])}</span> <a href="{LINKEDIN}" rel="noopener noreferrer">linkedin.com/in/bakhyt-assan</a></li>
         <li><span class="links__label">{e(p['githubLabel'])}</span> <a href="{GITHUB}" rel="noopener noreferrer">github.com/Assan-Bakhyt</a></li>
+        <li><span class="links__label">{e(p['telegramLabel'])}</span> <a href="{TELEGRAM}" rel="noopener noreferrer">@Sandew</a></li>
       </ul>
     </section>
 
@@ -427,6 +445,7 @@ def root_index():
 <link rel="icon" href="assets/sprites/star.svg" type="image/svg+xml">
 {css}
 <script src="assets/js/{THEME_JS}.js"></script>
+<script src="assets/js/{MOTION_JS}.js"></script>
 <script src="assets/js/feature-start-menu.js" defer></script>
 </head>
 <body class="page-start">
@@ -463,6 +482,7 @@ def not_found():
 <link rel="icon" href="/assets/sprites/star.svg" type="image/svg+xml">
 {css}
 <script src="/assets/js/{THEME_JS}.js"></script>
+<script src="/assets/js/{MOTION_JS}.js"></script>
 </head>
 <body class="page-404">
 <main id="main" class="screen screen--start">

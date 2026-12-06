@@ -58,6 +58,9 @@
 .theme-toggle:hover { background: var(--panel-raised); }
 :root[data-theme="light"] .theme-toggle__sun,
 :root:not([data-theme="light"]) .theme-toggle__moon { display: none; }
+/* Motion switch (FR-16): pause icon while things move, play icon when paused. */
+:root[data-motion="paused"] .motion-toggle__pause,
+:root:not([data-motion="paused"]) .motion-toggle__play { display: none; }
 
 .lang-switch a {
   display: block;
@@ -141,7 +144,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .tech-sky__icon { opacity: 0.08; }     /* behind running text on narrow screens: quieter */
+  .tech-sky__icon { opacity: 0.08; --size: 64px; }  /* behind running text on phones: quieter */
 }
 
 /* ---------- Screens ---------- */
@@ -204,32 +207,35 @@
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: var(--size, 48px);
-  height: var(--size, 48px);
+  width: var(--size, 64px);          /* 32-pixel grid shown x2 (or x3): whole pixels */
+  height: var(--size, 64px);
   background: var(--ink-dim);
-  opacity: 0.14;
+  opacity: 0.16;
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
-  animation: sky-in 1.2s steps(6) 1 both;    /* fades in once, then still (WCAG 2.2.2) */
+  /* Always moving (student's choice, FR-16): up and down every 2 s in 4 hard steps,
+   * each icon out of phase. The pause button and reduced-motion stop it (WCAG 2.2.2). */
+  animation: bob 2s steps(4, jump-none) var(--delay, 0s) infinite;
 }
 
-@keyframes sky-in {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
-/* One rule per icon: which file, where, how big. Spread around the edges of the screen. */
-.tech--python    { --icon: url("../icons/tech/python.svg");    --x: 5%;  --y: 24%; --size: 56px; }
-.tech--django    { --icon: url("../icons/tech/django.svg");    --x: 89%; --y: 10%; }
-.tech--fastapi   { --icon: url("../icons/tech/fastapi.svg");   --x: 15%; --y: 72%; --size: 44px; }
-.tech--react     { --icon: url("../icons/tech/react.svg");     --x: 80%; --y: 58%; --size: 60px; }
-.tech--streamlit { --icon: url("../icons/tech/streamlit.svg"); --x: 93%; --y: 36%; --size: 44px; }
-.tech--pandas    { --icon: url("../icons/tech/pandas.svg");    --x: 3%;  --y: 44%; }
-.tech--numpy     { --icon: url("../icons/tech/numpy.svg");     --x: 62%; --y: 88%; --size: 44px; }
-.tech--sqlite    { --icon: url("../icons/tech/sqlite.svg");    --x: 24%; --y: 30%; --size: 52px; }
-.tech--html5     { --icon: url("../icons/tech/html5.svg");     --x: 88%; --y: 82%; }
-.tech--jinja     { --icon: url("../icons/tech/jinja.svg");     --x: 7%;  --y: 90%; --size: 44px; }
-.tech--git       { --icon: url("../icons/tech/git.svg");       --x: 50%; --y: 4%;  --size: 40px; }
-.tech--github    { --icon: url("../icons/tech/github.svg");    --x: 72%; --y: 24%; --size: 40px; }
+/* One rule per icon: which file, where, how big, phase. Spread around the edges of the screen. */
+.tech--python    { --icon: url("../icons/tech-python.svg");    --x: 5%;  --y: 24%; --size: 96px; --delay: -0.2s; }
+.tech--django    { --icon: url("../icons/tech-django.svg");    --x: 89%; --y: 10%; --delay: -1.1s; }
+.tech--fastapi   { --icon: url("../icons/tech-fastapi.svg");   --x: 15%; --y: 72%; --delay: -0.6s; }
+.tech--react     { --icon: url("../icons/tech-react.svg");     --x: 80%; --y: 58%; --size: 96px; --delay: -1.5s; }
+.tech--streamlit { --icon: url("../icons/tech-streamlit.svg"); --x: 93%; --y: 36%; --delay: -0.4s; }
+.tech--pandas    { --icon: url("../icons/tech-pandas.svg");    --x: 3%;  --y: 46%; --delay: -1.8s; }
+.tech--numpy     { --icon: url("../icons/tech-numpy.svg");     --x: 62%; --y: 88%; --delay: -0.9s; }
+.tech--sqlite    { --icon: url("../icons/tech-sqlite.svg");    --x: 24%; --y: 30%; --delay: -1.3s; }
+.tech--html5     { --icon: url("../icons/tech-html5.svg");     --x: 88%; --y: 80%; --delay: -0.1s; }
+.tech--jinja     { --icon: url("../icons/tech-jinja.svg");     --x: 7%;  --y: 88%; --delay: -1.6s; }
+.tech--git       { --icon: url("../icons/tech-git.svg");       --x: 50%; --y: 4%;  --size: 32px; --delay: -0.7s; }
+.tech--github    { --icon: url("../icons/tech-github.svg");    --x: 72%; --y: 24%; --delay: -1.2s; }
 
 /* ---------- Footer with a pixel steppe horizon ---------- */
 .footer {

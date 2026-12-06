@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <script src="../assets/js/feature-theme.js"></script>
+<script src="../assets/js/feature-motion.js"></script>
 <script src="../assets/js/feature-contact-form.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
@@ -25,6 +26,7 @@
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Bakhyt Assan</span></a>
     <div class="hud__tools">
+      <button class="theme-toggle motion-toggle" type="button" data-motion-toggle hidden data-pause="Pause animation" data-play="Play animation" aria-label="Pause animation"><img class="sprite motion-toggle__pause" src="../assets/sprites/pause.svg" alt="" width="22" height="22"><img class="sprite motion-toggle__play" src="../assets/sprites/play.svg" alt="" width="22" height="22"></button>
       <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
       <ul class="lang-switch" aria-label="Language">
       <li><a href="../kk/contact.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
@@ -56,6 +58,7 @@
         <li><span class="links__label">Email</span> <a href="mailto:asanbahit@gmail.com">asanbahit@gmail.com</a></li>
         <li><span class="links__label">LinkedIn</span> <a href="https://www.linkedin.com/in/bakhyt-assan/" rel="noopener noreferrer">linkedin.com/in/bakhyt-assan</a></li>
         <li><span class="links__label">GitHub</span> <a href="https://github.com/Assan-Bakhyt" rel="noopener noreferrer">github.com/Assan-Bakhyt</a></li>
+        <li><span class="links__label">Telegram</span> <a href="https://t.me/Sandew" rel="noopener noreferrer">@Sandew</a></li>
       </ul>
     </section>
 
@@ -75,7 +78,7 @@
 
   <section class="panel privacy" id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Privacy</h2>
-    <p>This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) is remembered only in your browser (localStorage) and is never sent anywhere.</p>
+    <p>This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) and the animation pause are remembered only in your browser (localStorage) and are never sent anywhere.</p>
   </section>
 </main>
 <footer class="footer">

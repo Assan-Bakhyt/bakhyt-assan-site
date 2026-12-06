@@ -27,12 +27,35 @@
       btn.title = btn.getAttribute('aria-label');
     }
 
+    function apply(next) {
+      root.dataset.theme = next;
+      try { localStorage.setItem(KEY, next); } catch (e) { /* not saved, still switched */ }
+      label();
+    }
+
     btn.hidden = false;
     label();
     btn.addEventListener('click', function () {
-      root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) { /* not saved, still switched */ }
-      label();
+      var next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'paused';
+      // Browsers without the View Transitions API (or visitors who asked for less motion)
+      // just switch at once.
+      if (!document.startViewTransition || still) { apply(next); return; }
+
+      // The new theme grows out of the button as a circle, in hard 12 steps (pixel feel),
+      // until it covers the farthest corner of the window.
+      var r = btn.getBoundingClientRect();
+      var x = r.left + r.width / 2;
+      var y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('is-theme-switch');           // base.css: turns off the page-change fade
+      var t = document.startViewTransition(function () { apply(next); });
+      t.ready.then(function () {
+        root.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 700, easing: 'steps(12, end)', pseudoElement: '::view-transition-new(root)' });
+      });
+      t.finished.finally(function () { root.classList.remove('is-theme-switch'); });
     });
   });
 })();

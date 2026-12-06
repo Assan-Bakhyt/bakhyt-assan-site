@@ -137,10 +137,8 @@
   color: var(--ink);
 }
 
-/* Two strokes = 4.8 s, then it rests (WCAG 2.2.2); it floats again on hover/focus. */
-.resume__sprite { animation: float var(--float-time) steps(6) 2 alternate; }
-.resume:hover .resume__sprite,
-.resume:focus-visible .resume__sprite { animation-iteration-count: infinite; }
+/* Always floats, up and down every 2 s (FR-16); the HUD pause button stops it (WCAG 2.2.2). */
+.resume__sprite { animation: float var(--float-time) steps(6) infinite alternate; }
 
 .resume__caption {
   font-family: var(--font-hud);
@@ -296,9 +294,10 @@
 }
 
 .level__sprite { position: relative; background: var(--bg-night); }
-/* KBTU logo: the university's navy on a white tile in both themes, pixel border like the panels. */
+/* KBTU logo redrawn on a pixel grid (site/assets/icons/src/kbtu.txt): the university's navy
+ * on a white tile in both themes, pixel border like the panels. */
 .level__logo {
-  padding: var(--s-1);
+  padding: 2px;
   background: #ffffff;
   box-shadow: 0 0 0 var(--px) var(--line);
 }

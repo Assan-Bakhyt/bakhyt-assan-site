@@ -109,6 +109,35 @@ dd { margin: 0; }
 
 [hidden] { display: none !important; }
 
+/* Pause button (FR-16, WCAG 2.2.2): <html data-motion="paused"> freezes every animation. */
+:root[data-motion="paused"] *,
+:root[data-motion="paused"] *::before,
+:root[data-motion="paused"] *::after { animation-play-state: paused !important; }
+
+/* Smooth change between pages (FR-16): the old screen fades out and the new one rises in,
+ * in hard steps like a game. The HUD and the background sky stay in place.
+ * Browsers without cross-document View Transitions simply open the page as before. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html { scroll-behavior: smooth; }
+}
+.hud { view-transition-name: hud; }
+.tech-sky { view-transition-name: sky; }
+::view-transition-old(root) { animation: page-out 0.2s steps(4, end) both; }
+::view-transition-new(root) { animation: page-in 0.3s steps(6, end) both; }
+
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* Theme switch (FR-15): feature-theme.js grows the new theme as a circle from the button,
+ * so here the default fade is turned off and the whole page is one picture. */
+html.is-theme-switch .hud,
+html.is-theme-switch .tech-sky { view-transition-name: none; }
+html.is-theme-switch::view-transition-old(root),
+html.is-theme-switch::view-transition-new(root),
+:root[data-motion="paused"]::view-transition-old(root),
+:root[data-motion="paused"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
 /* Reduced motion: everything static (AC-15). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

@@ -55,7 +55,7 @@
   --backdrop: rgba(4, 6, 26, 0.8);  /* behind the resume dialog */
 
   /* Motion: stepped, game-like */
-  --float-time: 2.4s;
+  --float-time: 1s;          /* one way; up and down = 2 s (FR-16) */
 }
 
 /* Light theme (FR-15): "daytime" palette, set by feature-theme.js as <html data-theme="light">.
