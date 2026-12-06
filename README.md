@@ -67,6 +67,11 @@ python tests/run_tests.py --base https://<live-url>            # same tests on t
 5. Verify on the live URL (all languages, form, 404, phone) and record it in
    `docs/launch.md`; tag the release: `git tag -a v1.0 -m "TSIS #01 release" && git push --tags`.
 
+**Updating the live site:** run `python3 tools/build.py` (it stamps every CSS/JS/image
+link with `?v=<hash>`, DEF-08), make a new zip of the contents of `site/`, delete
+everything in `htdocs` (old files would stay there otherwise), upload and extract the
+new zip. Visitors then get the new CSS at once, without clearing their cache.
+
 If the HTTPS redirect in `.htaccess` loops before the certificate is active,
 comment out the three `Rewrite` lines, finish SSL, then enable them again.
 

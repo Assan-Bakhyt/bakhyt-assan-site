@@ -1,8 +1,8 @@
-# Automated test results — 2026-12-06 21:38 (Asia/Almaty)
+# Automated test results — 2026-12-06 21:55 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
-**25 passed · 0 failed · 3 skipped**
+**26 passed · 0 failed · 3 skipped**
 
 | Test | Title | Covers | Result | Note |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-29 | Theme: follows the system, the switch toggles it, the choice is kept on other pages | AC-18, FR-15 | PASS |  |
 | TC-30 | Motion: background icons and resume keep moving after 2.5 s; reduced motion stops them | AC-19, FR-16 | PASS |  |
 | TC-31 | Menu drawer: sections, languages and theme hidden until MENU; focus, Esc, backdrop, inert page | AC-20, FR-17 | PASS |  |
+| TC-32 | Re-upload safe: every link to our CSS, JS and images carries ?v=<hash> of the current file | DEF-08, NFR-07 | PASS |  |
 | TC-22 | Browsers: title screen and resume dialog work in Firefox and WebKit | NFR-02, browsers | PASS |  |
 | TC-23 | Live: http:// redirects to https:// (301) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |
 | TC-25 | Live: unknown URL answers 404 with the GAME OVER page | AC-16, FR-14 | SKIP | live-only: run with --base https://<live-url> |

@@ -36,7 +36,7 @@ Every acceptance criterion has at least one executed test. Evidence:
 | NFR-04 Privacy | TC-07, TC-11, TC-12, TC-19, `privacy_scan.py` 0 HIGH | Pass |
 | NFR-05 Security | TC-19, `docs/security.md`, TC-23 (HTTPS live), TC-28 (headers live) | Pass · live pending |
 | NFR-06 Performance | TC-26 (Lighthouse, live) | Pending deployment |
-| NFR-07 Maintainability | TC-18, `html-validate` 0 errors, `check_i18n.py` 0 errors | Pass |
+| NFR-07 Maintainability | TC-18, TC-32, `html-validate` 0 errors, `check_i18n.py` 0 errors | Pass |
 | NFR-08 Localisation | `check_i18n.py`, TC-24 (live Kazakh letters) | Pass · live pending |
 
 ## Signature features

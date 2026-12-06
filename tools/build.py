@@ -11,7 +11,9 @@ script only holds the page structure, so every language gets identical HTML.
 Edit the JSON (or this file), then rebuild. Do not edit the generated HTML by hand.
 Standard library only.
 """
+import hashlib
 import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -505,8 +507,28 @@ def not_found():
 """
 
 
+ASSET_REF = re.compile(r'(src|href)="((?:\.\./|/)?assets/[^"?#]+)"')
+
+
+def versioned(page_path, html):
+    """DEF-08: add ?v=<content hash> to every link to our own CSS, JS and images.
+
+    The host lets browsers keep CSS for a day and images for a week (.htaccess). After a
+    re-upload a returning visitor would get new HTML with old CSS. When a file changes, its
+    hash changes, so the browser sees a new address and downloads it; unchanged files stay cached.
+    """
+    def add_hash(m):
+        ref = m.group(2)
+        file = SITE / ref.lstrip("/") if ref.startswith("/") else (page_path.parent / ref).resolve()
+        digest = hashlib.md5(file.read_bytes()).hexdigest()[:8]   # a fingerprint, not security
+        return f'{m.group(1)}="{ref}?v={digest}"'
+    return ASSET_REF.sub(add_hash, html)
+
+
 def write(path, html):
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".html":
+        html = versioned(path, html)
     path.write_text(html, encoding="utf-8", newline="\n")
 
 

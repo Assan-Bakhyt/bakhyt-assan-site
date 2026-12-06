@@ -1,8 +1,8 @@
 # AI evidence log — TSIS #01
 
-Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
+Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02; AI-10 on the deployed site) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 9 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 10 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -762,6 +762,56 @@ Screenshots (ru 1366 light open/closed, ru 360 light, kk 360 dark open, ru pages
 sprite sheet); `run_tests.py --axe` 25 passed, 0 failed, 3 skipped (live-only); axe with
 the drawer open, both themes, 1280 and 360 px: 0 violations; privacy 0 HIGH; i18n 0 errors;
 html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-10 · debugging (site looked broken after the upload to InfinityFree)
+
+- **Date/time:** 2026-12-06, ~21:50 – 22:10 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the student's screenshot of the deployed Kazakh home page; the upload
+  method (zip uploaded and extracted with the InfinityFree File Manager).
+
+### Exact prompts (verbatim)
+
+```text
+почему зип архив для релиза будто бы сломан и сайт выглядит сломанным когда импортировал в infinityfree
+```
+
+```text
+заливал архивом через File Manager с распаковкой
+```
+
+### Response summary
+
+1. Ruled out the archive: zip test OK, 135 files identical to `site/`, no backslashes,
+   files at the top level, every link matches a file name with the exact letter case.
+2. Ruled out the CSP: served `site/` with the `.htaccess` headers; no blocked file.
+3. The screenshot showed new HTML (MENU markup) with old CSS (square pixel stars, no drawer
+   styles) → browser cache. Reproduced with a two-step simulation (old site, then new site at
+   the same address, with the cache times from `.htaccess`).
+4. Fix (DEF-08): `build.py` adds `?v=<content hash>` to every link from HTML to our CSS, JS
+   and images; `.htaccess` makes browsers re-check HTML (`no-cache`) and keeps SVG for one
+   day (files linked from CSS cannot carry a hash). New TC-32 checks every link.
+
+### Problems found
+
+- The first simulation also served old HTML: Chromium cached the page on its own
+  (heuristic caching from `Last-Modified`). The same could happen on Apache, so HTML now
+  gets `Cache-Control: no-cache`.
+- Running a single test (`--only TC-32`) overwrites `docs/evidence/test-results.md`; the
+  full suite was run again afterwards.
+
+### Verification
+
+Simulation: "BROKEN (old cached CSS)" without the fix, "OK (new CSS)" with it. TC-32 fails
+when one version is removed and passes on the build. Full suite with axe: 26 passed,
+0 failed, 3 skipped (live-only). html-validate OK, privacy 0 HIGH, i18n 0 errors.
+Still to do on the host: re-upload and check the live site (TC-23, TC-25, TC-28).
 
 ### Student evaluation
 

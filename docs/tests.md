@@ -4,7 +4,7 @@
   Add `--base https://<live-url>` to run the same tests on the deployed site.
 - Environment (local): Windows 11, Python `http.server` serving `site/`;
   Chromium 151, Firefox 153, WebKit 26.5 (TC-22). Date: 2026-12-06.
-- Latest automated run: `docs/evidence/test-results.md` — **22 / 22 passed**.
+- Latest automated run: `docs/evidence/test-results.md` — **26 passed, 0 failed, 3 skipped (live-only)**.
 - Other automated checks: `docs/evidence/html-validate.txt`, `docs/evidence/i18n.txt`,
   `docs/evidence/privacy.txt`.
 - Viewport for "mobile" tests: 360 × 740.
@@ -16,7 +16,7 @@
 | Navigation | TC-06 |
 | Language switching | TC-01, TC-02, TC-03, `check_i18n.py` |
 | Responsive | TC-04, TC-17 |
-| Links | TC-18 |
+| Links | TC-18, TC-32 (re-upload safe asset links) |
 | Forms | TC-09, TC-10, TC-11 |
 | Accessibility | TC-05, TC-14, TC-15, TC-20, TC-21 (dark + light), TC-29, TC-31 |
 | Browsers | TC-22 (Firefox, WebKit) + all others in Chromium |
@@ -53,6 +53,7 @@
 | TC-30 | AC-19, FR-16 | `/ru/index.html`: wait 2.5 s, count running animations; open again with reduced motion | ≥ 13 animations still running, no pause button, no console errors; with reduced motion 0 animations | As expected | Pass |
 | TC-31 | AC-20, FR-17 | `/kk/plans.html` at 1280 and 360 px: check MENU; click it; Esc; open again, click the dimmed page | Sections and theme switch hidden at start, button says "Мәзір"; after the click `aria-expanded="true"`, focus on the current section, languages and theme switch visible, `main` inert, panel inside the screen; Esc closes and returns focus; click outside closes; no console errors | As expected (axe also run with the panel open: 0 violations) | Pass |
 | TC-29 | AC-18, FR-15 | System light; `/en/index.html`: open MENU; check theme, label; Enter on switch; open `/ru/contact.html` | Light at start, label "Switch to dark theme"; dark after Enter; still dark on the next page, label in Russian; no console errors | As expected | Pass |
+| TC-32 | DEF-08, NFR-07 | Read all 20 built pages; for every `src`/`href` to `assets/` compare `?v=` with the MD5 of the file | Every link carries `?v=` equal to the first 8 hex digits of the current file's hash | As expected (fails when a link has no version: checked by removing one) | Pass |
 | TC-22 | NFR-02, browsers | Firefox 153 and WebKit 26.5: open `/en/index.html`, open resume, Esc | Dialog opens, no JS errors | As expected | Pass |
 | TC-23 | NFR-05, deployed | Open `http://<live>/` | 301 to `https://<live>/`; valid certificate | — | Pending deployment |
 | TC-24 | NFR-08, deployed | Open `/kk/index.html` on the live site, screenshot | Kazakh letters ә ғ қ ң ө ұ ү һ і render in the site fonts | — | Pending deployment |

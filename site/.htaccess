@@ -23,12 +23,20 @@ AddType image/svg+xml .svg
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   # Only our own files may load. No inline scripts or styles exist on the site.
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'"
+  # DEF-08: pages are always re-checked with the server (a 304 answer if unchanged), so a
+  # re-upload shows at once; the files they link to carry ?v=<hash> (build.py).
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
 
+# Browser cache. HTML is never cached this way; links from HTML to CSS, JS and images carry
+# ?v=<content hash> (build.py, DEF-08), so a re-upload is picked up at once. Files that CSS
+# itself points to (stars, tech icons, fonts) have no hash, so SVG is kept for one day only.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType font/woff2 "access plus 1 month"
-  ExpiresByType image/svg+xml "access plus 1 week"
+  ExpiresByType image/svg+xml "access plus 1 day"
   ExpiresByType text/css "access plus 1 day"
   ExpiresByType application/javascript "access plus 1 day"
 </IfModule>

@@ -11,6 +11,8 @@ docs/evidence/test-results.md. Each test is tied to acceptance criteria (AC) in
 docs/requirements.md; see docs/tests.md and docs/traceability.md.
 """
 import argparse
+import hashlib
+import re
 import subprocess
 import sys
 import time
@@ -424,6 +426,22 @@ def tc31(ctx):
         p.wait_for_timeout(400)
         check(btn.get_attribute("aria-expanded") == "false", f"{width}: backdrop click did not close")
         check(not p.errors, f"{width}: console errors: {p.errors}")
+
+
+@test("TC-32", "Re-upload safe: every link to our CSS, JS and images carries ?v=<hash> of the current file", "DEF-08, NFR-07")
+def tc32(ctx):
+    site = ROOT / "site"
+    wrong = []
+    pages = sorted(site.rglob("*.html"))
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        for attr, ref, version in re.findall(r'(src|href)="((?:\.\./|/)?assets/[^"?#]+)(?:\?v=([0-9a-f]+))?"', html):
+            file = site / ref.lstrip("/") if ref.startswith("/") else (page.parent / ref).resolve()
+            expected = hashlib.md5(file.read_bytes()).hexdigest()[:8]
+            if version != expected:
+                wrong.append(f"{page.relative_to(site).as_posix()}: {ref} v={version or 'none'}")
+    check(len(pages) == 20, f"expected 20 pages, found {len(pages)}")
+    check(not wrong, f"{len(wrong)} links without the current version: {wrong[:5]}")
 
 
 @test("TC-22", "Browsers: title screen and resume dialog work in Firefox and WebKit", "NFR-02, browsers")
