@@ -11,7 +11,7 @@ courses, projects, certificates and the hackathon are not translated.
 | 3rd year | 3-курс | 3 курс | 3rd year |
 | Secondary school No. 12 | №12 жалпы білім беретін орта мектеп | Средняя общеобразовательная школа № 12 | Secondary school No. 12 |
 | Karaganda Region | Қарағанды облысы | Карагандинская область | Karaganda Region |
-| UNT / ENT | ҰБТ | ЕНТ | UNT (Unified National Testing) |
+| ENT | ҰБТ | ЕНТ | ENT (Unified National Testing); not "UNT" |
 | ENPF | БЖЗҚ | ЕНПФ | ENPF |
 | AI | ЖИ (жасанды интеллект) | ИИ | AI |
 | AI agent | ЖИ-агент | ИИ-агент | AI agent |

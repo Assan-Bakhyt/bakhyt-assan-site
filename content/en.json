@@ -207,7 +207,7 @@
       {
         "name": "OneStep",
         "kind": "Solo project",
-        "desc": "An education platform for school graduates preparing for the UNT (Unified National Testing), with gamification and an individual AI tutor.",
+        "desc": "An education platform for school graduates preparing for the ENT (Unified National Testing), with gamification and an individual AI tutor.",
         "role": "Founder and developer",
         "stack": "Python (FastAPI), React",
         "status": "In development"
@@ -323,7 +323,7 @@
         "status": "Active",
         "kind": "active",
         "name": "Build OneStep",
-        "text": "My education platform for UNT preparation is in development."
+        "text": "My education platform for ENT preparation is in development."
       },
       {
         "status": "Planned",

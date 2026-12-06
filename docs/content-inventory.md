@@ -16,7 +16,7 @@ student, never on the site · `omitted`: not used anywhere.
 |---|---|---|---|---|---|---|---|---|---|
 | C-01 | Name: Bakhyt Assan (EN) · Бахыт Асан (RU) · Бақыт Асан (KK) | all | ✎ | ✎ | ✎ | student | own | public | spelling confirmed by the student (AI-02) |
 | C-02 | One-line intro: 3rd-year Information Systems student at KBTU, aiming to grow into a QA engineer, confident in AI-assisted development | home | ✎ | ✎ | ✎ | student | own | public | modest wording, no "expert" |
-| C-03 | Personal photo | home | – | – | – | student | own (student's consent) | public | **file not received**; the build uses `site/assets/img/photo.jpg` automatically when it is added (EXIF removed first) |
+| C-03 | Personal photo | home | – | – | – | student | own (student's consent) | public | received 2026-12-06 (image made with Google Gemini); published only as the 48x48 pixel portrait `site/assets/img/photo.png` (tools/photo2pixel.py, no metadata); original kept out of git |
 | C-04 | Pixel avatar sprite (generic figure, no face) | home, start, HUD | – | – | – | original, drawn for this project | own | public | used while C-03 is missing |
 | C-05 | CV summary for the floating resume dialog (study, skills, projects, links) | home | ✎ | ✎ | ✎ | compiled from C-02, C-08 – C-30 | own | public | no phone, address, grades |
 
@@ -57,7 +57,7 @@ Teachers' names are not shown.
 |---|---|---|---|---|---|---|---|---|---|
 | C-21 | **Smart Campus Room Availability Checker** — checks which campus rooms are available; Software Engineering course project, solo full-stack, fall 2026, built with Bolt.new | inv | ✎ | ✎ | ✎ | student | own | public | course confirmed (AI-02) |
 | C-22 | **ReqCheck** — AI agents that check software requirements; built by a team at BCC-HUB x MNU FinTech Hackathon (Nov 2026); role: AI-agent architecture and QA; stack: Python, Jinja, HTML | inv, life | ✎ | ✎ | ✎ | student / team | team's own | public | teammates not named |
-| C-23 | **OneStep** — education platform for school graduates preparing for the UNT, with gamification and an individual AI tutor; solo founder; Python (FastAPI) + React; in development | inv, plans | ✎ | ✎ | ✎ | student | own | public | |
+| C-23 | **OneStep** — education platform for school graduates preparing for the ENT, with gamification and an individual AI tutor; solo founder; Python (FastAPI) + React; in development | inv, plans | ✎ | ✎ | ✎ | student | own | public | |
 | C-24 | **Gradecast** — predicts students' final grades from demographic, social and school data with regression models (UCI Student Performance dataset); team project; role: modelling lead (machine learning); Python, NumPy, pandas | inv | ✎ | ✎ | ✎ | student / team | team's own; dataset: UCI, CC BY 4.0 | public | role confirmed (AI-02) |
 | C-25 | **Quat Gym** — gym booking system: barcode entry, group classes with a waiting list, "flames" gamification, statistics, AI coach, installable PWA, EN/RU/KZ/中文; team project; role: security architecture and QA; Python, Django, SQLite | inv, plans | ✎ | ✎ | ✎ | student / team | team's own | public | stack confirmed: Django + SQLite (AI-02) |
 | C-26 | **Pension Fund Evaluator** — Streamlit app for a Kazakhstani saver choosing between ENPF and a private portfolio manager (real return, risk, M² vs ENPF); solo; Python | inv | ✎ | ✎ | ✎ | student | own | public | solo confirmed (AI-02) |
