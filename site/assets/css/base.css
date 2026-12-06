@@ -32,7 +32,8 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background: url("../sprites/stars-twinkle.svg") 0 0 / 192px 192px;
-  animation: twinkle 3s steps(2, jump-none) infinite;
+  /* WCAG 2.2.2: decorative motion stops by itself within 5 s (one 3 s cycle). */
+  animation: twinkle 3s steps(2, jump-none) 1;
 }
 
 @keyframes twinkle {

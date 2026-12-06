@@ -42,7 +42,7 @@
 .btn--small { font-size: 1.125rem; padding: var(--s-1) var(--s-3); }
 
 /* Blinking start cursor: 1 blink per second, hard steps. */
-.btn--start .btn__cursor { animation: blink 1s steps(1, end) infinite; }
+.btn--start .btn__cursor { animation: blink 1s steps(1, end) 5; }   /* 5 blinks, then still (WCAG 2.2.2) */
 
 @keyframes blink {
   50% { opacity: 0; }
@@ -116,8 +116,10 @@
   color: var(--ink);
 }
 
-.resume__sprite { animation: float var(--float-time) steps(6) infinite alternate; }
-.resume:hover .resume__sprite { animation-play-state: paused; }
+/* Two strokes = 4.8 s, then it rests (WCAG 2.2.2); it floats again on hover/focus. */
+.resume__sprite { animation: float var(--float-time) steps(6) 2 alternate; }
+.resume:hover .resume__sprite,
+.resume:focus-visible .resume__sprite { animation-iteration-count: infinite; }
 
 .resume__caption {
   font-family: var(--font-hud);
@@ -191,7 +193,11 @@
   background: transparent;
   cursor: crosshair;
   animation: wander 7s steps(14) var(--delay, 0s) infinite alternate;
+  animation-play-state: paused;   /* bugs only move while the visitor plays in the QA zone */
 }
+
+.qa-zone:hover .bug,
+.qa-zone:focus-within .bug { animation-play-state: running; }
 
 .bug img { display: block; image-rendering: pixelated; }
 
@@ -421,7 +427,7 @@
 .start-menu a:hover,
 .start-menu a:focus-visible { color: var(--gold); outline: none; box-shadow: inset 0 0 0 var(--px) var(--gold); }
 .start-menu a:hover::before,
-.start-menu a:focus-visible::before { visibility: visible; animation: blink 1s steps(1, end) infinite; }
+.start-menu a:focus-visible::before { visibility: visible; animation: blink 1s steps(1, end) 5; }
 
 .start-menu a { text-transform: uppercase; }
 .start-menu:not(:hover):not(:focus-within) li:first-child a::before { visibility: visible; }
