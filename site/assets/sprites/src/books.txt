@@ -1,0 +1,25 @@
+# Books — a stack of three: self-development, religious, technical (hobby: reading)
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+R #e8464f
+G #3fbf7f
+B #5b6be0
+Y #ffd65c
+W #f4f1e8
+---
+..KKKKKKKKKKK...
+..KRRRRRRRRRWK..
+..KRYYRRRRRRWK..
+..KRRRRRRRRRWK..
+...KKKKKKKKKKKK.
+.KKKKKKKKKKKK...
+.KGGGGGGGGGGWK..
+.KGGGYYYGGGGWK..
+.KGGGGGGGGGGWK..
+..KKKKKKKKKKKKK.
+..KKKKKKKKKKKK..
+..KBBBBBBBBBBWK.
+..KBBWBWBBBBBWK.
+..KBBBBBBBBBBWK.
+..KKKKKKKKKKKKK.

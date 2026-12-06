@@ -1,0 +1,25 @@
+# KBTU — pixel rendering of the logo of Kazakh-British Technical University.
+# NOT original art: the logo is a trademark of KBTU, redrawn on a pixel grid so it
+# matches the site; used only to identify the student's university (LICENSES.md).
+. transparent
+N #032f6c
+---
+.........................
+........NNNNNNNNN........
+.NNNN..NNNNNNNNNNN..NNNN.
+.N..N..N.N.N.N.N.N..N..N.
+.N..N..N.N.N.N.N.N..N..N.
+.N..N..N.N.N.N.N.N..N..N.
+.NNNN..N.N.N.N.N.N..NNNN.
+.NNNNNNNNNNNNNNNNNNNNNNN.
+.........................
+.NNNNNNNNNNNNNNNNNNNNNNN.
+.........................
+.N...N.NNNN..NNNNN.N...N.
+.N..N..N...N...N...N...N.
+.N.N...N...N...N...N...N.
+.NN....NNNN....N...N...N.
+.N.N...N...N...N...N...N.
+.N..N..N...N...N...N...N.
+.N...N.NNNN....N....NNN..
+.........................

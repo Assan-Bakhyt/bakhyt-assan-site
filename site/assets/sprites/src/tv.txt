@@ -1,0 +1,24 @@
+# Retro TV with a star on the screen (hobby: anime) — no characters from any show
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+D #3b4290
+S #5ce1e6
+Y #ffd65c
+R #e8464f
+---
+....K.....K.....
+.....K...K......
+......K.K.......
+.KKKKKKKKKKKKKK.
+.KDDDDDDDDDDDDK.
+.KDKKKKKKKKKDDK.
+.KDKSSSYSSSKDRK.
+.KDKSSYYYSSKDDK.
+.KDKSYYYYYSKDRK.
+.KDKSSYSYSSKDDK.
+.KDKSSSSSSSKDDK.
+.KDKKKKKKKKKDDK.
+.KDDDDDDDDDDDDK.
+.KKKKKKKKKKKKKK.
+..KK........KK..

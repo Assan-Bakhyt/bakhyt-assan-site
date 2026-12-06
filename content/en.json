@@ -39,6 +39,10 @@
     "theme": {
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"
+    },
+    "motion": {
+      "pause": "Pause animation",
+      "play": "Play animation"
     }
   },
   "index": {
@@ -286,7 +290,7 @@
     "github": {
       "title": "All my projects are on GitHub",
       "text": "Code, history and README files for my projects live in one place.",
-      "link": "Open github.com/Assan-Bakhyt"
+      "link": "Open GitHub"
     }
   },
   "life": {
@@ -325,14 +329,14 @@
         "text": "From 2017 I played football competitively: I started with the team Zhastar and travelled to tournaments and national championships. In 2019 I was invited to MFK SDYUSSHOR Saran, and that winter we took 3rd place in futsal."
       },
       {
-        "sprite": "book",
+        "sprite": "books",
         "name": "Reading",
-        "text": "I read books."
+        "text": "I like reading self-development books, religious books and technical books."
       },
       {
-        "sprite": "heart",
+        "sprite": "tv",
         "name": "Anime",
-        "text": "I watch anime."
+        "text": "Anime such as Naruto, Hajime no Ippo and Black Clover motivate me to keep growing, and watching them helps me relax."
       }
     ],
     "guildTitle": "Guild",
@@ -395,7 +399,8 @@
       "subject": "Message from your website"
     },
     "privacyTitle": "Privacy",
-    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) is remembered only in your browser (localStorage) and is never sent anywhere."
+    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) and the animation pause are remembered only in your browser (localStorage) and are never sent anywhere.",
+    "telegramLabel": "Telegram"
   },
   "notFound": {
     "text": "This page was not found.",
