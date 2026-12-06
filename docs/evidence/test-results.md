@@ -1,8 +1,8 @@
-# Automated test results — 2026-12-06 19:28 (Asia/Almaty)
+# Automated test results — 2026-12-06 19:38 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
-**22 passed · 0 failed · 0 skipped**
+**22 passed · 0 failed · 3 skipped**
 
 | Test | Title | Covers | Result | Note |
 |---|---|---|---|---|
@@ -28,3 +28,6 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-20 | Without JavaScript all content is readable; the bug hunt is hidden | NFR-03 | PASS |  |
 | TC-21 | Accessibility: axe-core finds no serious or critical violations | NFR-03 | PASS |  |
 | TC-22 | Browsers: title screen and resume dialog work in Firefox and WebKit | NFR-02, browsers | PASS |  |
+| TC-23 | Live: http:// redirects to https:// (301) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |
+| TC-25 | Live: unknown URL answers 404 with the GAME OVER page | AC-16, FR-14 | SKIP | live-only: run with --base https://<live-url> |
+| TC-28 | Live: security headers present (CSP, nosniff, Referrer-Policy) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |

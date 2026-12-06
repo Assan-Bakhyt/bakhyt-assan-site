@@ -43,11 +43,18 @@ TESTS = []
 class Ctx:
     def __init__(self, browser, base, axe):
         self.browser, self.base, self.axe = browser, base, axe
+        self.contexts = []   # closed after every test (DEF-06: leaked contexts crashed later tests)
+
+    def close_all(self):
+        for c in self.contexts:
+            c.close()
+        self.contexts.clear()
 
     def page(self, path="", width=1280, height=800, js=True, reduced=False):
         context = self.browser.new_context(
             viewport={"width": width, "height": height}, java_script_enabled=js,
             reduced_motion="reduce" if reduced else "no-preference")
+        self.contexts.append(context)
         page = context.new_page()
         page.errors = []
         page.on("pageerror", lambda e: page.errors.append(str(e)))
@@ -364,7 +371,7 @@ def live_only(ctx):
 
 
 @test("TC-23", "Live: http:// redirects to https:// (301)", "NFR-05")
-def tc23(ctx):  # noqa: D401
+def tc23(ctx):
     live_only(ctx)
     p = ctx.page(None)
     r = p.request.get(ctx.base.replace("https://", "http://", 1) + "/en/index.html", max_redirects=0)
@@ -426,6 +433,7 @@ def main():
                     result = "FAIL"
                     note = str(ex) if isinstance(ex, AssertionError) else traceback.format_exc(limit=1)
                     failed += 1
+                ctx.close_all()
                 RESULTS.append((tc_id, title, covers, result, note.replace("\n", " ")[:300]))
                 print(f"{result:4} {tc_id} {title}" + (f" — {note[:200]}" if note else ""))
             browser.close()
