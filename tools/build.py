@@ -26,7 +26,7 @@ GITHUB = "https://github.com/Assan-Bakhyt"
 CSS = ["fonts", "tokens", "base", "layout", "components"]
 # JS feature modules per page (progressive enhancement, all loaded with defer)
 JS = {
-    "index": ["feature-resume", "feature-bug-hunt", "feature-toasts"],
+    "index": ["feature-resume", "feature-timeline", "feature-toasts"],
     "contact": ["feature-contact-form", "feature-toasts"],
 }
 
@@ -34,6 +34,31 @@ JS = {
 def e(text):
     """Escape text for HTML (also quotes, so it is safe inside attributes)."""
     return escape(str(text), quote=True)
+
+
+# Technologies the student really used (see the "stack" lines in content/*.json).
+# Icons: Simple Icons, CC0 (LICENSES.md). Shown faintly behind the page, decorative only.
+TECH = ["python", "django", "fastapi", "react", "streamlit", "pandas",
+        "numpy", "sqlite", "html5", "jinja", "git", "github"]
+
+# Loaded in <head> WITHOUT defer on purpose: it sets data-theme before the page is
+# painted, so a visitor who chose the light theme never sees a dark flash (FR-15).
+THEME_JS = "feature-theme"
+
+
+def tech_sky():
+    icons = "".join(f'<span class="tech-sky__icon tech--{t}"></span>' for t in TECH)
+    return f'<div class="tech-sky" aria-hidden="true">{icons}</div>'
+
+
+def theme_button(c, prefix="../"):
+    """Light/dark switch. Hidden without JS (the page then stays in the dark theme)."""
+    t = c["ui"]["theme"]
+    return (f'<button class="theme-toggle" type="button" data-theme-toggle hidden '
+            f'data-to-light="{e(t["toLight"])}" data-to-dark="{e(t["toDark"])}" aria-label="{e(t["toLight"])}">'
+            f'<img class="sprite theme-toggle__sun" src="{prefix}assets/sprites/sun.svg" alt="" width="22" height="22">'
+            f'<img class="sprite theme-toggle__moon" src="{prefix}assets/sprites/moon.svg" alt="" width="22" height="22">'
+            f'</button>')
 
 
 def sprite(name, scale, alt="", cls=""):
@@ -51,7 +76,8 @@ def head(c, page, title, description, prefix="../"):
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{l}" href="{prefix}{l}/{page}.html">' for l in LANGS)
     css = "\n".join(f'<link rel="stylesheet" href="{prefix}assets/css/{n}.css">' for n in CSS)
-    js = "\n".join(f'<script src="{prefix}assets/js/{n}.js" defer></script>' for n in JS.get(page, ["feature-toasts"]))
+    js = f'<script src="{prefix}assets/js/{THEME_JS}.js"></script>\n' + "\n".join(
+        f'<script src="{prefix}assets/js/{n}.js" defer></script>' for n in JS.get(page, ["feature-toasts"]))
     return f"""<!DOCTYPE html>
 <html lang="{c['lang']}">
 <head>
@@ -84,12 +110,16 @@ def header(c, page):
     nl = "\n    "
     return f"""<body class="page-{page}">
 <a class="skip-link" href="#main">{e(ui['skip'])}</a>
+{tech_sky()}
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html">{sprite('avatar', 2)}<span>{e(c['index']['h1'])}</span></a>
-    <ul class="lang-switch" aria-label="{e(ui['langLabel'])}">
-    {nl.join(langs)}
-    </ul>
+    <div class="hud__tools">
+      {theme_button(c)}
+      <ul class="lang-switch" aria-label="{e(ui['langLabel'])}">
+      {nl.join(langs)}
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="{e(ui['navLabel'])}">
     <ol>
@@ -119,11 +149,11 @@ def footer(c):
 def body_index(c):
     p = c["index"]
     d = p["dialog"]
-    q = p["qa"]
-    photo = SITE / "assets" / "img" / "photo.png"
-    if photo.exists():  # 48x48 pixel portrait made by tools/photo2pixel.py, shown x4
-        portrait = (f'<img class="portrait portrait--photo" src="../assets/img/photo.png" '
-                    f'alt="{e(p["h1"])}" width="192" height="192">')
+    t = p["timeline"]
+    photo = SITE / "assets" / "img" / "photo.jpg"
+    if photo.exists():  # real photo (tools/photo_prep.py) in a pixel frame drawn by CSS
+        portrait = (f'<span class="portrait-frame"><img class="portrait portrait--photo" '
+                    f'src="../assets/img/photo.jpg" alt="{e(p["h1"])}" width="192" height="192"></span>')
     else:
         portrait = sprite("avatar", 8, alt=p["avatarAlt"], cls="portrait")
     rows = "\n      ".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in d["rows"])
@@ -155,23 +185,50 @@ def body_index(c):
     </div>
   </dialog>
 
-  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="{e(q['title'])}"
-    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="{e(q['counter'])}"
-    data-done="{e(q['done'])}" data-bug="{e(q['bug'])}" hidden>
-    <h2 id="qa-title" tabindex="-1">{e(q['title'])}</h2>
-    <p>{e(q['text'])}</p>
-    <div class="bug-field" data-bug-field></div>
-    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  <section class="panel timeline" aria-labelledby="timeline-title" data-achievement="{e(t['title'])}" data-timeline>
+    <h2 id="timeline-title">{e(t['title'])}</h2>
+    <p>{e(t['text'])}</p>
+    <div class="timeline__viewport">
+      <button class="timeline__arrow" type="button" data-timeline-prev aria-label="{e(t['prev'])}" hidden>&lt;</button>
+      <ol class="timeline__track" data-timeline-track tabindex="0" aria-labelledby="timeline-title">
+        {timeline_items(t)}
+      </ol>
+      <button class="timeline__arrow" type="button" data-timeline-next aria-label="{e(t['next'])}" hidden>&gt;</button>
+    </div>
   </section>
 </main>"""
+
+
+def timeline_items(t):
+    """One <li> per event: date, category, gem marker on the dotted line, label."""
+    out = []
+    for ev in t["events"]:
+        future = ev.get("future")
+        gem = "gem-future" if future else "gem"
+        note = f' <span class="sr-only">({e(t["planned"])})</span>' if future else ""
+        cls = "timeline__event timeline__event--future" if future else "timeline__event"
+        out.append(f'<li class="{cls}">'
+                   f'<p class="timeline__date">{e(ev["date"])}</p>'
+                   f'<p class="timeline__tag">{e(ev["tag"])}</p>'
+                   f'{sprite(gem, 3, cls="timeline__gem")}'
+                   f'<p class="timeline__label">{e(ev["label"])}{note}</p></li>')
+    return NL8.join(out)
+
+
+NL8 = chr(10) + " " * 8   # newline + indent inside the <ol>
 
 
 def body_education(c):
     p = c["education"]
     items = []
     for i, lv in enumerate(p["levels"], 1):
+        if lv.get("logo"):   # the university's own logo on a white tile (LICENSES.md), name is in the h2
+            icon = (f'<img class="level__sprite level__logo" src="../assets/img/{lv["logo"]}.png" '
+                    f'alt="" width="80" height="80" aria-hidden="true">')
+        else:
+            icon = sprite(lv['sprite'], 5, cls='level__sprite')
         items.append(f"""<li class="level level--{lv['kind']}" data-achievement="{e(lv['name'])}">
-      {sprite(lv['sprite'], 5, cls='level__sprite')}
+      {icon}
       <div class="level__body">
         <p class="level__num">{e(p['levelWord'])} {i:02d}</p>
         <h2 class="level__name">{e(lv['name'])}</h2>
@@ -369,6 +426,7 @@ def root_index():
 {alternates}
 <link rel="icon" href="assets/sprites/star.svg" type="image/svg+xml">
 {css}
+<script src="assets/js/{THEME_JS}.js"></script>
 <script src="assets/js/feature-start-menu.js" defer></script>
 </head>
 <body class="page-start">
@@ -404,6 +462,7 @@ def not_found():
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/sprites/star.svg" type="image/svg+xml">
 {css}
+<script src="/assets/js/{THEME_JS}.js"></script>
 </head>
 <body class="page-404">
 <main id="main" class="screen screen--start">

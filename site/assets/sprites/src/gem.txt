@@ -1,0 +1,17 @@
+# Gem — a reached point on the home-page timeline (FR-13)
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+P #ff5fa2
+L #ffb3d4
+D #b8326e
+---
+...KKKK...
+..KLLPPK..
+.KLLPPPPK.
+KPPPPPPPDK
+KPPPPPPDDK
+.KPPPPDDK.
+..KPPDDK..
+...KPDK...
+....KK....

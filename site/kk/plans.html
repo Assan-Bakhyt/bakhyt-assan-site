@@ -14,18 +14,23 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-plans">
 <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бақыт Асан</span></a>
-    <ul class="lang-switch" aria-label="Тіл">
-    <li><a href="../kk/plans.html" hreflang="kk" lang="kk" aria-current="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Жарық тақырыпқа ауысу" data-to-dark="Қараңғы тақырыпқа ауысу" aria-label="Жарық тақырыпқа ауысу"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Тіл">
+      <li><a href="../kk/plans.html" hreflang="kk" lang="kk" aria-current="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/plans.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/plans.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Негізгі навигация">
     <ol>
@@ -50,7 +55,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Бақыт Асан</p>
-    <p>ҚБТУ-дегі TSIS #01 жобасы ретінде Claude Code көмегімен жасалды</p>
+    <p>ҚБТУ-дегі TSIS #01 жобасы</p>
     <p><a href="contact.html#privacy">Құпиялылық</a></p>
   </div>
 </footer>

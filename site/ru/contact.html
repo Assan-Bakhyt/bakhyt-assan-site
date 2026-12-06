@@ -14,19 +14,24 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-contact-form.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-contact">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бахыт Асан</span></a>
-    <ul class="lang-switch" aria-label="Язык">
-    <li><a href="../kk/contact.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Включить светлую тему" data-to-dark="Включить тёмную тему" aria-label="Включить светлую тему"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Язык">
+      <li><a href="../kk/contact.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/contact.html" hreflang="ru" lang="ru" aria-current="true"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/contact.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Основная навигация">
     <ol>
@@ -70,13 +75,13 @@
 
   <section class="panel privacy" id="privacy" aria-labelledby="privacy-title">
     <h2 id="privacy-title">Конфиденциальность</h2>
-    <p>Сам сайт не ставит cookie и не использует аналитику и трекеры (бесплатный хостинг может поставить одну техническую cookie для защиты от ботов) и ничего не загружает с других сайтов. Форма связи не отправляет и не хранит ваши данные: она только открывает ваше почтовое приложение с заполненным письмом, а отправлять его или нет — решаете вы. Ваш email используется только для ответа вам.</p>
+    <p>Сам сайт не ставит cookie и не использует аналитику и трекеры (бесплатный хостинг может поставить одну техническую cookie для защиты от ботов) и ничего не загружает с других сайтов. Форма связи не отправляет и не хранит ваши данные: она только открывает ваше почтовое приложение с заполненным письмом, а отправлять его или нет — решаете вы. Ваш email используется только для ответа вам. Выбранная тема (светлая или тёмная) запоминается только в вашем браузере (localStorage) и никуда не отправляется.</p>
   </section>
 </main>
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Бахыт Асан</p>
-    <p>Сделано с Claude Code как проект TSIS #01 в КБТУ</p>
+    <p>Проект TSIS #01 в КБТУ</p>
     <p><a href="contact.html#privacy">Конфиденциальность</a></p>
   </div>
 </footer>

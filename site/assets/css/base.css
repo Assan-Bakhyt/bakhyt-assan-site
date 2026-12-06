@@ -36,6 +36,13 @@ body::before {
   animation: twinkle 3s steps(2, jump-none) 1;
 }
 
+/* Light theme: a clear day sky, no stars. */
+:root[data-theme="light"] body {
+  background-image: linear-gradient(var(--bg-deep), var(--bg-night) 70%);
+  background-size: 100% 100%;
+}
+:root[data-theme="light"] body::before { display: none; }
+
 @keyframes twinkle {
   from { opacity: 1; }
   to { opacity: 0.25; }

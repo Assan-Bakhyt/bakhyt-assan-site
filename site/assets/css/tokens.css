@@ -57,3 +57,29 @@
   /* Motion: stepped, game-like */
   --float-time: 2.4s;
 }
+
+/* Light theme (FR-15): "daytime" palette, set by feature-theme.js as <html data-theme="light">.
+ * Same token names, so every component switches without extra rules.
+ * Contrast checked: every text colour >= 4.7:1 on --bg-deep, --bg-night, --panel, --panel-raised;
+ * --bg-deep text on --gold / --mint / --cyan / --ink-dim / --gold-hover >= 5.1:1. */
+:root[data-theme="light"] {
+  --bg-deep: #dfe5ff;
+  --bg-night: #f3f5ff;
+  --panel: #ffffff;
+  --panel-raised: #e9ecff;
+  --line: #7c84d6;          /* 3.4:1 on --panel */
+  --outline: #1b1f4a;
+
+  --ink: #14183d;           /* 17.1:1 on --panel */
+  --ink-dim: #3f4473;       /* 9.2:1 on --panel */
+
+  --gold: #8a5300;          /* dark amber: gold would be unreadable on white */
+  --mint: #0b6b3f;
+  --cyan: #0a58a0;
+  --red: #b3202b;
+  --locked: #5b6094;
+  --field-line: #5b6094;
+
+  --gold-hover: #6e4200;
+  --backdrop: rgba(20, 24, 61, 0.55);
+}

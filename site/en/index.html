@@ -14,20 +14,25 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-resume.js" defer></script>
-<script src="../assets/js/feature-bug-hunt.js" defer></script>
+<script src="../assets/js/feature-timeline.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-index">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Bakhyt Assan</span></a>
-    <ul class="lang-switch" aria-label="Language">
-    <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Language">
+      <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/index.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/index.html" hreflang="en" lang="en" aria-current="true"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Main navigation">
     <ol>
@@ -43,7 +48,7 @@
 <main id="main" class="screen screen--title">
   <section class="title-screen" aria-labelledby="page-title">
     <div class="title-screen__art">
-      <img class="portrait portrait--photo" src="../assets/img/photo.png" alt="Bakhyt Assan" width="192" height="192">
+      <span class="portrait-frame"><img class="portrait portrait--photo" src="../assets/img/photo.jpg" alt="Bakhyt Assan" width="192" height="192"></span>
       <a class="resume" href="portfolio.html" data-resume-open data-open-label="Open the resume">
         <img class="sprite resume__sprite" src="../assets/sprites/resume.svg" alt="" width="80" height="80" aria-hidden="true">
         <span class="resume__caption">Resume</span>
@@ -51,7 +56,7 @@
     </div>
     <h1 id="page-title" class="title-screen__name">Bakhyt Assan</h1>
     <p class="title-screen__role">Information Systems, KBTU, 3rd year</p>
-    <p class="title-screen__intro">I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: Claude Code, LLM APIs and AI-agent architecture.</p>
+    <p class="title-screen__intro">I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: LLM APIs and AI-agent architecture.</p>
     <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> Press start</a></p>
   </section>
 
@@ -65,7 +70,7 @@
       <div><dt>Study</dt><dd>Information Systems, Kazakh-British Technical University (KBTU), 2024 – present, 3rd year</dd></div>
       <div><dt>Goal</dt><dd>Internship in QA, Java &amp; Spring backend or AI engineering in summer 2027; long term — QA engineer</dd></div>
       <div><dt>What I do</dt><dd>Test software against its requirements, design the architecture of AI agents, build with Python (Django, FastAPI, Streamlit, pandas) and React</dd></div>
-      <div><dt>AI tools</dt><dd>Claude Code, LLM APIs, automating tasks with AI</dd></div>
+      <div><dt>AI tools</dt><dd>LLM APIs, automating tasks with AI</dd></div>
       <div><dt>Projects</dt><dd>ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator and Smart Campus Room Availability Checker</dd></div>
       <div><dt>Also</dt><dd>Vice-president of the KBTU dormitory student council; 3rd place at the Winter Futsal Championship of Kazakhstan (2019)</dd></div>
       </dl>
@@ -73,19 +78,27 @@
     </div>
   </dialog>
 
-  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="QA zone"
-    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="Bugs caught: {n} of {total}"
-    data-done="QA achievement: all tests passed" data-bug="Catch bug {n}" hidden>
-    <h2 id="qa-title" tabindex="-1">QA zone</h2>
-    <p>Five bugs got into this screen. Catch them by clicking, or with Tab and Enter. You can also just ignore them.</p>
-    <div class="bug-field" data-bug-field></div>
-    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  <section class="panel timeline" aria-labelledby="timeline-title" data-achievement="Timeline" data-timeline>
+    <h2 id="timeline-title">Timeline</h2>
+    <p>My journey, year by year.</p>
+    <div class="timeline__viewport">
+      <button class="timeline__arrow" type="button" data-timeline-prev aria-label="Previous" hidden>&lt;</button>
+      <ol class="timeline__track" data-timeline-track tabindex="0" aria-labelledby="timeline-title">
+        <li class="timeline__event"><p class="timeline__date">2017</p><p class="timeline__tag">Sport</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Started football with the team Zhastar</p></li>
+        <li class="timeline__event"><p class="timeline__date">2019</p><p class="timeline__tag">Sport</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">MFK SDYUSSHOR Saran: 3rd place in national futsal</p></li>
+        <li class="timeline__event"><p class="timeline__date">2024</p><p class="timeline__tag">Study</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Finished school No. 12 and entered KBTU</p></li>
+        <li class="timeline__event"><p class="timeline__date">2026–2027</p><p class="timeline__tag">Community</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Vice-president, dormitory student council</p></li>
+        <li class="timeline__event"><p class="timeline__date">Nov 2026</p><p class="timeline__tag">IT</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">FinTech hackathon: AI agent ReqCheck</p></li>
+        <li class="timeline__event timeline__event--future"><p class="timeline__date">Summer 2027</p><p class="timeline__tag">Quest</p><img class="sprite timeline__gem" src="../assets/sprites/gem-future.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Internship in QA, backend or AI <span class="sr-only">(planned)</span></p></li>
+      </ol>
+      <button class="timeline__arrow" type="button" data-timeline-next aria-label="Next" hidden>&gt;</button>
+    </div>
   </section>
 </main>
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Bakhyt Assan</p>
-    <p>Built with Claude Code as a TSIS #01 project at KBTU</p>
+    <p>A TSIS #01 project at KBTU</p>
     <p><a href="contact.html#privacy">Privacy</a></p>
   </div>
 </footer>

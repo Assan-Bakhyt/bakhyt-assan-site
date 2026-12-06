@@ -14,20 +14,25 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-resume.js" defer></script>
-<script src="../assets/js/feature-bug-hunt.js" defer></script>
+<script src="../assets/js/feature-timeline.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-index">
 <a class="skip-link" href="#main">Перейти к содержанию</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бахыт Асан</span></a>
-    <ul class="lang-switch" aria-label="Язык">
-    <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Включить светлую тему" data-to-dark="Включить тёмную тему" aria-label="Включить светлую тему"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Язык">
+      <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/index.html" hreflang="ru" lang="ru" aria-current="true"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/index.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Основная навигация">
     <ol>
@@ -43,7 +48,7 @@
 <main id="main" class="screen screen--title">
   <section class="title-screen" aria-labelledby="page-title">
     <div class="title-screen__art">
-      <img class="portrait portrait--photo" src="../assets/img/photo.png" alt="Бахыт Асан" width="192" height="192">
+      <span class="portrait-frame"><img class="portrait portrait--photo" src="../assets/img/photo.jpg" alt="Бахыт Асан" width="192" height="192"></span>
       <a class="resume" href="portfolio.html" data-resume-open data-open-label="Открыть резюме">
         <img class="sprite resume__sprite" src="../assets/sprites/resume.svg" alt="" width="80" height="80" aria-hidden="true">
         <span class="resume__caption">Резюме</span>
@@ -51,7 +56,7 @@
     </div>
     <h1 id="page-title" class="title-screen__name">Бахыт Асан</h1>
     <p class="title-screen__role">Информационные системы, КБТУ, 3 курс</p>
-    <p class="title-screen__intro">Тестирую, проектирую и создаю программы, расту в QA-инженера. Уверенно разрабатываю с помощью ИИ: Claude Code, LLM API и архитектура ИИ-агентов.</p>
+    <p class="title-screen__intro">Тестирую, проектирую и создаю программы, расту в QA-инженера. Уверенно разрабатываю с помощью ИИ: LLM API и архитектура ИИ-агентов.</p>
     <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> Нажми старт</a></p>
   </section>
 
@@ -65,7 +70,7 @@
       <div><dt>Учёба</dt><dd>Информационные системы, Казахстанско-Британский технический университет (КБТУ), с 2024 года, 3 курс</dd></div>
       <div><dt>Цель</dt><dd>Стажировка в QA, Java &amp; Spring backend или AI engineering летом 2027 года; в перспективе — QA-инженер</dd></div>
       <div><dt>Что я делаю</dt><dd>Тестирую программы на соответствие требованиям, проектирую архитектуру ИИ-агентов, пишу на Python (Django, FastAPI, Streamlit, pandas) и React</dd></div>
-      <div><dt>ИИ-инструменты</dt><dd>Claude Code, LLM API, автоматизация задач с помощью ИИ</dd></div>
+      <div><dt>ИИ-инструменты</dt><dd>LLM API, автоматизация задач с помощью ИИ</dd></div>
       <div><dt>Проекты</dt><dd>ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator и Smart Campus Room Availability Checker</dd></div>
       <div><dt>Ещё</dt><dd>Вице-президент студенческого совета общежития КБТУ; 3 место на зимнем чемпионате Казахстана по футзалу (2019)</dd></div>
       </dl>
@@ -73,19 +78,27 @@
     </div>
   </dialog>
 
-  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="Зона QA"
-    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="Поймано багов: {n} из {total}"
-    data-done="Достижение QA: все тесты пройдены" data-bug="Поймать баг {n}" hidden>
-    <h2 id="qa-title" tabindex="-1">Зона QA</h2>
-    <p>На этот экран пробрались пять багов. Поймайте их кликом или клавишами Tab и Enter. А можно просто не обращать на них внимания.</p>
-    <div class="bug-field" data-bug-field></div>
-    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  <section class="panel timeline" aria-labelledby="timeline-title" data-achievement="Хронология" data-timeline>
+    <h2 id="timeline-title">Хронология</h2>
+    <p>Мой путь по годам.</p>
+    <div class="timeline__viewport">
+      <button class="timeline__arrow" type="button" data-timeline-prev aria-label="Назад" hidden>&lt;</button>
+      <ol class="timeline__track" data-timeline-track tabindex="0" aria-labelledby="timeline-title">
+        <li class="timeline__event"><p class="timeline__date">2017</p><p class="timeline__tag">Спорт</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Начал играть в футбол в команде «Жастар»</p></li>
+        <li class="timeline__event"><p class="timeline__date">2019</p><p class="timeline__tag">Спорт</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">МФК СДЮСШОР Сарань: 3 место по футзалу в РК</p></li>
+        <li class="timeline__event"><p class="timeline__date">2024</p><p class="timeline__tag">Учёба</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Окончил школу № 12 и поступил в КБТУ</p></li>
+        <li class="timeline__event"><p class="timeline__date">2026–2027</p><p class="timeline__tag">Сообщество</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Вице-президент студсовета общежития</p></li>
+        <li class="timeline__event"><p class="timeline__date">ноябрь 2026</p><p class="timeline__tag">IT</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">FinTech-хакатон: ИИ-агент ReqCheck</p></li>
+        <li class="timeline__event timeline__event--future"><p class="timeline__date">лето 2027</p><p class="timeline__tag">Квест</p><img class="sprite timeline__gem" src="../assets/sprites/gem-future.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Стажировка в QA, backend или AI <span class="sr-only">(в планах)</span></p></li>
+      </ol>
+      <button class="timeline__arrow" type="button" data-timeline-next aria-label="Вперёд" hidden>&gt;</button>
+    </div>
   </section>
 </main>
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Бахыт Асан</p>
-    <p>Сделано с Claude Code как проект TSIS #01 в КБТУ</p>
+    <p>Проект TSIS #01 в КБТУ</p>
     <p><a href="contact.html#privacy">Конфиденциальность</a></p>
   </div>
 </footer>

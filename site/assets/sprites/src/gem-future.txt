@@ -1,0 +1,15 @@
+# Empty gem — a planned point on the timeline (not reached yet)
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+G #8b8fc4
+---
+...KKKK...
+..KGGGGK..
+.KG....GK.
+KG......GK
+KG......GK
+.KG....GK.
+..KG..GK..
+...KGGK...
+....KK....

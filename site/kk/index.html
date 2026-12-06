@@ -14,20 +14,25 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-resume.js" defer></script>
-<script src="../assets/js/feature-bug-hunt.js" defer></script>
+<script src="../assets/js/feature-timeline.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-index">
 <a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бақыт Асан</span></a>
-    <ul class="lang-switch" aria-label="Тіл">
-    <li><a href="../kk/index.html" hreflang="kk" lang="kk" aria-current="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Жарық тақырыпқа ауысу" data-to-dark="Қараңғы тақырыпқа ауысу" aria-label="Жарық тақырыпқа ауысу"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Тіл">
+      <li><a href="../kk/index.html" hreflang="kk" lang="kk" aria-current="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/index.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/index.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Негізгі навигация">
     <ol>
@@ -43,7 +48,7 @@
 <main id="main" class="screen screen--title">
   <section class="title-screen" aria-labelledby="page-title">
     <div class="title-screen__art">
-      <img class="portrait portrait--photo" src="../assets/img/photo.png" alt="Бақыт Асан" width="192" height="192">
+      <span class="portrait-frame"><img class="portrait portrait--photo" src="../assets/img/photo.jpg" alt="Бақыт Асан" width="192" height="192"></span>
       <a class="resume" href="portfolio.html" data-resume-open data-open-label="Түйіндемені ашу">
         <img class="sprite resume__sprite" src="../assets/sprites/resume.svg" alt="" width="80" height="80" aria-hidden="true">
         <span class="resume__caption">Түйіндеме</span>
@@ -51,7 +56,7 @@
     </div>
     <h1 id="page-title" class="title-screen__name">Бақыт Асан</h1>
     <p class="title-screen__role">Ақпараттық жүйелер, ҚБТУ, 3-курс</p>
-    <p class="title-screen__intro">Бағдарламаларды тестілеймін, жобалаймын және жасаймын, QA инженері болуға дайындалып жүрмін. Жасанды интеллект көмегімен әзірлеуді сенімді меңгергенмін: Claude Code, LLM API және ЖИ-агенттер архитектурасы.</p>
+    <p class="title-screen__intro">Бағдарламаларды тестілеймін, жобалаймын және жасаймын, QA инженері болуға дайындалып жүрмін. Жасанды интеллект көмегімен әзірлеуді сенімді меңгергенмін: LLM API және ЖИ-агенттер архитектурасы.</p>
     <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> Бастау</a></p>
   </section>
 
@@ -65,7 +70,7 @@
       <div><dt>Оқу</dt><dd>Ақпараттық жүйелер, Қазақстан-Британ техникалық университеті (ҚБТУ), 2024 жылдан бері, 3-курс</dd></div>
       <div><dt>Мақсат</dt><dd>2027 жылдың жазында QA, Java &amp; Spring backend немесе AI engineering бағытында тағылымдамадан өту; болашақта — QA инженері</dd></div>
       <div><dt>Не істеймін</dt><dd>Бағдарламаларды талаптарға сәйкестігіне тестілеймін, ЖИ-агенттердің архитектурасын жобалаймын, Python (Django, FastAPI, Streamlit, pandas) және React-пен жұмыс істеймін</dd></div>
-      <div><dt>ЖИ құралдары</dt><dd>Claude Code, LLM API, ЖИ көмегімен тапсырмаларды автоматтандыру</dd></div>
+      <div><dt>ЖИ құралдары</dt><dd>LLM API, ЖИ көмегімен тапсырмаларды автоматтандыру</dd></div>
       <div><dt>Жобалар</dt><dd>ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator және Smart Campus Room Availability Checker</dd></div>
       <div><dt>Тағы</dt><dd>ҚБТУ жатақханасы студенттік кеңесінің вице-президенті; Қазақстанның футзалдан қысқы чемпионатында 3-орын (2019)</dd></div>
       </dl>
@@ -73,19 +78,27 @@
     </div>
   </dialog>
 
-  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="QA аймағы"
-    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="Ұсталған баг: {total} ішінен {n}"
-    data-done="QA жетістігі: барлық тест өтті" data-bug="{n}-багты ұстау" hidden>
-    <h2 id="qa-title" tabindex="-1">QA аймағы</h2>
-    <p>Бұл экранға бес баг кіріп кетті. Оларды тышқанмен басып немесе Tab және Enter пернелерімен ұстаңыз. Оларға мән бермеуге де болады.</p>
-    <div class="bug-field" data-bug-field></div>
-    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  <section class="panel timeline" aria-labelledby="timeline-title" data-achievement="Хронология" data-timeline>
+    <h2 id="timeline-title">Хронология</h2>
+    <p>Менің жолым жылдар бойынша.</p>
+    <div class="timeline__viewport">
+      <button class="timeline__arrow" type="button" data-timeline-prev aria-label="Артқа" hidden>&lt;</button>
+      <ol class="timeline__track" data-timeline-track tabindex="0" aria-labelledby="timeline-title">
+        <li class="timeline__event"><p class="timeline__date">2017</p><p class="timeline__tag">Спорт</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">«Жастар» командасында футболды бастадым</p></li>
+        <li class="timeline__event"><p class="timeline__date">2019</p><p class="timeline__tag">Спорт</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">МФК СДЮСШОР Сарань: ҚР футзал чемпионатында 3-орын</p></li>
+        <li class="timeline__event"><p class="timeline__date">2024</p><p class="timeline__tag">Оқу</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">№12 мектепті бітіріп, ҚБТУ-ға түстім</p></li>
+        <li class="timeline__event"><p class="timeline__date">2026–2027</p><p class="timeline__tag">Қауымдастық</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">Жатақхана студенттік кеңесінің вице-президенті</p></li>
+        <li class="timeline__event"><p class="timeline__date">2026, қараша</p><p class="timeline__tag">IT</p><img class="sprite timeline__gem" src="../assets/sprites/gem.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">FinTech хакатоны: ReqCheck ЖИ-агенті</p></li>
+        <li class="timeline__event timeline__event--future"><p class="timeline__date">2027, жаз</p><p class="timeline__tag">Квест</p><img class="sprite timeline__gem" src="../assets/sprites/gem-future.svg" alt="" width="30" height="27" aria-hidden="true"><p class="timeline__label">QA, backend немесе AI бойынша тағылымдама <span class="sr-only">(жоспарда)</span></p></li>
+      </ol>
+      <button class="timeline__arrow" type="button" data-timeline-next aria-label="Алға" hidden>&gt;</button>
+    </div>
   </section>
 </main>
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Бақыт Асан</p>
-    <p>ҚБТУ-дегі TSIS #01 жобасы ретінде Claude Code көмегімен жасалды</p>
+    <p>ҚБТУ-дегі TSIS #01 жобасы</p>
     <p><a href="contact.html#privacy">Құпиялылық</a></p>
   </div>
 </footer>

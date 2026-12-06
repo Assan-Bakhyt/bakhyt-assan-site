@@ -86,10 +86,31 @@
 }
 
 .screen--start .portrait { margin-inline: auto; }
+/* Real photo in a pixel frame: the photo keeps its quality, the frame gives the 8-bit look.
+ * Stepped corners (2 steps of one UI pixel), gold border, faint CRT scanlines on top. */
+.portrait-frame {
+  --step: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px),
+    0 8px, 4px 8px, 4px 4px, 8px 4px);
+  position: relative;
+  display: block;
+  padding: var(--px);
+  background: var(--gold);
+  clip-path: var(--step);
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: var(--px);
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 3px, rgba(4, 6, 26, 0.12) 3px 4px);
+}
 .portrait--photo {
-  /* 48x48 pixel portrait scaled by whole numbers: keep the pixels hard */
-  image-rendering: pixelated;
-  box-shadow: 0 0 0 var(--px) var(--gold), var(--s-2) var(--s-2) 0 var(--px) var(--outline);
+  display: block;
+  object-fit: cover;
+  clip-path: var(--step);
 }
 
 .title-screen__name {
@@ -164,59 +185,92 @@
   .screen--title { padding-top: var(--s-4); }
   .title-screen__art { gap: var(--s-6); margin-bottom: var(--s-3); }
   .title-screen__art .portrait { width: 96px; height: 96px; }        /* x6, still a whole multiple */
+  .title-screen__art .portrait--photo { width: 128px; height: 128px; }  /* a photo needs more room */
   .title-screen__art .resume__sprite { width: 64px; height: 64px; }  /* x4 */
   .title-screen__name { font-size: 1.5rem; }
   .title-screen__role { font-size: 1.25rem; margin-bottom: var(--s-2); }
   .title-screen__intro { font-size: 1rem; margin-bottom: var(--s-6); }
 }
 
-/* ---------- QA zone / bug hunt (FR-13) ---------- */
-.qa-zone { margin-top: var(--s-16); }
+/* ---------- Timeline (FR-13): dotted path with gems, like a level map ---------- */
+.timeline { margin-top: var(--s-16); }
 
-.bug-field {
+.timeline__viewport {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+
+.timeline__track {
+  flex: 1;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+  padding: var(--s-2) 0 var(--s-4);
+}
+
+.timeline__event {
   position: relative;
-  height: 128px;
-  margin: var(--s-4) 0;
-  background:
-    repeating-linear-gradient(90deg, var(--line) 0 var(--px), transparent var(--px) var(--s-8)) 0 0 / 100% var(--px) no-repeat,
-    repeating-linear-gradient(90deg, var(--line) 0 var(--px), transparent var(--px) var(--s-8)) 0 100% / 100% var(--px) no-repeat,
-    var(--bg-deep);
-  overflow: hidden;
+  flex: 0 0 max(180px, 25%);     /* four whole events on desktop, one or two on phones */
+  padding: 0 var(--s-3);
+  text-align: center;
+  scroll-snap-align: start;
 }
 
-.bug {
+/* The dotted line: each event draws its own piece at the height of the gem. */
+.timeline__event::before {
+  content: "";
   position: absolute;
-  top: 36px;
-  left: var(--x, 0);
-  padding: 4px;
-  border: 0;
-  background: transparent;
-  cursor: crosshair;
-  animation: wander 7s steps(14) var(--delay, 0s) infinite alternate;
-  animation-play-state: paused;   /* bugs only move while the visitor plays in the QA zone */
+  left: 0;
+  right: 0;
+  top: 70px;
+  height: var(--px);
+  background: repeating-linear-gradient(90deg, var(--gold) 0 var(--px), transparent var(--px) calc(2 * var(--px)));
+}
+.timeline__event:first-child::before { left: 50%; }
+.timeline__event:last-child::before { right: 50%; }
+.timeline__event--future::before {
+  background: repeating-linear-gradient(90deg, var(--locked) 0 var(--px), transparent var(--px) calc(3 * var(--px)));
 }
 
-.qa-zone:hover .bug,
-.qa-zone:focus-within .bug { animation-play-state: running; }
-
-.bug img { display: block; image-rendering: pixelated; }
-
-@keyframes wander {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(16px, -24px); }
-  50% { transform: translate(36px, 16px); }
-  75% { transform: translate(12px, 28px); }
-  100% { transform: translate(40px, -16px); }
-}
-
-.bug-status {
+.timeline__date,
+.timeline__tag {
+  margin: 0;
+  white-space: nowrap;
   font-family: var(--font-hud);
-  font-size: var(--fs-hud);
-  color: var(--mint);
+}
+.timeline__date { height: 32px; font-size: var(--fs-hud); color: var(--gold); }
+.timeline__tag { height: 24px; font-size: var(--fs-small); line-height: 24px; color: var(--cyan); }
+.timeline__event--future .timeline__date { color: var(--locked); }
+
+.timeline__gem {
+  position: relative;            /* above the dotted line */
+  margin: var(--s-1) auto var(--s-3);
 }
 
-.qa-zone.is-cleared .bug-field {
-  background: var(--bg-deep) url("../sprites/trophy.svg") center / 72px 72px no-repeat;
+.timeline__label { margin: 0 auto; font-size: var(--fs-small); line-height: 1.5; }
+.timeline__event--future .timeline__label { color: var(--ink-dim); }
+
+.timeline__arrow {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.timeline__arrow:hover { color: var(--gold); }
+.timeline__arrow:disabled { opacity: 0.35; cursor: default; color: var(--ink); }
+
+@media (max-width: 520px) {
+  .timeline__event { flex-basis: 50%; padding: 0 var(--s-1); }
+  .timeline__arrow { width: 32px; }
 }
 
 /* ---------- Levels (education) ---------- */
@@ -242,6 +296,12 @@
 }
 
 .level__sprite { position: relative; background: var(--bg-night); }
+/* KBTU logo: the university's navy on a white tile in both themes, pixel border like the panels. */
+.level__logo {
+  padding: var(--s-1);
+  background: #ffffff;
+  box-shadow: 0 0 0 var(--px) var(--line);
+}
 
 .level__num {
   margin-bottom: var(--s-1);

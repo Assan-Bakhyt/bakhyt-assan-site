@@ -14,18 +14,23 @@
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-theme.js"></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-education">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="tech-sky" aria-hidden="true"><span class="tech-sky__icon tech--python"></span><span class="tech-sky__icon tech--django"></span><span class="tech-sky__icon tech--fastapi"></span><span class="tech-sky__icon tech--react"></span><span class="tech-sky__icon tech--streamlit"></span><span class="tech-sky__icon tech--pandas"></span><span class="tech-sky__icon tech--numpy"></span><span class="tech-sky__icon tech--sqlite"></span><span class="tech-sky__icon tech--html5"></span><span class="tech-sky__icon tech--jinja"></span><span class="tech-sky__icon tech--git"></span><span class="tech-sky__icon tech--github"></span></div>
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Bakhyt Assan</span></a>
-    <ul class="lang-switch" aria-label="Language">
-    <li><a href="../kk/education.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <div class="hud__tools">
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <ul class="lang-switch" aria-label="Language">
+      <li><a href="../kk/education.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
     <li><a href="../ru/education.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
     <li><a href="../en/education.html" hreflang="en" lang="en" aria-current="true"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
-    </ul>
+      </ul>
+    </div>
   </div>
   <nav class="hud__nav" aria-label="Main navigation">
     <ol>
@@ -52,7 +57,7 @@
       </div>
     </li>
     <li class="level level--active" data-achievement="KBTU — Kazakh-British Technical University">
-      <img class="sprite level__sprite" src="../assets/sprites/campus.svg" alt="" width="80" height="60" aria-hidden="true">
+      <img class="level__sprite level__logo" src="../assets/img/kbtu.png" alt="" width="80" height="80" aria-hidden="true">
       <div class="level__body">
         <p class="level__num">Level 02</p>
         <h2 class="level__name">KBTU — Kazakh-British Technical University</h2>
@@ -75,7 +80,7 @@
 <footer class="footer">
   <div class="footer__inner">
     <p>© 2026 Bakhyt Assan</p>
-    <p>Built with Claude Code as a TSIS #01 project at KBTU</p>
+    <p>A TSIS #01 project at KBTU</p>
     <p><a href="contact.html#privacy">Privacy</a></p>
   </div>
 </footer>
