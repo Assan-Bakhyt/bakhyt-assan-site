@@ -1,0 +1,25 @@
+%% Sitemap — TSIS #01 personal website of Bakhyt Assan
+flowchart TD
+    root["/index.html<br/>Start menu: choose language"]
+    root --> kk["/kk/"]
+    root --> ru["/ru/"]
+    root --> en["/en/"]
+    nf["/404.html<br/>GAME OVER — CONTINUE?"] -.-> root
+
+    subgraph lang["Same six pages in each language folder (kk / ru / en)"]
+        index["index.html<br/>Title screen<br/>(floating resume, bug hunt)"]
+        education["education.html<br/>Levels"]
+        portfolio["portfolio.html<br/>Inventory: subjects & projects"]
+        life["life.html<br/>Achievements & side quests"]
+        plans["plans.html<br/>Quest log"]
+        contact["contact.html<br/>Save point: links, form, privacy"]
+        index -->|PRESS START| education
+        education --> plans
+        index -.->|HUD navigation on every page| portfolio
+        index -.-> life
+        index -.-> contact
+    end
+
+    kk --> index
+    ru --> index
+    en --> index

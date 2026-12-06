@@ -1,0 +1,5 @@
+# check_i18n.py site — 2026-12-06 19:33
+WARNING life.html: identical text in kk and ru (untranslated?): Сертификат: Computer Networks Essentials...
+
+Pages: 6 per language | errors: 0 | warnings: 1
+Note: the WARNING is the official English certificate name 'Computer Networks Essentials', kept untranslated on purpose (glossary rule).

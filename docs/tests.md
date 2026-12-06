@@ -1,0 +1,61 @@
+# Test plan and results — TSIS #01
+
+- Runner: `python tests/run_tests.py --axe <path to axe.min.js>` (Playwright 1.62, Python).
+  Add `--base https://<live-url>` to run the same tests on the deployed site.
+- Environment (local): Windows 11, Python `http.server` serving `site/`;
+  Chromium 151, Firefox 153, WebKit 26.5 (TC-22). Date: 2026-12-06.
+- Latest automated run: `docs/evidence/test-results.md` — **22 / 22 passed**.
+- Other automated checks: `docs/evidence/html-validate.txt`, `docs/evidence/i18n.txt`,
+  `docs/evidence/privacy.txt`.
+- Viewport for "mobile" tests: 360 × 740.
+
+## Coverage of TSIS test categories
+
+| Category | Tests |
+|---|---|
+| Navigation | TC-06 |
+| Language switching | TC-01, TC-02, TC-03, `check_i18n.py` |
+| Responsive | TC-04, TC-17 |
+| Links | TC-18 |
+| Forms | TC-09, TC-10, TC-11 |
+| Accessibility | TC-05, TC-14, TC-15, TC-20, TC-21 |
+| Browsers | TC-22 (Firefox, WebKit) + all others in Chromium |
+| Error handling | TC-16, TC-20 |
+| Deployed-site checks | TC-23 – TC-26 (run after deployment) |
+| Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (bug hunt), TC-15 (reduced motion) |
+| Manual test with another person | TC-27, see `docs/user-test.md` |
+
+## Test cases
+
+| ID | Covers | Steps | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| TC-01 | AC-03, FR-01 | Open `/index.html`, press ↓, press Enter | First item "Қазақша" focused; `/kk/index.html` opens with `lang="kk"` | As expected | Pass |
+| TC-02 | AC-04, FR-10 | Open `/ru/education.html`, click ENG | `/en/education.html` opens, ENG has `aria-current` | As expected | Pass |
+| TC-03 | AC-05 | JS disabled; open `/index.html`; click РУС | Three links `kk/ ru/ en/index.html`; Russian home opens | As expected | Pass |
+| TC-04 | AC-01, FR-02 | 360×740; open `/{kk,ru,en}/index.html`; measure name, role, intro | All three end above 740 px | First run: kk intro ended at 848 px → **DEF-01**; after fix `da01882`: as expected | Pass (retest) |
+| TC-05 | AC-02, FR-11 | Click resume; check focus; Esc; press Space; click Close | Dialog opens with focus inside; Esc closes, focus back on resume; Space opens; Close closes | As expected | Pass |
+| TC-06 | AC-06, NFR-02 | In each language click all six HUD links | Each page opens in one click, marked current; title differs per language; description present | As expected | Pass |
+| TC-07 | AC-07, FR-03, NFR-04 | Read Education text; scan all 18 pages | School No. 12, Karaganda Region, 2024, IS, 3rd year present; no "GPA", "/4.0" anywhere | As expected | Pass |
+| TC-08 | AC-08, FR-04, FR-05 | Open Inventory in 3 languages | 8 subjects, 6 projects each with name, role, stack; GitHub link; no percentages | As expected | Pass |
+| TC-09 | AC-09, FR-09 | Submit empty form in kk, ru, en | 3 errors in page language, `aria-invalid`, focus on name | As expected | Pass |
+| TC-10 | AC-10, FR-09 | ru form: name, email `abc@`, message; submit | Only the email error, with the "format" text | As expected | Pass |
+| TC-11 | AC-11, FR-09, NFR-04 | en form with valid data; submit; record requests | No error, status "email app is opening", no POST/fetch/XHR/document request, localStorage empty | First run flagged a toast image request — test was too strict (**DEF-02**, test defect); fixed: as expected | Pass (retest) |
+| TC-12 | AC-12, FR-08 | Open Save point in 3 languages | Privacy statement (> 200 chars, mentions cookies); no `tel:` link | As expected | Pass |
+| TC-13 | AC-13, FR-12 | Open `/en/portfolio.html`, wait; reload | Toast "Achievement unlocked: …" in `aria-live="polite"` region; not repeated after reload in the same tab | As expected | Pass |
+| TC-14 | AC-14, FR-13 | `/kk/index.html`: focus QA heading, Tab to a bug, Enter ×5 | Status shows "QA жетістігі: барлық тест өтті" | As expected | Pass |
+| TC-15 | AC-15, NFR-03 | Reduced motion on; open title, inventory, start menu; scroll | `document.getAnimations()` is empty; no toast | As expected | Pass |
+| TC-16 | AC-16, FR-14 | Open `/404.html` | "GAME OVER" heading; links to `/kk/`, `/ru/`, `/en/` home | As expected (local); real 404 status → TC-25 | Pass |
+| TC-17 | AC-17, NFR-01 | All 20 pages at 360, 768, 1280, 1920 px | `scrollWidth` ≤ viewport width | As expected | Pass |
+| TC-18 | NFR-07, DoD | Visit every page, collect internal links, request each | No response ≥ 400, no missing asset | As expected | Pass |
+| TC-19 | NFR-04, NFR-05 | Open 4 pages; record request hosts and cookies | Only same-origin requests; no cookies set by the site | As expected | Pass |
+| TC-20 | NFR-03 | JS disabled: title screen and inventory in 3 languages | Intro visible, QA zone hidden, 6 projects listed | As expected | Pass |
+| TC-21 | NFR-03 | axe-core 4.14 on all 20 pages (reduced motion) | 0 serious / critical violations | As expected | Pass |
+| TC-22 | NFR-02, browsers | Firefox 153 and WebKit 26.5: open `/en/index.html`, open resume, Esc | Dialog opens, no JS errors | As expected | Pass |
+| TC-23 | NFR-05, deployed | Open `http://<live>/` | 301 to `https://<live>/`; valid certificate | — | Pending deployment |
+| TC-24 | NFR-08, deployed | Open `/kk/index.html` on the live site, screenshot | Kazakh letters ә ғ қ ң ө ұ ү һ і render in the site fonts | — | Pending deployment |
+| TC-25 | AC-16, deployed | Open `https://<live>/no-such-page` | Status 404, GAME OVER page | — | Pending deployment |
+| TC-26 | NFR-06, deployed | Lighthouse mobile on `/ru/index.html` | Performance ≥ 90, Accessibility ≥ 90, LCP < 2.5 s | — | Pending deployment |
+| TC-27 | NFR-02, manual | Another person does the tasks in `docs/user-test.md` | Finds contact page and language switch in < 30 s each | — | Pending (student) |
+
+TC-23 – TC-26 also run automatically: `python tests/run_tests.py --base https://<live-url>`
+(TC-01 – TC-22 on the live site) plus the manual steps above.

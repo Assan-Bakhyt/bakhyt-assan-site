@@ -1,0 +1,2 @@
+# npx -y html-validate "site/**/*.html"  — 2026-12-06 19:33
+0 errors, 0 warnings (exit 0)

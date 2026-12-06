@@ -1,0 +1,17 @@
+%% Sequence: visitor switches language on the Education page (FR-10, AC-04)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant S as InfinityFree (Apache, HTTPS)
+
+    V->>B: Opens https://…/ru/education.html
+    B->>S: GET /ru/education.html
+    S-->>B: 200 HTML (lang="ru", hreflang links to kk and en)
+    B->>S: GET /assets/css/*.css, fonts, sprites (same origin)
+    S-->>B: 200 static files
+    B-->>V: "Уровни" page in Russian, switcher shows РУС as current
+    V->>B: Clicks ENG in the language switcher
+    Note over B: Link href="../en/education.html"<br/>(same page, other folder — no JS needed)
+    B->>S: GET /en/education.html
+    S-->>B: 200 HTML (lang="en")
+    B-->>V: "Levels" page in English, ENG marked aria-current

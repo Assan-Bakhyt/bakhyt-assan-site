@@ -1,0 +1,33 @@
+%% Component diagram — build pipeline, pages, shared CSS, JS feature modules, assets
+flowchart LR
+    subgraph src["Sources (repository)"]
+        json["content/kk.json<br/>content/ru.json<br/>content/en.json"]
+        build["tools/build.py"]
+        spr["site/assets/sprites/src/*.txt"]
+        s2s["tools/sprite2svg.py"]
+    end
+
+    subgraph site["site/ (deployed to htdocs)"]
+        pages["Pages<br/>index.html · 404.html<br/>kk|ru|en/ index, education,<br/>portfolio, life, plans, contact"]
+        subgraph css["assets/css"]
+            fonts["fonts.css"] --> tokens["tokens.css"] --> base["base.css"] --> layout["layout.css"] --> comp["components.css"]
+        end
+        subgraph js["assets/js (defer, optional)"]
+            sm["feature-start-menu.js<br/>FR-01"]
+            rs["feature-resume.js<br/>FR-11"]
+            ts["feature-toasts.js<br/>FR-12"]
+            bh["feature-bug-hunt.js<br/>FR-13"]
+            cf["feature-contact-form.js<br/>FR-09"]
+        end
+        svg["assets/sprites/*.svg"]
+        woff["assets/fonts/*.woff2 (OFL)"]
+        ht[".htaccess<br/>HTTPS, 404, headers"]
+    end
+
+    json --> build --> pages
+    spr --> s2s --> svg
+    pages --> css
+    pages --> js
+    pages --> svg
+    fonts --> woff
+    tests["tests/run_tests.py<br/>Playwright + axe"] -. verifies .-> pages

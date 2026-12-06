@@ -83,8 +83,8 @@ student ID, scans of certificates or other documents, teammates' names.
 | FR-01 | **Start-menu language select (signature).** The root `index.html` shows a title screen with the name and a start menu `▶ ҚАЗАҚША / РУССКИЙ / ENGLISH`. The menu is operable with ↑/↓ and Enter, by mouse/touch, and works as three plain links when JS is off. | Must |
 | FR-02 | **Title screen (home) in each language.** Shows the student's photo or pixel avatar, name, a one-line intro (Information Systems, KBTU, 3rd year; goal: QA engineer; confident in AI-assisted development) and a `PRESS START` link to the Education page, plus navigation to all sections. | Must |
 | FR-03 | **Education — Levels.** LEVEL 01: Secondary school No. 12, Karaganda Region, graduated 2024. LEVEL 02: KBTU, Information Systems, 2024 – present, 3rd year. LEVEL 03: next level — internship, summer 2027. No grades. | Must |
-| FR-04 | **Inventory — subjects.** 5–8 completed subjects, each with one honest line about what was learned or built; current-semester subjects are shown separately and labelled "in progress". No grades, no teacher names. | Must |
-| FR-05 | **Inventory — projects.** Each project (Smart Campus Room Availability Checker, ReqCheck, OneStep, Gradecast, Quat Gym, Pension Fund Evaluator) shows name, one-line description, stack, the student's role or "solo", status (finished / in progress) and a link only if the student approved publishing it. No invented metrics. | Must |
+| FR-04 | **Inventory — subjects.** 5–8 completed subjects, each with course code, official name, area tag and the semester it was completed; current-semester subjects (incl. Introduction to Machine Learning) are shown separately and labelled "in progress". No grades, no teacher names. *(changed 2026-12-06, see §12)* | Must |
+| FR-05 | **Inventory — projects.** Each project (Smart Campus Room Availability Checker, ReqCheck, OneStep, Gradecast, Quat Gym, Pension Fund Evaluator) shows name, one-line description, stack, the student's role or "solo", status only when the student confirmed it. Instead of per-project links, one card says that all projects are on GitHub and links to github.com/Assan-Bakhyt. No invented metrics. *(changed 2026-12-06, see §12)* | Must |
 | FR-06 | **Achievements & side quests.** Shows hobbies (football/futsal, reading, anime), achievements (3rd place, Winter Futsal Championship of the Republic of Kazakhstan 2019 with MFK SDYUSSHOR Saran; BCC-HUB x MNU FinTech Hackathon, Nov 2026 — participant; certificates by title only) and extracurricular activity (vice-president, KBTU dormitory student council). | Must |
 | FR-07 | **Quest log — future plans.** Lists goals with a status label (active / planned): grow into a QA engineer; internship in QA, Java & Spring backend or AI engineering in summer 2027. Status is shown as text, not only colour. | Must |
 | FR-08 | **Save point — contact.** Shows public email, LinkedIn and GitHub links, a privacy statement and a contact form with three required fields: name, email, message. No phone number. | Must |
@@ -164,28 +164,28 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | ID | Item | Covers | Priority | Iteration | Status |
 |---|---|---|---|---|---|
 | B-01 | Requirements, content inventory, privacy & ethics (this baseline) | Task 1–2 | Must | 1 | Done |
-| B-02 | Design package: design-direction.md, tokens.css, DD-01…, sitemap, wireframes, diagrams | Task 3 | Must | 1 | To do |
-| B-03 | Page skeleton, shared CSS (tokens, base, layout, components), navigation | FR-02, FR-10, NFR-07 | Must | 1 | To do |
-| B-04 | Root title screen with start-menu language select (links + keyboard) | FR-01 | Must | 1 | To do |
-| B-05 | Title screen per language (photo or avatar, intro, PRESS START) | FR-02 | Must | 1 | To do |
-| B-06 | Education — Levels page | FR-03 | Must | 1 | To do |
-| B-07 | Inventory — subjects and projects | FR-04, FR-05 | Must | 1 | To do |
-| B-08 | Achievements & side quests page | FR-06 | Must | 1 | To do |
-| B-09 | Quest log page | FR-07 | Must | 1 | To do |
-| B-10 | Save point: links, privacy statement, form + validation (mailto) | FR-08, FR-09 | Must | 1 | To do |
-| B-11 | Language switcher keeping the current page | FR-10 | Must | 1 | To do |
-| B-12 | Full KK/RU/EN text, titles, meta descriptions; glossary | NFR-08 | Must | 1 | To do |
-| B-13 | GAME OVER 404, `.htaccess` (HTTPS, headers, 404), robots.txt, sitemap.xml | FR-14, NFR-05 | Must | 1 | To do |
-| B-14 | Sprites: avatar, star, trophy, heart, book, laptop, building | FR-02 – FR-07 | Must | 1 | To do |
-| B-15 | First deploy to InfinityFree over HTTPS | CON-01, RSK-06 | Must | 1 | To do |
-| B-16 | Floating resume dialog | FR-11 | Should | 2 | To do |
-| B-17 | Achievement unlocked toasts | FR-12 | Should | 2 | To do |
-| B-18 | Bug hunt easter egg | FR-13 | Should | 2 | To do |
-| B-19 | Reduced-motion and no-JS pass | NFR-03, AC-15 | Must | 2 | To do |
-| B-20 | Tests ≥ 12, traceability table, manual test with another person | NFR-01 – NFR-08 | Must | 2 | To do |
-| B-21 | Agentic review: ≥ 3 accepted / 1 corrected / 1 rejected | Task 7 | Must | 2 | To do |
+| B-02 | Design package: design-direction.md, tokens.css, DD-01…, sitemap, wireframes, diagrams | Task 3 | Must | 1 | Done |
+| B-03 | Page skeleton, shared CSS (tokens, base, layout, components), navigation | FR-02, FR-10, NFR-07 | Must | 1 | Done |
+| B-04 | Root title screen with start-menu language select (links + keyboard) | FR-01 | Must | 1 | Done |
+| B-05 | Title screen per language (photo or avatar, intro, PRESS START) | FR-02 | Must | 1 | Done (pixel avatar; photo slot ready) |
+| B-06 | Education — Levels page | FR-03 | Must | 1 | Done |
+| B-07 | Inventory — subjects and projects | FR-04, FR-05 | Must | 1 | Done |
+| B-08 | Achievements & side quests page | FR-06 | Must | 1 | Done |
+| B-09 | Quest log page | FR-07 | Must | 1 | Done |
+| B-10 | Save point: links, privacy statement, form + validation (mailto) | FR-08, FR-09 | Must | 1 | Done |
+| B-11 | Language switcher keeping the current page | FR-10 | Must | 1 | Done |
+| B-12 | Full KK/RU/EN text, titles, meta descriptions; glossary | NFR-08 | Must | 1 | Done (KK/RU proofreading by student pending) |
+| B-13 | GAME OVER 404, `.htaccess` (HTTPS, headers, 404), robots.txt, sitemap.xml | FR-14, NFR-05 | Must | 1 | Done (sitemap.xml after the domain is known) |
+| B-14 | Sprites: avatar, star, trophy, heart, book, laptop, building | FR-02 – FR-07 | Must | 1 | Done |
+| B-15 | First deploy to InfinityFree over HTTPS | CON-01, RSK-06 | Must | 1 | To do (student: InfinityFree account) |
+| B-16 | Floating resume dialog | FR-11 | Should | 2 | Done |
+| B-17 | Achievement unlocked toasts | FR-12 | Should | 2 | Done |
+| B-18 | Bug hunt easter egg | FR-13 | Should | 2 | Done |
+| B-19 | Reduced-motion and no-JS pass | NFR-03, AC-15 | Must | 2 | Done |
+| B-20 | Tests ≥ 12, traceability table, manual test with another person | NFR-01 – NFR-08 | Must | 2 | Done for automated (22 tests); manual test pending |
+| B-21 | Agentic review: ≥ 3 accepted / 1 corrected / 1 rejected | Task 7 | Must | 2 | In progress |
 | B-22 | Final deploy, release tag, `04_Demo.txt` | Task 8 | Must | 2 | To do |
-| B-23 | Twinkling CSS night sky background | DD-01 | Could | 2 | To do |
+| B-23 | Twinkling CSS night sky background | DD-01 | Could | 2 | Done |
 | B-24 | Pause menu (`Esc` / `Ctrl+K`) | — | Won't (this release) | — | — |
 | B-25 | 8-bit sound effects with toggle | — | Won't (this release) | — | — |
 
@@ -193,4 +193,8 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 
 | Date | Change (IDs) | Reason (teacher feedback / testing / student decision) |
 |---|---|---|
-| | | |
+| 2026-12-06 | FR-04: per-subject one-line descriptions replaced by area tag + semester; Introduction to Machine Learning added to "in progress" | Student decision (AI-02): no descriptions; keep the content factual |
+| 2026-12-06 | FR-05: no per-project links; one "All my projects are on GitHub" card with the profile link; statuses shown only where confirmed | Student decision (AI-02) |
+| 2026-12-06 | FR-12: "once per visit" implemented per browser tab with `sessionStorage` (no cookies) | Design detail found during implementation; privacy statement unchanged in meaning |
+| 2026-12-06 | Privacy statement (C-42): now says the free host may set one technical bot-protection cookie | Honesty: InfinityFree free plan behaviour (PE-07) |
+| 2026-12-06 · Iteration 1 → 2 | Mobile HUD and title screen made more compact (AC-01 unchanged) | Testing: TC-04 failed for Kazakh at 360 px → DEF-01 |

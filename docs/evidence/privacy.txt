@@ -1,0 +1,6 @@
+# privacy_scan.py . --allow-email asanbahit@gmail.com — 2026-12-06 19:33
+MEDIUM email not in allow-list    LICENSES.md:15  cody@zone38.net
+MEDIUM email not in allow-list    site\assets\fonts\LICENSE-press-start-2p.txt:1  cody@zone38.net
+
+HIGH: 0 | MEDIUM: 2
+Decisions on MEDIUM findings: docs/privacy-ethics.md section 5.
