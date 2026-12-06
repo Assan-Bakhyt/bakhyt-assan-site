@@ -159,7 +159,13 @@
 
 @media (max-width: 520px) {
   .cv div { grid-template-columns: 1fr; gap: 0; }
-  .title-screen__art { gap: var(--s-6); }
+  .screen--title { padding-top: var(--s-4); }
+  .title-screen__art { gap: var(--s-6); margin-bottom: var(--s-3); }
+  .title-screen__art .portrait { width: 96px; height: 96px; }        /* x6, still a whole multiple */
+  .title-screen__art .resume__sprite { width: 64px; height: 64px; }  /* x4 */
+  .title-screen__name { font-size: 1.5rem; }
+  .title-screen__role { font-size: 1.25rem; margin-bottom: var(--s-2); }
+  .title-screen__intro { font-size: 1rem; margin-bottom: var(--s-6); }
 }
 
 /* ---------- QA zone / bug hunt (FR-13) ---------- */
