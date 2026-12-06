@@ -129,7 +129,7 @@ def body_index(c):
   <section class="title-screen" aria-labelledby="page-title">
     <div class="title-screen__art">
       {portrait}
-      <a class="resume" href="portfolio.html" data-resume-open aria-haspopup="dialog" title="{e(p['resumeOpen'])}">
+      <a class="resume" href="portfolio.html" data-resume-open data-open-label="{e(p['resumeOpen'])}">
         {sprite('resume', 5, cls='resume__sprite')}
         <span class="resume__caption">{e(p['resumeCaption'])}</span>
       </a>

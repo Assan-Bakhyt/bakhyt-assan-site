@@ -11,6 +11,10 @@
     dialog.showModal();
   };
 
+  // Only now does the link really open a popup, so announce it (review R-13).
+  opener.setAttribute('aria-haspopup', 'dialog');
+  opener.title = opener.dataset.openLabel;
+
   opener.addEventListener('click', open);               // mouse, touch and Enter on a link
   opener.addEventListener('keydown', (event) => {       // links do not react to Space by default
     if (event.key === ' ') open(event);
