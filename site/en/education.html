@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <script src="../assets/js/feature-theme.js"></script>
+<script src="../assets/js/feature-menu.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-education">
@@ -23,25 +24,36 @@
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Bakhyt Assan</span></a>
+    <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu" hidden>
+      <span class="menu-btn__icon" aria-hidden="true"></span><span>Menu</span></button>
+  </div>
+  <div class="drawer" id="menu" data-menu>
+    <div class="drawer__head">
+      <p class="drawer__title" id="menu-title">Menu</p>
+      <button class="drawer__close" type="button" data-menu-close aria-label="Close menu" hidden>&#x2715;</button>
+    </div>
+    <nav class="hud__nav" aria-label="Main navigation">
+      <ol>
+      <li><a href="index.html"><span class="nav__game">Start</span><span class="nav__plain">Home</span></a></li>
+      <li><a href="education.html" aria-current="page"><span class="nav__game">Levels</span><span class="nav__plain">Education</span></a></li>
+      <li><a href="portfolio.html"><span class="nav__game">Inventory</span><span class="nav__plain">Subjects &amp; projects</span></a></li>
+      <li><a href="life.html"><span class="nav__game">Achievements</span><span class="nav__plain">Hobbies &amp; activities</span></a></li>
+      <li><a href="plans.html"><span class="nav__game">Quest log</span><span class="nav__plain">Plans</span></a></li>
+      <li><a href="contact.html"><span class="nav__game">Save point</span><span class="nav__plain">Contact</span></a></li>
+      </ol>
+    </nav>
     <div class="hud__tools">
-      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <p class="drawer__label">Language</p>
       <ul class="lang-switch" aria-label="Language">
       <li><a href="../kk/education.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
-    <li><a href="../ru/education.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
-    <li><a href="../en/education.html" hreflang="en" lang="en" aria-current="true"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
+      <li><a href="../ru/education.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
+      <li><a href="../en/education.html" hreflang="en" lang="en" aria-current="true"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
       </ul>
+      <p class="drawer__label drawer__label--theme" hidden>Theme</p>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Switch to light theme" data-to-dark="Switch to dark theme" aria-label="Switch to light theme"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
     </div>
   </div>
-  <nav class="hud__nav" aria-label="Main navigation">
-    <ol>
-    <li><a href="index.html"><span class="nav__game">Start</span><span class="nav__plain">Home</span></a></li>
-    <li><a href="education.html" aria-current="page"><span class="nav__game">Levels</span><span class="nav__plain">Education</span></a></li>
-    <li><a href="portfolio.html"><span class="nav__game">Inventory</span><span class="nav__plain">Subjects &amp; projects</span></a></li>
-    <li><a href="life.html"><span class="nav__game">Achievements</span><span class="nav__plain">Hobbies &amp; activities</span></a></li>
-    <li><a href="plans.html"><span class="nav__game">Quest log</span><span class="nav__plain">Plans</span></a></li>
-    <li><a href="contact.html"><span class="nav__game">Save point</span><span class="nav__plain">Contact</span></a></li>
-    </ol>
-  </nav>
+  <div class="drawer-backdrop" data-menu-backdrop hidden></div>
 </header>
 <main id="main" class="screen">
   <h1 id="page-title">Levels</h1>
@@ -57,7 +69,7 @@
       </div>
     </li>
     <li class="level level--active" data-achievement="KBTU — Kazakh-British Technical University">
-      <img class="sprite level__sprite level__logo" src="../assets/icons/kbtu.svg" alt="" width="75" height="57" aria-hidden="true">
+      <img class="sprite level__sprite level__logo" src="../assets/icons/kbtu.svg" alt="" width="80" height="60" aria-hidden="true">
       <div class="level__body">
         <p class="level__num">Level 02</p>
         <h2 class="level__name">KBTU — Kazakh-British Technical University</h2>
@@ -66,7 +78,7 @@
       </div>
     </li>
     <li class="level level--locked" data-achievement="Next level: internship">
-      <img class="sprite level__sprite" src="../assets/sprites/flag.svg" alt="" width="60" height="60" aria-hidden="true">
+      <img class="sprite level__sprite" src="../assets/sprites/flag.svg" alt="" width="80" height="80" aria-hidden="true">
       <div class="level__body">
         <p class="level__num">Level 03</p>
         <h2 class="level__name">Next level: internship</h2>

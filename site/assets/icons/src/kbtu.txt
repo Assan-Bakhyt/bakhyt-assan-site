@@ -1,25 +1,36 @@
-# KBTU — pixel rendering of the logo of Kazakh-British Technical University.
-# NOT original art: the logo is a trademark of KBTU, redrawn on a pixel grid so it
-# matches the site; used only to identify the student's university (LICENSES.md).
+# KBTU — the logo of Kazakh-British Technical University sampled on a pixel grid.
+# NOT original art: the logo is a trademark of KBTU, shown only to identify the
+# student's university (LICENSES.md). Made from the student-supplied logo file.
 . transparent
 N #032f6c
 ---
-.........................
-........NNNNNNNNN........
-.NNNN..NNNNNNNNNNN..NNNN.
-.N..N..N.N.N.N.N.N..N..N.
-.N..N..N.N.N.N.N.N..N..N.
-.N..N..N.N.N.N.N.N..N..N.
-.NNNN..N.N.N.N.N.N..NNNN.
-.NNNNNNNNNNNNNNNNNNNNNNN.
-.........................
-.NNNNNNNNNNNNNNNNNNNNNNN.
-.........................
-.N...N.NNNN..NNNNN.N...N.
-.N..N..N...N...N...N...N.
-.N.N...N...N...N...N...N.
-.NN....NNNN....N...N...N.
-.N.N...N...N...N...N...N.
-.N..N..N...N...N...N...N.
-.N...N.NNNN....N....NNN..
-.........................
+........................................
+..........NNNNNNNNNNNNNNNNNNNN..........
+.......NNNNNNNNNNNNNNNNNNNNNNNNNN.......
+.......NNNNNNNNNNNNNNNNNNNNNNNNNN.......
+.......NNNNNNNNNNNNNNNNNNNNNNNNN........
+..NNNNN.NN.N....N......N.N....NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+..NNNNN.NN.N..N.N.N..N.N.N..N.NN.NNNNN..
+.NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.
+.NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN.
+........................................
+........................................
+........................................
+........................................
+..NNN...NN..NNNNNN...NNNNNNNN.NNN....N..
+..NN...N.....NN..NN.....NN.....NN....N..
+..NN..N......NN..NN.....NN.....NN....N..
+..NN.NN......NN..NN.....NN.....NN....N..
+..NNNNN......NNNNN......NN.....NN....N..
+..NN..NN.....NN...NN....NN.....NN....N..
+..NN..NNN....NN...NN....NN.....NN....N..
+..NN...NNN...NN...NN....NN.....NN....N..
+.NNNN...NNN.NNNNNNN....NNNN.....NNNNN...
+........................................

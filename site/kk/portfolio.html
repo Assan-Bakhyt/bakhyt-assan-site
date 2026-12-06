@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../assets/css/layout.css">
 <link rel="stylesheet" href="../assets/css/components.css">
 <script src="../assets/js/feature-theme.js"></script>
+<script src="../assets/js/feature-menu.js" defer></script>
 <script src="../assets/js/feature-toasts.js" defer></script>
 </head>
 <body class="page-portfolio">
@@ -23,25 +24,36 @@
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бақыт Асан</span></a>
+    <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu" hidden>
+      <span class="menu-btn__icon" aria-hidden="true"></span><span>Мәзір</span></button>
+  </div>
+  <div class="drawer" id="menu" data-menu>
+    <div class="drawer__head">
+      <p class="drawer__title" id="menu-title">Мәзір</p>
+      <button class="drawer__close" type="button" data-menu-close aria-label="Мәзірді жабу" hidden>&#x2715;</button>
+    </div>
+    <nav class="hud__nav" aria-label="Негізгі навигация">
+      <ol>
+      <li><a href="index.html"><span class="nav__game">Бастау</span><span class="nav__plain">Басты бет</span></a></li>
+      <li><a href="education.html"><span class="nav__game">Деңгейлер</span><span class="nav__plain">Білім</span></a></li>
+      <li><a href="portfolio.html" aria-current="page"><span class="nav__game">Инвентарь</span><span class="nav__plain">Пәндер мен жобалар</span></a></li>
+      <li><a href="life.html"><span class="nav__game">Жетістіктер</span><span class="nav__plain">Хобби мен белсенділік</span></a></li>
+      <li><a href="plans.html"><span class="nav__game">Квест журналы</span><span class="nav__plain">Жоспарлар</span></a></li>
+      <li><a href="contact.html"><span class="nav__game">Сақтау нүктесі</span><span class="nav__plain">Байланыс</span></a></li>
+      </ol>
+    </nav>
     <div class="hud__tools">
-      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Жарық тақырыпқа ауысу" data-to-dark="Қараңғы тақырыпқа ауысу" aria-label="Жарық тақырыпқа ауысу"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
+      <p class="drawer__label">Тіл</p>
       <ul class="lang-switch" aria-label="Тіл">
       <li><a href="../kk/portfolio.html" hreflang="kk" lang="kk" aria-current="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
-    <li><a href="../ru/portfolio.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
-    <li><a href="../en/portfolio.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
+      <li><a href="../ru/portfolio.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
+      <li><a href="../en/portfolio.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
       </ul>
+      <p class="drawer__label drawer__label--theme" hidden>Тақырып</p>
+      <button class="theme-toggle" type="button" data-theme-toggle hidden data-to-light="Жарық тақырыпқа ауысу" data-to-dark="Қараңғы тақырыпқа ауысу" aria-label="Жарық тақырыпқа ауысу"><img class="sprite theme-toggle__sun" src="../assets/sprites/sun.svg" alt="" width="22" height="22"><img class="sprite theme-toggle__moon" src="../assets/sprites/moon.svg" alt="" width="22" height="22"></button>
     </div>
   </div>
-  <nav class="hud__nav" aria-label="Негізгі навигация">
-    <ol>
-    <li><a href="index.html"><span class="nav__game">Бастау</span><span class="nav__plain">Басты бет</span></a></li>
-    <li><a href="education.html"><span class="nav__game">Деңгейлер</span><span class="nav__plain">Білім</span></a></li>
-    <li><a href="portfolio.html" aria-current="page"><span class="nav__game">Инвентарь</span><span class="nav__plain">Пәндер мен жобалар</span></a></li>
-    <li><a href="life.html"><span class="nav__game">Жетістіктер</span><span class="nav__plain">Хобби мен белсенділік</span></a></li>
-    <li><a href="plans.html"><span class="nav__game">Квест журналы</span><span class="nav__plain">Жоспарлар</span></a></li>
-    <li><a href="contact.html"><span class="nav__game">Сақтау нүктесі</span><span class="nav__plain">Байланыс</span></a></li>
-    </ol>
-  </nav>
+  <div class="drawer-backdrop" data-menu-backdrop hidden></div>
 </header>
 <main id="main" class="screen">
   <h1 id="page-title">Инвентарь</h1>

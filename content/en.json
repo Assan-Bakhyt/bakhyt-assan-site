@@ -39,6 +39,12 @@
     "theme": {
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"
+    },
+    "menu": {
+      "open": "Menu",
+      "close": "Close menu",
+      "title": "Menu",
+      "theme": "Theme"
     }
   },
   "index": {

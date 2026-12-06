@@ -17,9 +17,9 @@ body {
   line-height: var(--lh-body);
   color: var(--ink);
   background-color: var(--bg-night);
-  /* Two star layers drawn from original sprites, scaled x4 so each star is one UI pixel. */
-  background-image: url("../sprites/stars.svg"), linear-gradient(var(--bg-deep), var(--bg-night) 70%);
-  background-size: 192px 192px, 100% 100%;
+  /* Soft round stars (tools/starfield.py) over a deep night gradient: calm, not pixelated. */
+  background-image: url("../img/stars.svg"), linear-gradient(var(--bg-deep), var(--bg-night) 70%);
+  background-size: 512px 512px, 100% 100%;
   background-attachment: fixed;
   overflow-wrap: break-word;
 }
@@ -31,7 +31,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("../sprites/stars-twinkle.svg") 0 0 / 192px 192px;
+  background: url("../img/stars-twinkle.svg") 0 0 / 512px 512px;
   /* WCAG 2.2.2: decorative motion stops by itself within 5 s (one 3 s cycle). */
   animation: twinkle 3s steps(2, jump-none) 1;
 }

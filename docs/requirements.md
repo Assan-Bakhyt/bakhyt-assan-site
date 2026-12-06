@@ -94,7 +94,8 @@ student ID, scans of certificates or other documents, teammates' names.
 | FR-12 | **Achievement unlocked toasts (signature).** The first time each main section scrolls into view, a toast "Achievement unlocked: <section>" (in the page language) appears for about 3 s, announced through `aria-live="polite"`. One toast at a time; each section only once per visit; no toasts when reduced motion is requested. | Should |
 | FR-13 | **Timeline (signature, replaces the bug hunt in iteration 3).** A "Timeline" panel on the home page shows the student's path as a dotted level line with gem markers: 2017 football, 2019 MFK Saran / 3rd place, 2024 school → KBTU, 2026–2027 student council, Nov 2026 hackathon, summer 2027 internship (planned, shown as an empty gem). Date, category and label for each event in the page language. `<` and `>` buttons scroll it by one event; without JS it is a horizontally scrollable list. | Should |
 | FR-15 | **Light / dark theme.** A sun/moon switch in the HUD changes the whole site between the night palette (default) and a day palette. First visit follows the system setting; the choice is kept in `localStorage` (no cookie) and used on every page. Both palettes meet WCAG AA contrast. Without JS the site stays in the dark theme. | Should |
-| FR-16 | **Living background, pause and smooth page changes.** The faint pixel icons of the real tech stack and the floating resume move up and down all the time (one cycle = 2 s, in hard steps). "Reduce motion" in the system settings stops it; there is no pause button (student decision, see Changes). Moving between pages uses a short stepped fade (cross-document View Transitions, where supported); switching the theme grows the new theme as a circle from the switch. "Reduce motion" turns all of this off too. | Should |
+| FR-16 | **Living background, pause and smooth page changes.** The faint icons of the real tech stack and the floating resume move up and down all the time (one cycle = 2 s, in hard steps). "Reduce motion" in the system settings stops it; there is no pause button (student decision, see Changes). Moving between pages uses a short stepped fade (cross-document View Transitions, where supported); switching the theme grows the new theme as a circle from the switch. "Reduce motion" turns all of this off too. | Should |
+| FR-17 | **Menu drawer (iteration 6).** With JS, the HUD shows only the home link and one MENU button (Мәзір / Меню / Menu). It opens a side panel with the six screens (current one marked), the language switcher and the theme switch. Focus moves into the panel; Esc, the ✕ button or a click on the dimmed page closes it and returns focus to MENU; the page behind is `inert`. Without JS the same links are shown in the header as before. | Should |
 | FR-14 | **GAME OVER (404).** Unknown URLs return `404.html` styled as "GAME OVER — CONTINUE?" with links to the home page in all three languages. | Must |
 
 ## 9. Non-functional requirements
@@ -127,7 +128,7 @@ menu and keep it while I browse, so that I can read the whole site in Kazakh. *(
 **US-03** — As the course teacher, I want to find education, subjects, hobbies,
 achievements, extracurricular activities, projects, plans and contacts in every
 language, so that I can assess the required content. *(FR-03 – FR-08, FR-10)*
-- **AC-06:** Given the home page in any language, when the teacher uses the main navigation, then each of the six pages opens in one click and has a translated `<title>` and meta description.
+- **AC-06:** Given the home page in any language, when the teacher uses the main navigation, then each of the six pages opens from the menu (MENU, then the section; iteration 6) and has a translated `<title>` and meta description.
 - **AC-07:** Given the Education page, then it shows Secondary school No. 12 (Karaganda Region, 2024) and KBTU — Information Systems, 3rd year, and no grade or GPA appears anywhere on the page.
 
 **US-04** — As a recruiter, I want to see real projects with the student's role and
@@ -150,6 +151,7 @@ site among others. *(FR-12, FR-13)*
 - **AC-14:** Given the timeline on the home page in any language, then it lists 6 events with date, category and label, the planned event is marked as planned, and the `>` / `<` buttons scroll it by one event with Tab + Enter only.
 - **AC-19:** Given the home page, when 2.5 s have passed, then the background icons and the resume are still moving; given "reduce motion" is on, then nothing moves.
 - **AC-18:** Given a visitor whose system uses a light theme, when they open any page, then it is light; when they press the theme switch, the whole site changes theme and stays that way on the next page; the switch's label is in the page language.
+- **AC-20:** Given any page on desktop or a 360 px phone, then the sections, languages and theme switch are hidden behind one MENU button in the page language; when MENU is pressed, a side panel shows all of them with focus on the current section; Esc or a click outside closes it and focus returns to MENU; without JS the links are visible in the header.
 - **AC-15:** Given the system setting "reduce motion" is on, when any page loads, then nothing floats, blinks or wanders, no toasts appear, and all content is still shown.
 
 **US-08** — As a visitor who followed a broken link, I want a clear way back, so that
@@ -194,6 +196,7 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | B-27 | Real photo in a pixel frame; faint icons of the real tech stack behind the pages | FR-02, DD-01 | Could | 3 | Done |
 | B-28 | Always-moving background, page and theme transitions (pause button removed in iteration 5) | FR-16 | Should | 4 | Done |
 | B-29 | Pixel KBTU logo, pixel tech icons, new sprites (books, TV), Telegram contact, richer hobby texts | FR-02, FR-06, FR-08 | Should | 4 | Done |
+| B-30 | Menu drawer for sections, languages, theme; smoother sprites (Scale2x), vector tech icons, soft starfield, new flag sprite | FR-16, FR-17 | Should | 6 | Done |
 | B-24 | Pause menu (`Esc` / `Ctrl+K`) | — | Won't (this release) | — | — |
 | B-25 | 8-bit sound effects with toggle | — | Won't (this release) | — | — |
 
@@ -206,6 +209,7 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | 2026-12-06 | FR-12: "once per visit" implemented per browser tab with `sessionStorage` (no cookies) | Design detail found during implementation; privacy statement unchanged in meaning |
 | 2026-12-06 | Privacy statement (C-42): now says the free host may set one technical bot-protection cookie | Honesty: InfinityFree free plan behaviour (PE-07) |
 | 2026-12-06 · Iteration 1 → 2 | Mobile HUD and title screen made more compact (AC-01 unchanged) | Testing: TC-04 failed for Kazakh at 360 px → DEF-01 |
+| 2026-12-06 · Iteration 6 | New FR-17 / AC-20: sections, language switcher and theme switch moved into a MENU side drawer (AC-06 now "two clicks"). Visual quality: sprites smoothed with Scale2x (`sprite2svg.py --smooth`), tech icons back to the original Simple Icons vectors, pixel starfield replaced by soft round stars (`tools/starfield.py`), Level 03 flag redrawn, KBTU logo redrawn on a finer 40×30 grid | Student: "the pixels hurt the eyes; hide the language and theme switch in a sidebar; hide the sections too" (AI-09) |
 | 2026-12-06 · Iteration 5 (UX) | Readability and mobile pass after a pasted UX review: body font IBM Plex Sans, light theme with the same yellow fills, background icons only in the margins, one-row phone menu, tap targets ≥ 44 px, vertical timeline on phones, equal card columns, stack as tags, "My projects" button, form button "Open in email app". FR/AC unchanged | Student: "do what you think is needed" (AI-08) |
 | 2026-12-06 · Iteration 5 | FR-16 / AC-19: pause button removed. Known accessibility limitation accepted by the student: continuous background motion has no on-page pause (WCAG 2.2.2); visitors who need still pages get them through the system "reduce motion" setting (AC-15, TC-15, TC-30) | Student decision (AI-07) |
 | 2026-12-06 · Iteration 4 | New FR-16 / AC-19: background and resume always move (2 s cycle) with a pause button; this replaces the R-09 rule "all motion stops within 5 s" — WCAG 2.2.2 is now met by the pause button instead. Page and theme transitions. KBTU logo and tech icons redrawn as pixel art (kept out of `sprites/` because they are third-party logos). Reading and anime texts, GitHub button text, Telegram @Sandew added | Student decision after viewing the site (AI-06) |

@@ -1,8 +1,8 @@
-# Automated test results — 2026-12-06 21:24 (Asia/Almaty)
+# Automated test results — 2026-12-06 21:38 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
-**24 passed · 0 failed · 3 skipped**
+**25 passed · 0 failed · 3 skipped**
 
 | Test | Title | Covers | Result | Note |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-03 | Without JavaScript the start menu is three working links | AC-05, NFR-03 | PASS |  |
 | TC-04 | Title screen at 360×740: name, role and goal visible without scrolling (all languages) | AC-01, FR-02 | PASS |  |
 | TC-05 | Floating resume: click/Space opens the dialog, Esc closes and returns focus | AC-02, FR-11 | PASS |  |
-| TC-06 | Navigation: all six pages open in one click; titles and descriptions translated | AC-06, FR-10, NFR-02 | PASS |  |
+| TC-06 | Navigation: all six pages open from the menu (two clicks); titles and descriptions translated | AC-06, FR-10, FR-17, NFR-02 | PASS |  |
 | TC-07 | Education shows school No. 12 (2024) and KBTU IS 3rd year; no grades anywhere | AC-07, FR-03, NFR-04 | PASS |  |
 | TC-08 | Inventory: 6 projects, each with name, description, stack and role; GitHub link present | AC-08, FR-04, FR-05 | PASS |  |
 | TC-09 | Form: empty submit shows three errors in the page language, focus on the name field | AC-09, FR-09 | PASS |  |
@@ -29,6 +29,7 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-21 | Accessibility: axe-core finds no serious or critical violations (dark and light theme) | NFR-03, FR-15 | PASS |  |
 | TC-29 | Theme: follows the system, the switch toggles it, the choice is kept on other pages | AC-18, FR-15 | PASS |  |
 | TC-30 | Motion: background icons and resume keep moving after 2.5 s; reduced motion stops them | AC-19, FR-16 | PASS |  |
+| TC-31 | Menu drawer: sections, languages and theme hidden until MENU; focus, Esc, backdrop, inert page | AC-20, FR-17 | PASS |  |
 | TC-22 | Browsers: title screen and resume dialog work in Firefox and WebKit | NFR-02, browsers | PASS |  |
 | TC-23 | Live: http:// redirects to https:// (301) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |
 | TC-25 | Live: unknown URL answers 404 with the GAME OVER page | AC-16, FR-14 | SKIP | live-only: run with --base https://<live-url> |

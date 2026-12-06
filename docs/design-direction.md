@@ -92,7 +92,8 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
 ## Iteration 4 changes (2026-12-06, student decision)
 
 - **Everything pixel**: the KBTU logo and the tech icons are redrawn on pixel grids
-  (`site/assets/icons/src/*.txt` → `sprite2svg.py`); new original sprites `books`
+  (`site/assets/icons/src/*.txt` → `sprite2svg.py`; tech icons went back to vectors in
+  iteration 6); new original sprites `books`
   (three genres) and `tv` (anime, no characters from any show).
 - **Living background** (FR-16): icons and resume bob every 2 s in hard steps, out of
   phase. The pause/play button added for WCAG 2.2.2 was removed in iteration 5 at the
@@ -113,3 +114,16 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
 - **Hero**: a second, explicit button "My projects"; form button says "Open in email app".
 - Not done, needs the student's real data: per-project GitHub / demo links and screenshots,
   a downloadable resume PDF, certificate dates and verification links.
+
+## Iteration 6 changes (2026-12-06, student: "the pixels hurt the eyes")
+
+- **Softer pixels**: `sprite2svg.py` runs Scale2x twice (`--smooth 2`), so diagonal edges of
+  every sprite are rounded while the shapes stay hand-drawn; the `<img>` size is unchanged.
+  The Level 03 flag is now a gold pennant with a star (the old checkerboard turned muddy).
+  The KBTU logo is redrawn on a finer 40×30 grid.
+- **Background**: the star sky is no longer square pixels — `tools/starfield.py` draws soft
+  round stars of different sizes with a few glows (512 px tile, original). The tech icons
+  are the original Simple Icons vectors again, faint and moving.
+- **Menu drawer** (FR-17): the HUD keeps only the avatar + name and one MENU button. The
+  "pause menu" slides in from the right in 6 steps and holds the six screens (big tiles),
+  the language switcher and the theme switch. Without JS the header shows them as before.

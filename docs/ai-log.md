@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 8 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 9 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -714,6 +714,54 @@ kept because the site is the coursework submission.
 Screenshots (ru 1440 light, kk 360 dark, en portfolio light, ru 360 timeline);
 `run_tests.py` 24 passed, 0 failed, 3 skipped; axe 0 serious in both themes; privacy
 0 HIGH; i18n 0 errors; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-09 · implementation (softer pixels, menu drawer)
+
+- **Date/time:** 2026-12-06, ~21:25 – 21:45 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** 4 screenshots (Level 03 flag, GitHub card with the floppy sprite,
+  quest log with scroll sprites, a reference night sky with soft round stars).
+
+### Exact prompt (verbatim)
+
+```text
+прорисуй иконки во первых во второых сделай фон не таким прям пикспельным в целом сделай чуть качевтвенне именно по пикселям а то глаза режит также убери переключатель языков и темы может в отдельный сайдбар и также как нибудь придумай чтобы разделы тоже не просто висели в заголовке а были скрыты
+```
+
+### Response summary
+
+- `tools/sprite2svg.py`: optional Scale2x smoothing (`--smooth N`, default 2) rounds the
+  diagonal edges of every sprite; `build.py` keeps the display size via `data-up`.
+- Level 03 flag redrawn (gold pennant with a star); KBTU logo redrawn on a 40×30 grid.
+- Tech icons back to the original Simple Icons vectors (`site/assets/icons/tech/`); the
+  pixel versions and `tools/icon2pixel.py` were removed.
+- New `tools/starfield.py`: soft round stars with a few glows instead of square pixel stars.
+- New FR-17 / AC-20: a MENU button opens a side drawer with the six sections, the language
+  switcher and the theme switch (`feature-menu.js`): focus moves in, Esc / ✕ / click outside
+  closes and returns focus, the page behind is `inert`. Without JS the header is unchanged.
+- Tests: TC-02, TC-06, TC-29 open the menu first; TC-20 checks the no-JS header; new TC-31.
+
+### Problems found
+
+- `aria-label` on the drawer `<div>` failed html-validate (a plain div has no role); the
+  name is now set by the script together with `role="dialog"` (`aria-labelledby`).
+- The open drawer was drawn under the page cards: `.hud` has a `view-transition-name`, so it
+  is its own stacking context; fixed by giving the header `position: relative; z-index: 40`.
+- Scale2x turned the flag's checkerboard into a muddy pattern; the flag was redrawn with
+  solid areas.
+
+### Verification
+
+Screenshots (ru 1366 light open/closed, ru 360 light, kk 360 dark open, ru pages dark,
+sprite sheet); `run_tests.py --axe` 25 passed, 0 failed, 3 skipped (live-only); axe with
+the drawer open, both themes, 1280 and 360 px: 0 violations; privacy 0 HIGH; i18n 0 errors;
+html-validate OK.
 
 ### Student evaluation
 

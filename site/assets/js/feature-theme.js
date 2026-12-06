@@ -15,6 +15,7 @@
     start = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
   root.dataset.theme = start;
+  root.classList.add('js');           // CSS: with JS the header menu becomes a side drawer (FR-17)
 
   // The button exists only after the HTML is parsed.
   document.addEventListener('DOMContentLoaded', function () {
@@ -34,6 +35,8 @@
     }
 
     btn.hidden = false;
+    var cap = document.querySelector('.drawer__label--theme');
+    if (cap) cap.hidden = false;
     label();
     btn.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';

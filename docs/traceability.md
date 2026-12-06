@@ -10,7 +10,7 @@ Every acceptance criterion has at least one executed test. Evidence:
 | AC-03 | US-02 | FR-01, FR-10 | `feature-start-menu.js`, `site/index.html` | TC-01 | Pass |
 | AC-04 | US-02 | FR-10 | DD-02, language switcher in `header()` | TC-02 | Pass |
 | AC-05 | US-02 | FR-01, NFR-03 | plain links in `root_index()` | TC-03 | Pass |
-| AC-06 | US-03 | FR-03 – FR-08, FR-10, NFR-02 | HUD `<ol>` navigation, translated `<title>`/description | TC-06, `check_i18n.py` | Pass |
+| AC-06 | US-03 | FR-03 – FR-08, FR-10, FR-17, NFR-02 | HUD `<ol>` navigation (in the menu drawer), translated `<title>`/description | TC-06, `check_i18n.py` | Pass |
 | AC-07 | US-03 | FR-03, NFR-04 | `body_education`, `content/*.json` | TC-07 | Pass |
 | AC-08 | US-04 | FR-04, FR-05 | `body_portfolio` | TC-08 | Pass |
 | AC-09 | US-05 | FR-08, FR-09 | `feature-contact-form.js` | TC-09 | Pass |
@@ -21,6 +21,7 @@ Every acceptance criterion has at least one executed test. Evidence:
 | AC-14 | US-07 | FR-13 | `feature-timeline.js`, `.timeline` (components.css), `timeline_items()` (build.py) | TC-14, TC-20 | Pass |
 | AC-19 | US-07 | FR-16 | `.tech-sky__icon` / `.resume__sprite` animations, `@view-transition` (base.css) | TC-30, TC-15 | Pass |
 | AC-18 | US-07 | FR-15 | `feature-theme.js`, `:root[data-theme="light"]` (tokens.css) | TC-29, TC-21 | Pass |
+| AC-20 | US-03 | FR-17 | `header()` drawer (build.py), `feature-menu.js`, `.js .drawer` (layout.css) | TC-31, TC-20, TC-21 | Pass |
 | AC-15 | US-07 | NFR-03 | `base.css` reduced-motion block, `feature-toasts.js` | TC-15 | Pass |
 | AC-16 | US-08 | FR-14 | `site/404.html`, `.htaccess ErrorDocument` | TC-16 (local), TC-25 (live) | Pass locally · live pending |
 | AC-17 | US-09 | NFR-01, NFR-08 | `layout.css` grids, `overflow-wrap` | TC-17 | Pass |
@@ -48,4 +49,5 @@ Every acceptance criterion has at least one executed test. Evidence:
 | Timeline | FR-13 | TC-14, TC-20 |
 | Light / dark theme | FR-15 | TC-29, TC-21 |
 | Living background | FR-16 | TC-30, TC-15 |
+| Menu drawer | FR-17 | TC-31, TC-20 |
 | GAME OVER page | FR-14 | TC-16, TC-25 |

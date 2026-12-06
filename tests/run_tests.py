@@ -84,6 +84,7 @@ def tc01(ctx):
 @test("TC-02", "Language switcher keeps the current page (ru/education → en/education)", "AC-04, FR-10")
 def tc02(ctx):
     p = ctx.page("ru/education.html")
+    p.click("[data-menu-open]")               # FR-17: languages live in the menu drawer
     p.click('.lang-switch a[hreflang="en"]')
     p.wait_for_url("**/en/education.html")
     check(p.evaluate("document.documentElement.lang") == "en", "lang is not en")
@@ -123,12 +124,13 @@ def tc05(ctx):
     check(not p.evaluate("document.getElementById('resume-dialog').open"), "close button did not close")
 
 
-@test("TC-06", "Navigation: all six pages open in one click; titles and descriptions translated", "AC-06, FR-10, NFR-02")
+@test("TC-06", "Navigation: all six pages open from the menu (two clicks); titles and descriptions translated", "AC-06, FR-10, FR-17, NFR-02")
 def tc06(ctx):
     titles = {}
     for lang in LANGS:
         p = ctx.page(f"{lang}/index.html")
         for i, page in enumerate(PAGES):
+            p.click("[data-menu-open]")
             p.locator(".hud__nav a").nth(i).click()
             p.wait_for_url(f"**/{lang}/{page}.html")
             check(p.locator(f'.hud__nav a[href="{page}.html"]').get_attribute("aria-current") == "page", f"{lang}/{page}: not marked current")
@@ -331,6 +333,9 @@ def tc20(ctx):
         check(p.locator(".timeline__event").count() == 6, f"{lang}: timeline missing without JS")
         check(p.locator("[data-timeline-next]").is_hidden(), f"{lang}: arrows visible without JS")
         check(p.locator("[data-theme-toggle]").is_hidden(), f"{lang}: theme switch visible without JS")
+        check(p.locator("[data-menu-open]").is_hidden(), f"{lang}: menu button visible without JS")
+        check(p.locator(".hud__nav a").nth(5).is_visible(), f"{lang}: sections not in the header without JS")
+        check(p.locator(".lang-switch a").nth(2).is_visible(), f"{lang}: languages not in the header without JS")
         overflow = p.evaluate("getComputedStyle(document.querySelector('[data-timeline-track]')).overflowX")
         check(overflow == "auto", f"{lang}: timeline cannot be scrolled without JS")
         check(p.locator(".title-screen__intro").is_visible(), f"{lang}: intro not visible")
@@ -360,6 +365,7 @@ def tc29(ctx):
     p = ctx.page("en/index.html", scheme="light")
     theme = lambda: p.evaluate("document.documentElement.dataset.theme")
     check(theme() == "light", f"system light not followed: {theme()}")
+    p.click("[data-menu-open]")               # FR-17: the switch lives in the menu drawer
     btn = p.locator("[data-theme-toggle]")
     check(btn.get_attribute("aria-label") == "Switch to dark theme", f"label: {btn.get_attribute('aria-label')}")
     btn.focus()
@@ -387,6 +393,37 @@ def tc30(ctx):
     q = ctx.page("ru/index.html", reduced=True)
     q.wait_for_timeout(500)
     check(q.evaluate("document.getAnimations().length") == 0, "reduced motion: something still moves")
+
+
+@test("TC-31", "Menu drawer: sections, languages and theme hidden until MENU; focus, Esc, backdrop, inert page", "AC-20, FR-17")
+def tc31(ctx):
+    for width in (1280, 360):
+        p = ctx.page("kk/plans.html", width=width, height=740)
+        btn = p.locator("[data-menu-open]")
+        check(btn.is_visible(), f"{width}: menu button not visible")
+        check(btn.inner_text().strip() == "Мәзір", f"{width}: button not translated: {btn.inner_text()}")
+        check(not p.locator(".hud__nav a").first.is_visible(), f"{width}: sections visible before opening")
+        check(not p.locator("[data-theme-toggle]").is_visible(), f"{width}: theme switch visible before opening")
+        btn.click()
+        p.wait_for_timeout(400)
+        check(btn.get_attribute("aria-expanded") == "true", f"{width}: aria-expanded not true")
+        check(p.evaluate("document.activeElement.getAttribute('aria-current')") == "page",
+              f"{width}: focus not on the current section")
+        check(p.locator(".lang-switch a").nth(2).is_visible(), f"{width}: languages not shown in the drawer")
+        check(p.locator("[data-theme-toggle]").is_visible(), f"{width}: theme switch not shown in the drawer")
+        check(p.evaluate("document.querySelector('main').inert"), f"{width}: page behind the drawer not inert")
+        box = p.locator("[data-menu]").bounding_box()
+        check(box["x"] + box["width"] <= width + 1 and box["x"] >= 0, f"{width}: drawer outside the screen {box}")
+        p.keyboard.press("Escape")
+        p.wait_for_timeout(400)
+        check(btn.get_attribute("aria-expanded") == "false", f"{width}: Esc did not close")
+        check(p.evaluate("document.activeElement.hasAttribute('data-menu-open')"), f"{width}: focus not returned")
+        btn.click()
+        p.wait_for_timeout(400)
+        p.mouse.click(5, 400)                 # the dimmed page on the left = backdrop
+        p.wait_for_timeout(400)
+        check(btn.get_attribute("aria-expanded") == "false", f"{width}: backdrop click did not close")
+        check(not p.errors, f"{width}: console errors: {p.errors}")
 
 
 @test("TC-22", "Browsers: title screen and resume dialog work in Firefox and WebKit", "NFR-02, browsers")

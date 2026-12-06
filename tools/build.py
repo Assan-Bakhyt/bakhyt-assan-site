@@ -27,8 +27,8 @@ TELEGRAM = "https://t.me/Sandew"      # public username, published at the studen
 CSS = ["fonts", "tokens", "base", "layout", "components"]
 # JS feature modules per page (progressive enhancement, all loaded with defer)
 JS = {
-    "index": ["feature-resume", "feature-timeline", "feature-toasts"],
-    "contact": ["feature-contact-form", "feature-toasts"],
+    "index": ["feature-menu", "feature-resume", "feature-timeline", "feature-toasts"],
+    "contact": ["feature-menu", "feature-contact-form", "feature-toasts"],
 }
 
 
@@ -38,8 +38,8 @@ def e(text):
 
 
 # Technologies the student really used (see the "stack" lines in content/*.json).
-# Icons: Simple Icons (CC0) redrawn on a 32x32 pixel grid by tools/icon2pixel.py
-# (LICENSES.md). Shown faintly behind the page and always gently moving; decorative only.
+# Icons: Simple Icons (CC0, vector, LICENSES.md). Shown faintly behind the page and
+# always gently moving; decorative only.
 TECH = ["python", "django", "fastapi", "react", "streamlit", "pandas",
         "numpy", "sqlite", "html5", "jinja", "git", "github"]
 
@@ -68,7 +68,10 @@ def sprite(name, scale, alt="", cls=""):
     """<img> for an SVG sprite, sized to a whole multiple of its pixel grid."""
     svg = (SITE / "assets" / "sprites" / f"{name}.svg").read_text(encoding="utf-8")
     view = svg.split('viewBox="')[1].split('"')[0].split()
-    w, h = int(view[2]) * scale, int(view[3]) * scale
+    # sprite2svg.py smooths sprites to a 4x finer grid and writes data-up="4": divide it out
+    # so `scale` still means "CSS pixels per original sprite pixel".
+    up = int(svg.split('data-up="')[1].split('"')[0]) if 'data-up="' in svg else 1
+    w, h = int(view[2]) * scale // up, int(view[3]) * scale // up
     hidden = ' aria-hidden="true"' if not alt else ""
     classes = f"sprite {cls}".strip()
     return (f'<img class="{classes}" src="../assets/sprites/{name}.svg" alt="{e(alt)}" '
@@ -80,7 +83,7 @@ def head(c, page, title, description, prefix="../"):
         f'<link rel="alternate" hreflang="{l}" href="{prefix}{l}/{page}.html">' for l in LANGS)
     css = "\n".join(f'<link rel="stylesheet" href="{prefix}assets/css/{n}.css">' for n in CSS)
     js = "".join(f'<script src="{prefix}assets/js/{n}.js"></script>\n' for n in HEAD_JS) + "\n".join(
-        f'<script src="{prefix}assets/js/{n}.js" defer></script>' for n in JS.get(page, ["feature-toasts"]))
+        f'<script src="{prefix}assets/js/{n}.js" defer></script>' for n in JS.get(page, ["feature-menu", "feature-toasts"]))
     return f"""<!DOCTYPE html>
 <html lang="{c['lang']}">
 <head>
@@ -110,25 +113,39 @@ def header(c, page):
         langs.append(f'<li><a href="../{l}/{page}.html" hreflang="{l}" lang="{l}"{current}>'
                      f'<span aria-hidden="true">{e(other["short"])}</span>'
                      f'<span class="sr-only">{e(other["name"])}</span></a></li>')
-    nl = "\n    "
+    nl = "\n      "
+    m = ui["menu"]
+    # FR-17: with JS the sections, languages and theme live in a side drawer ("pause menu")
+    # opened by one MENU button; without JS the same HTML is shown in the header as before.
     return f"""<body class="page-{page}">
 <a class="skip-link" href="#main">{e(ui['skip'])}</a>
 {tech_sky()}
 <header class="hud">
   <div class="hud__bar">
     <a class="hud__home" href="index.html">{sprite('avatar', 2)}<span>{e(c['index']['h1'])}</span></a>
+    <button class="menu-btn" type="button" data-menu-open aria-expanded="false" aria-controls="menu" hidden>
+      <span class="menu-btn__icon" aria-hidden="true"></span><span>{e(m['open'])}</span></button>
+  </div>
+  <div class="drawer" id="menu" data-menu>
+    <div class="drawer__head">
+      <p class="drawer__title" id="menu-title">{e(m['title'])}</p>
+      <button class="drawer__close" type="button" data-menu-close aria-label="{e(m['close'])}" hidden>&#x2715;</button>
+    </div>
+    <nav class="hud__nav" aria-label="{e(ui['navLabel'])}">
+      <ol>
+      {nl.join(items)}
+      </ol>
+    </nav>
     <div class="hud__tools">
-      {theme_button(c)}
+      <p class="drawer__label">{e(ui['langLabel'])}</p>
       <ul class="lang-switch" aria-label="{e(ui['langLabel'])}">
       {nl.join(langs)}
       </ul>
+      <p class="drawer__label drawer__label--theme" hidden>{e(m['theme'])}</p>
+      {theme_button(c)}
     </div>
   </div>
-  <nav class="hud__nav" aria-label="{e(ui['navLabel'])}">
-    <ol>
-    {nl.join(items)}
-    </ol>
-  </nav>
+  <div class="drawer-backdrop" data-menu-backdrop hidden></div>
 </header>"""
 
 
@@ -228,7 +245,7 @@ def body_education(c):
     for i, lv in enumerate(p["levels"], 1):
         if lv.get("logo"):   # the university's own logo on a white tile (LICENSES.md), name is in the h2
             icon = (f'<img class="sprite level__sprite level__logo" src="../assets/icons/{lv["logo"]}.svg" '
-                    f'alt="" width="75" height="57" aria-hidden="true">')
+                    f'alt="" width="80" height="60" aria-hidden="true">')
         else:
             icon = sprite(lv['sprite'], 5, cls='level__sprite')
         items.append(f"""<li class="level level--{lv['kind']}" data-achievement="{e(lv['name'])}">

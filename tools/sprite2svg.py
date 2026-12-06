@@ -15,8 +15,11 @@ Every character in the grid must be defined in the palette (above `---`).
 `.` is always transparent. All rows must have the same width.
 
 Usage:
-    python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites
-Writes one <name>.svg per sprite. Rows are merged into horizontal runs, so the
+    python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites [--smooth 2]
+Writes one <name>.svg per sprite. --smooth N runs the Scale2x pixel-art filter N times
+(default 2, so every sprite pixel becomes 4 x 4 finer pixels): diagonal edges get
+smaller steps and curves look rounder, but the drawing stays pixel art. The SVG keeps
+data-up="4" so tools/build.py still shows each sprite at the same size as before. Rows are merged into horizontal runs, so the
 SVG stays small. Standard library only.
 """
 import sys
@@ -49,7 +52,28 @@ def parse(path):
     return palette, grid
 
 
-def to_svg(name, palette, grid):
+def scale2x(grid):
+    """Scale2x / EPX: each pixel P becomes 2 x 2; a corner takes the colour of its two
+    neighbours when they agree, which rounds off stair-steps. Edges reuse P itself."""
+    h, w = len(grid), len(grid[0])
+    out = []
+    for y in range(h):
+        top, bottom = [], []
+        for x in range(w):
+            p = grid[y][x]
+            a = grid[y - 1][x] if y > 0 else p          # above
+            b = grid[y][x + 1] if x < w - 1 else p      # right
+            c = grid[y][x - 1] if x > 0 else p          # left
+            d = grid[y + 1][x] if y < h - 1 else p      # below
+            top += [a if (c == a and c != d and a != b) else p,
+                    b if (a == b and a != c and b != d) else p]
+            bottom += [c if (d == c and d != b and c != a) else p,
+                       d if (b == d and b != a and d != c) else p]
+        out += ["".join(top), "".join(bottom)]
+    return out
+
+
+def to_svg(name, palette, grid, up=1):
     h, w = len(grid), len(grid[0])
     rects = []
     for y, row in enumerate(grid):
@@ -64,7 +88,7 @@ def to_svg(name, palette, grid):
             x += run
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" '
-        f'width="{w * 8}" height="{h * 8}" shape-rendering="crispEdges" '
+        f'width="{w * 8 // up}" height="{h * 8 // up}" shape-rendering="crispEdges" data-up="{up}" '
         f'class="sprite sprite-{name}" aria-hidden="true">\n  '
         + "\n  ".join(rects)
         + "\n</svg>\n"
@@ -72,15 +96,24 @@ def to_svg(name, palette, grid):
 
 
 def main():
-    if len(sys.argv) != 3:
+    args = sys.argv[1:]
+    smooth = 2
+    if "--smooth" in args:
+        i = args.index("--smooth")
+        smooth = int(args[i + 1])
+        del args[i:i + 2]
+    if len(args) != 2:
         print(__doc__)
         sys.exit(2)
-    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+    src, dst = Path(args[0]), Path(args[1])
     dst.mkdir(parents=True, exist_ok=True)
     for f in sorted(src.glob("*.txt")):
         palette, grid = parse(f)
-        (dst / f"{f.stem}.svg").write_text(to_svg(f.stem, palette, grid), encoding="utf-8")
-        print(f"{f.stem}.svg  {len(grid[0])}x{len(grid)}")
+        for _ in range(smooth):
+            grid = scale2x(grid)
+        (dst / f"{f.stem}.svg").write_text(to_svg(f.stem, palette, grid, 2 ** smooth),
+                                           encoding="utf-8", newline="\n")
+        print(f"{f.stem}.svg  {len(grid[0])}x{len(grid)} (smooth x{2 ** smooth})")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#e6e6ff" stop-opacity="0.45"/><stop offset="1" stop-color="#e6e6ff" stop-opacity="0"/></radialGradient></defs>
+<circle cx="240.7" cy="372.9" r="0.8" fill="#fff6c9" opacity="0.47"/>
+<circle cx="387.7" cy="388.4" r="1.0" fill="#fff6c9" opacity="0.5"/>
+<circle cx="181.3" cy="270.0" r="1.0" fill="#c9ccf5" opacity="0.93"/>
+<circle cx="278.4" cy="169.1" r="0.6" fill="#e6e6ff" opacity="0.79"/>
+<circle cx="352.9" cy="372.6" r="1.2" fill="#e6e6ff" opacity="0.85"/>
+<circle cx="272.2" cy="444.1" r="0.6" fill="#fff6c9" opacity="0.81"/>
+<circle cx="238.5" cy="371.4" r="0.7" fill="#fff6c9" opacity="0.81"/>
+<circle cx="169.4" cy="406.4" r="0.8" fill="#c9ccf5" opacity="0.61"/>
+<circle cx="290.7" cy="463.4" r="0.9" fill="#ffffff" opacity="0.49"/>
+<circle cx="384.0" cy="390.1" r="1.4" fill="#c9ccf5" opacity="0.51"/>
+<circle cx="395.5" cy="291.9" r="1.2" fill="#ffffff" opacity="0.6"/>
+<circle cx="169.5" cy="334.2" r="1.4" fill="#fff6c9" opacity="0.49"/>
+<circle cx="187.2" cy="104.0" r="0.9" fill="#e6e6ff" opacity="0.71"/>
+<circle cx="134.1" cy="319.3" r="0.8" fill="#fff6c9" opacity="0.91"/>
+<circle cx="441.0" cy="350.2" r="1.4" fill="#c9ccf5" opacity="0.87"/>
+<circle cx="473.4" cy="297.5" r="0.6" fill="#e6e6ff" opacity="0.41"/>
+<circle cx="2.2" cy="77.1" r="1.2" fill="#e6e6ff" opacity="0.49"/>
+<circle cx="41.7" cy="411.1" r="0.7" fill="#c9ccf5" opacity="0.77"/>
+<circle cx="246.8" cy="450.3" r="1.2" fill="#e6e6ff" opacity="0.93"/>
+<circle cx="431.5" cy="154.3" r="0.8" fill="#c9ccf5" opacity="0.43"/>
+<circle cx="270.0" cy="253.6" r="0.7" fill="#e6e6ff" opacity="0.82"/>
+<circle cx="263.8" cy="114.3" r="0.8" fill="#ffffff" opacity="0.8"/>
+<circle cx="296.4" cy="477.2" r="1.0" fill="#ffffff" opacity="0.58"/>
+<circle cx="60.7" cy="28.6" r="0.7" fill="#e6e6ff" opacity="0.92"/>
+<circle cx="464.2" cy="314.9" r="0.6" fill="#e6e6ff" opacity="0.92"/>
+<circle cx="121.0" cy="299.0" r="1.2" fill="#ffffff" opacity="0.45"/>
+<circle cx="64.2" cy="53.4" r="1.0" fill="#ffffff" opacity="0.69"/>
+<circle cx="304.8" cy="286.7" r="1.0" fill="#ffffff" opacity="0.77"/>
+<circle cx="62.9" cy="14.8" r="0.6" fill="#e6e6ff" opacity="0.41"/>
+<circle cx="296.5" cy="330.0" r="0.9" fill="#c9ccf5" opacity="0.46"/>
+<circle cx="139.6" cy="232.4" r="0.9" fill="#e6e6ff" opacity="0.85"/>
+<circle cx="204.9" cy="443.7" r="1.4" fill="#e6e6ff" opacity="0.6"/>
+<circle cx="451.8" cy="82.1" r="0.9" fill="#e6e6ff" opacity="0.47"/>
+<circle cx="182.6" cy="351.6" r="0.6" fill="#ffffff" opacity="0.55"/>
+<circle cx="395.7" cy="385.1" r="0.9" fill="#ffffff" opacity="0.75"/>
+<circle cx="109.7" cy="237.9" r="0.9" fill="#ffffff" opacity="0.68"/>
+<circle cx="221.0" cy="5.5" r="0.8" fill="#c9ccf5" opacity="0.68"/>
+<circle cx="341.0" cy="80.7" r="1.0" fill="#fff6c9" opacity="0.93"/>
+<circle cx="34.6" cy="452.0" r="0.7" fill="#c9ccf5" opacity="0.37"/>
+<circle cx="157.4" cy="469.2" r="0.9" fill="#fff6c9" opacity="0.45"/>
+</svg>
