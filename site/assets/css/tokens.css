@@ -30,7 +30,7 @@
   --font-hud: 'Tiny5', 'Courier New', monospace;              /* HUD labels, badges, buttons */
   --font-body: 'IBM Plex Mono', 'Courier New', monospace;     /* all body text */
   --fs-body: 1.0625rem;     /* 17px */
-  --fs-small: 0.9375rem;    /* 15px */
+  --fs-small: 1rem;         /* 16px — nothing smaller than 16px except nav sub-labels on phones */
   --fs-hud: 1.25rem;        /* 20px Tiny5 reads like 16px */
   --fs-h3: 1.0625rem;
   --fs-h2: clamp(1rem, 0.85rem + 0.8vw, 1.25rem);
