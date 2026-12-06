@@ -37,10 +37,10 @@
       observer.unobserve(entry.target);
       const name = entry.target.dataset.achievement;
       const id = `${location.pathname}#${name}`;
-      if (seen.includes(id)) return;
+      if (seen.includes(id) || queue.length >= MAX_QUEUE) return;   // full queue: not marked seen (R-14)
       seen.push(id);
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(seen)); } catch (e) { /* storage off: fine */ }
-      if (queue.length < MAX_QUEUE) queue.push(name);
+      queue.push(name);
       showNext();
     });
   }, { rootMargin: '0px 0px -25% 0px' });
