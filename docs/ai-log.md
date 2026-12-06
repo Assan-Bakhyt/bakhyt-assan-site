@@ -1,0 +1,254 @@
+# AI evidence log — TSIS #01
+
+Coverage: planning ✓ · implementation ☐ · testing ☐ · debugging ☐ · refactoring ☐ · review ☐
+
+Entries: 1 / ≥ 6. Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+
+---
+
+## AI-01 · planning
+
+- **Date/time:** 2026-12-06, ~18:00 – 18:50 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** `AGENTS.md`, `CLAUDE.md`, skills `pixel-art-ui`, `site-concept`,
+  `tsis-requirements-design`, `privacy-guard`, `ai-evidence-log`; downloaded files
+  (`SKILL.md`, `sprite2svg.py`, `resume.txt`, `bug.txt`); the student's facts in the
+  prompt; then the student's answers to 18 clarifying questions and 8 screenshots.
+
+### Exact prompt (verbatim)
+
+```text
+I'm working on my TSIS #01 personal website (CSCI2208 Software Engineering, KBTU).
+Read AGENTS.md first. Ask me all questions in Russian; write all project files in English
+(site content will be in KZ/RU/EN later).
+
+The visual concept is now LOCKED: an original pixel-art / 8-bit retro game UI.
+The site is a small game about my journey: title screen (home), levels (education),
+inventory (subjects & projects), achievements & side quests (hobbies, achievements,
+extracurricular), quest log (future plans), save point (contact), GAME OVER (404).
+
+=== PART A — project setup ===
+I downloaded these files into the project root. Move them into place (create folders if needed):
+- SKILL.md        → .claude/skills/pixel-art-ui/SKILL.md   (main design source from now on — read it)
+- sprite2svg.py   → tools/sprite2svg.py
+- resume.txt, bug.txt → site/assets/sprites/src/
+- all image files (*.png, *.jpg) in the root → docs/inspiration/ref-01.png, ref-02.png, ... 
+Then:
+1. Self-host fonts in site/assets/fonts/ from npm packages @fontsource/press-start-2p (400),
+   @fontsource/tiny5 (400) and @fontsource/ibm-plex-mono (400, 700). Copy only the woff2 files
+   for subsets latin, latin-ext, cyrillic, cyrillic-ext; write site/assets/css/fonts.css with
+   @font-face rules and unicode-range; copy each font's LICENSE into site/assets/fonts/.
+   Use a temp folder for npm — do not commit node_modules or package files.
+2. Verify the fonts contain the Kazakh letters ә ғ қ ң ө ұ ү һ і (check the cmap with fontTools
+   or render a test page) and report the result to me.
+3. Run: python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites
+4. Update .claude/skills/site-concept/SKILL.md: add a note at the top that the concept is locked
+   to pixel-art (alternatives considered: terminal, record book, mountain route, QA test report)
+   and that only step 3 (design-direction.md, tokens, DD-01) is still needed.
+5. Update AGENTS.md: my name is Bakhyt Assan; add the visual concept, fonts, sprites folder,
+   the sprite2svg.py command, and put pixel-art-ui into step 2 of the workflow.
+6. Create LICENSES.md (three fonts, SIL OFL 1.1) and docs/inspiration/README.md with the note:
+   "Reference screenshots for mood only — no characters, logos, layouts or text copied."
+7. Commit: "chore: lock pixel-art concept, add fonts and sprite pipeline".
+
+=== PART B — requirements, content and ethics (TSIS Task 1 + Task 2) ===
+Use the skills tsis-requirements-design, privacy-guard and ai-evidence-log.
+
+Facts I already know are true (use ONLY real facts, never invent anything):
+- Name on the site: Bakhyt Assan
+- KBTU, major: Information Systems, 3rd year
+- Achievement: BCC-HUB x MNU FinTech Hackathon (Nov 2026) — team member, I tested our AI agent
+  against the requirements and created architecture of our AI agent
+3rd place in futzal championship of kazakhstan in 2019 
+and add that I am confident with AI developing 
+ 
+- Extracurricular: member of the KBTU dormitory student council, VICE-president 
+- Project: Smart Campus Room Availability Checker — course project built with Bolt.new
+REqcheck ( AI agents for checking requirements ) 
+OneStep ( eduactional platform for abbiturents who want to prepare for ENT with real site with gamification and with individual AI tutor )
+Gradecast Predicting students' final grades from demographic, social and school data using regression models. UCI Student Performance dataset.
+Quat gym ( Gym booking system ) Gym membership with entry by barcode, group classes with a waiting list, flames (gamification), statistics, AI coach. Python, Django, SQLite. Installs on a phone as an app (PWA). Languages: EN, RU, KZ, 中文.
+Pension Fund Evaluator
+A small Streamlit app for a Kazakhstani saver who is deciding whether to move pension savings from ENPF (managed by the National Bank) to a private investment portfolio manager. For any manager and period it shows the real (after-inflation) return, the risk, and one headline number — M² vs ENPF, % per year — compared with ENPF and a tenge deposit.
+
+- Future plans: grow into a QA engineer; internship in QA / backend Java & Spring and AI engineering
+- Never publish: phone, address, grades/GPA, student ID, IIN, documents.
+
+BEFORE writing any docs, ask me (in Russian, as one numbered list) for what is still missing:
+previous high school + city + graduation year; 5–8 completed subjects with one honest line each;
+hobbies/interests; other achievements; other extracurricular activities; other projects and
+whether links may be published (including Smart Campus); public email, LinkedIn, GitHub;
+and anything else you need. Wait for my answers.
+
+Then create:
+1) docs/requirements.md — target audience, user goals, scope, constraints, risks, exclusions;
+   ≥8 FR (include signature features: floating resume dialog, achievement toasts,
+   bug hunt easter egg, start-menu language select); ≥6 measurable NFR covering responsiveness,
+   usability, accessibility, privacy, security, performance, maintainability;
+   ≥6 user stories with Given/When/Then acceptance criteria (stable IDs FR-01, NFR-01, US-01, AC-01);
+   prioritized backlog (MoSCoW) split into Iteration 1 and Iteration 2,
+   plus an empty "Changes after checkpoints" log.
+2) docs/content-inventory.md — every content item × KK/RU/EN, source, owner, licence,
+   class public/private/omitted.
+3) docs/privacy-ethics.md — oversharing, copyright, false claims, bias in generated text,
+   account security — each with mitigation; plus contact method rationale.
+4) Log this whole exchange as AI-01 (planning) in docs/ai-log.md (exact prompt verbatim).
+5) Commit: "docs(T1,T2): requirements, content inventory, privacy & ethics".
+Finally, show me a short summary: counts of FR / NFR / US / AC and any open questions.
+```
+
+### Student's answers to the clarifying questions (verbatim, except redactions)
+
+Teachers' names are replaced with `[teacher]` (other people's names are not published,
+see PE-02). The unredacted text is in the local `/export` transcript. Eight screenshots
+were attached (see `docs/inspiration/README.md`).
+
+```text
+1 Средняя Образовательная школа #12 Карагандинская область в 2024 году выпустился 
+2 
+
+LAN1197 Foreign language (English Intermediate (B1)) — преподаватель: [teacher]
+
+MATH1203 Linear Algebra for Engineers — преподаватель: [teacher]
+
+INFT1101 Information and Communication Technologies — преподаватели: [teacher] (практика), [teacher] (лекция)
+
+MAT1245 Calculus 1 — преподаватель: [teacher]
+
+HUM1101 History of Kazakhstan — преподаватель: [teacher]
+
+CSCI1103 Programming Principles I — преподаватель: [teacher]
+
+CSCI1204 Programming Principles II — преподаватели: [teacher] (лекция), [teacher] (практика)LAN1197 Foreign language (English Intermediate (B1)) — преподаватель: [teacher]HUM1141 Module of socio-political knowledge (political science, sociology, cultural studies, psychology) — преподаватель: [teacher]CSCI1102 Discrete Structures — преподаватель: [teacher]MAT1246 Calculus 2 — преподаватель: [teacher]   
+
+CSCI3115 Computer Architecture — преподаватель: [teacher]
+
+LAN1119 Russian Language — преподаватель: [teacher]
+
+CSCI2104 Databases — преподаватели: [teacher] (лекция), [teacher] (практика)
+
+STAT2201 Statistics — преподаватель: [teacher]
+
+CSCI2105 Algorithms and Data Structures — преподаватель: [teacher]
+
+PHE108 Physical education — преподаватель: [teacher]
+
+LAN1176 Professional Kazakh Language (С2) — преподаватель: [teacher]
+
+PHE108 Physical education — преподаватель: [teacher]
+
+INFT2205 Web Development — преподаватели: [teacher] (лекция), [teacher] (практика)
+
+INFT2102 IT infrastructure and Computer Networks — преподаватели: [teacher] (лекция), [teacher] (практика)
+
+CSCI2106 Object-Oriented Programming and Design — преподаватели: [teacher] (лекция), [teacher] (практика)
+
+INFS1203 Ethical Digital Design — преподаватель: [teacher]
+
+и то что сейчас прохожу 
+
+INFT4111 Cyber Security Fundamentals — преподаватель: [teacher]
+
+LAN1192 Business communication — преподаватель: [teacher]
+
+INFT3107 Basics of Information Systems — преподаватель: [teacher]
+
+CSCI3237 Introduction to Machine learning — преподаватель: [teacher]
+
+CSCI2208 Software Engineering — преподаватель: [teacher]
+
+INFT3106 Fundamentals of Business for Information Systems — преподаватель: [teacher]
+
+3 в целом я занимался професионально футболом 
+В целом карьера началась в 8 классе когда я начал выступать за команду Жастар и начал ездить на турниры И ЧРК 
+также хобби это читать книги и смотреть аниме 
+4 Winter Futsal ЧРК взял я 3 место в составе МФК СДЮСШОР Сарань в 19 году 
+5 мы получается не смогли пройти в финальный этап 
+да reqcheck это наш ИИ агент который мы разрабатывали во время хакатона 
+6 Claude code LLM API проектирования архитектуры агентов и автоматизация каких либо задач с помощью ИИ 
+7 AI fundamentals от Гугл 
+Computer networks essentials 
+8 с текущего получается я являюсь ключевой фигурой в приянтий решение и проектирования каких либо ивентов и проектов 
+Smart campus один full stack dev этот семестр 
+REqcheck 
+
+HTML
+50.3%
+Python
+41.1%
+Jinja
+7.6%
+
+в команде моя роль проектирования архитектуры Агента и QA engineer 
+OneStep python ( FAstapi and react )  один фаундер этой платформы еще в процессе разработки 
+Quat gym проект с комнадой 
+моя роль security architecure and qa engineer стек питон фастапи и react 
+Gradecast проект по ML стек там нумпай пандас и тд там мы с комндай строим предсказать оценок на основе других признаков 
+Pension fund evaluator Python 
+11 email: asanbahit@gmail.com 
+Linkedin: https://www.linkedin.com/in/bakhyt-assan/
+Github: https://github.com/Assan-Bakhyt
+12 форма связи как в прикрепленном формате но под мой стиль пиксельный 
+13 свое настоящее фото я прикрепил 
+14 я прикрепил 
+15 сегодня до 22 00 
+16 да 
+17 никто просто чтобы орфография была правильной 
+18 летом 2027
+```
+
+### Response summary
+
+1. **Part A (commit `54f0c59`):** moved the downloaded files into place; self-hosted
+   16 woff2 files (3 fonts, 4 subsets) with `fonts.css` and licence files; verified
+   with fontTools that all three fonts contain all 18 Kazakh letters (upper and lower
+   case) and that every `unicode-range` routes each letter to a file containing it;
+   rendered `tools/font-check.html` to `docs/inspiration/font-check-kazakh.png`; built
+   `bug.svg` and `resume.svg`; updated `site-concept` and `AGENTS.md`; created
+   `LICENSES.md`, `docs/inspiration/README.md`, `.gitignore`.
+2. Asked 18 clarifying questions in Russian (one numbered list) and waited.
+3. **Part B:** wrote `docs/requirements.md` (14 FR, 8 NFR, 9 US, 17 AC, backlog of 25
+   items in 2 iterations), `docs/content-inventory.md` (55 items),
+   `docs/privacy-ethics.md` (10 risks + contact rationale + privacy statement), this log.
+
+Full response → `docs/ai-transcripts/AI-01.md` (to export with `/export`).
+
+### Output used
+
+Commit `54f0c59` (Part A) and the commit "docs(T1,T2): requirements, content inventory,
+privacy & ethics" (Part B).
+
+### Problems found (by the AI during the exchange)
+
+- `SKILL.md` was not in the project root; it was found as `.claude/SKILL (2).md`.
+- No image files were in the root; the references arrived later as chat attachments.
+- `frontend-design` was installed by the skills CLI into `.agents/skills/`, which
+  Claude Code does not load (it reads `.claude/skills/`).
+- `fontTools` could not read woff2 without the `brotli` module — installed in a
+  temporary virtual environment outside the project.
+- The privacy scanner flagged rule text and the font author's email (false positives,
+  decisions in `docs/privacy-ethics.md` §5).
+- Conflicting facts: Quat Gym stack (Django + SQLite in the prompt vs FastAPI + React in
+  the answers); football start "8th grade" vs the 2019 result (graduation 2024).
+- Two attached screenshots were not suitable as references (Chrome Web Store page with
+  a real person's photo; timetable with teachers' names) and were not stored.
+- The personal photo mentioned in answer 13 was not among the attachments.
+- The answers listed all courses but no one-line descriptions; the AI proposed 8
+  subjects and left the descriptions to the student (no invented content).
+
+### Changes made by the student
+
+*To be filled in by the student.*
+
+### Verification
+
+- Fonts: fontTools cmap check (18/18 Kazakh letters, 0 routing failures) + rendered
+  screenshot reviewed.
+- Sprites: converter output `bug.svg 12x12`, `resume.svg 16x16`.
+- `privacy_scan.py` run before each commit (0 real findings).
+- Requirement counts checked against the TSIS minimums (≥ 8 FR, ≥ 6 NFR, ≥ 6 US).
+- *Student review of the requirements — to be filled in by the student.*
+
+### Student evaluation
+
+*To be filled in by the student (useful / partly / not useful — why).*
