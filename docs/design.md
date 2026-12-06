@@ -63,13 +63,17 @@ Components: `panel`, `btn`, `badge`, `slot` (inventory item), `item` (project),
   The current page has `aria-current="page"` and a gold background.
 - In-page "next" buttons follow the journey: Title → Levels (PRESS START) →
   Quest log.
+- Iteration 6 (FR-17): with JS the stage select, the language switcher and the theme
+  switch live in a side drawer opened by one MENU button (focus moves in, Esc / ✕ / click
+  outside closes, the page behind is `inert`). Without JS they are shown in the header.
 - A skip link jumps over the HUD to `<main>`.
 - Sitemap: `docs/diagrams/sitemap.mmd`.
 
 ## 4. Language switching
 
 - One folder per language with identical file names (DD-02). The switcher on every
-  page links to **the same file** in the other folders: `../en/education.html`.
+  page (inside the MENU drawer since iteration 6) links to **the same file** in the other
+  folders: `../en/education.html`.
 - Each page has `<html lang>`, a translated `<title>` and meta description, and
   `<link rel="alternate" hreflang>` to its two translations.
 - The root `index.html` is a language chooser styled as a game start menu (FR-01):

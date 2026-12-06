@@ -2,13 +2,13 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02; AI-10 on the deployed site) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 11 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 12 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcript (every prompt and answer verbatim, times from the session log): `docs/ai-transcripts/session-2026-12-06.md`, made by `tools/export_transcript.py`. All times below were checked against it.
 
 ---
 
 ## AI-01 · planning
 
-- **Date/time:** 2026-12-06, ~18:00 – 18:50 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~18:14 – 19:05 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** `AGENTS.md`, `CLAUDE.md`, skills `pixel-art-ui`, `site-concept`,
   `tsis-requirements-design`, `privacy-guard`, `ai-evidence-log`; downloaded files
@@ -257,7 +257,7 @@ privacy & ethics" (Part B).
 
 ## AI-02 · implementation (+ testing and debugging in the same exchange)
 
-- **Date/time:** 2026-12-06, ~18:55 – 19:35 (Asia/Almaty)
+- **Date/time:** 2026-12-06, ~19:09 – 19:45 (Asia/Almaty)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given (context engineering):** `AGENTS.md` (repository map, conventions),
   `docs/requirements.md` (FR-01 – FR-14, NFR-01 – NFR-08, AC-01 – AC-17),
@@ -331,7 +331,7 @@ Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
 
 ## AI-03 · review (agentic code review, Task 7)
 
-- **Date/time:** 2026-12-06, ~19:10 – 19:40 (Asia/Almaty)
+- **Date/time:** 2026-12-06, ~19:29 – 19:45 (Asia/Almaty)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`).
   The reviewer was a separate sub-agent in a fresh context. It had not seen the
   implementation conversation and was read-only.
@@ -448,7 +448,7 @@ marked for the student's confirmation in `docs/agentic-review.md`.
 
 ## AI-04 · implementation (photo → pixel portrait, ENT wording)
 
-- **Date/time:** 2026-12-06, ~19:50 – 20:05 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~19:53 – 20:00 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** the student's image file in the project root, `tools/build.py`,
   `components.css`, `tokens.css`, `content/*.json`, `docs/glossary.md`.
@@ -501,7 +501,7 @@ _To be written by the student._
 
 ## AI-05 · implementation (iteration 3: timeline, light/dark theme, photo, tech icons)
 
-- **Date/time:** 2026-12-06, ~20:05 – 20:45 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~20:00 – 20:24 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** 4 screenshots (a hackathon sponsors section and a pixel timeline from
   another event's site, the site's QA zone, the Kazakh footer), `tools/build.py`, all CSS,
@@ -572,7 +572,7 @@ _To be written by the student._
 
 ## AI-06 · implementation + refactoring (iteration 4: motion, pixel logos, texts)
 
-- **Date/time:** 2026-12-06, ~20:50 – 21:30 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~20:24 – 20:40 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** 3 screenshots (Side quests cards, the KBTU logo tile, the GitHub card),
   `TSIS01_Checklist.pdf`, `tools/build.py`, all CSS and JS, `content/*.json`, tests.
@@ -639,7 +639,7 @@ _To be written by the student._
 
 ## AI-07 · implementation (remove the pause button)
 
-- **Date/time:** 2026-12-06, ~21:35 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~20:40 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** the student's message plus a pasted UX review of the site (mobile
   header, project cards, home page, background, typography, light theme, tap targets).
@@ -677,7 +677,7 @@ _To be written by the student._
 
 ## AI-08 · implementation (UX pass from a pasted review)
 
-- **Date/time:** 2026-12-06, ~21:40 – 22:05 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~20:45 – 21:07 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** the pasted UX review (see AI-07), screenshots, all CSS, `build.py`.
 
@@ -723,7 +723,7 @@ _To be written by the student._
 
 ## AI-09 · implementation (softer pixels, menu drawer)
 
-- **Date/time:** 2026-12-06, ~21:25 – 21:45 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~21:29 – 21:42 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** 4 screenshots (Level 03 flag, GitHub card with the floppy sprite,
   quest log with scroll sprites, a reference night sky with soft round stars).
@@ -771,7 +771,7 @@ _To be written by the student._
 
 ## AI-10 · debugging (site looked broken after the upload to InfinityFree)
 
-- **Date/time:** 2026-12-06, ~21:50 – 22:10 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~21:44 – 21:57 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** the student's screenshot of the deployed Kazakh home page; the upload
   method (zip uploaded and extracted with the InfinityFree File Manager).
@@ -821,7 +821,7 @@ _To be written by the student._
 
 ## AI-11 · debugging (crooked footer)
 
-- **Date/time:** 2026-12-06, ~22:15 – 22:25 (Asia/Almaty, UTC+5)
+- **Date/time:** 2026-12-06, ~21:57 – 22:03 (Asia/Almaty, UTC+5)
 - **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
 - **Context given:** screenshot of the deployed footer in the light theme.
 
@@ -843,6 +843,55 @@ Fix: `align-items: baseline`; the hills became a CSS mask painted in `--panel` w
 
 Screenshots light/dark at 845 and 360 px; measured text bottoms equal on desktop; full suite
 with axe passed; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-12 · documentation (submission package)
+
+- **Date/time:** 2026-12-06, ~22:03 – 22:20 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the TSIS checklist (pasted earlier in the session), all of `docs/`.
+
+### Exact prompt (verbatim)
+
+```text
+теперь подготовь вот эти файлы для отпарвки 
+report pdf 
+AI evidence 
+Source 
+Demo 
+и текст для отправки в оултуке
+```
+
+### Response summary
+
+- `tools/export_transcript.py`: full transcript of the session from the Claude Code log
+  (verbatim prompts and answers, question-dialog answers, one line per tool call; emails
+  except the public one and teachers' names from the pasted course list removed).
+- Times of AI-01 … AI-11 and of the initial prompt corrected against the transcript (several
+  were estimated 20–55 min late).
+- `tools/render_diagrams.py`; sitemap, component and sequence diagrams updated (timeline
+  instead of the removed bug hunt, MENU drawer, theme/menu/timeline scripts).
+- `tools/make_submission.py`: 01_Report.pdf, 03_AI_Evidence.pdf, 02_Source.txt,
+  04_Demo.txt and the email text, built from `docs/`; fresh screenshots in
+  `docs/evidence/final/`.
+- Not written by the AI (student's own work): the reflection, the manual user test, the
+  evaluations in this log, the live URL.
+
+### Problems found
+
+- Mermaid HTML labels produced `<br>` that is invalid in a standalone SVG; switched to SVG
+  text labels.
+- The transcript held teachers' names from a pasted course list; removed before committing.
+
+### Verification
+
+PDF pages rendered and checked (cover, tables, diagrams, screenshots, transcript);
+privacy scan 0 HIGH; names and private emails absent from the working tree and history.
 
 ### Student evaluation
 

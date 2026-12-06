@@ -10,7 +10,7 @@ sequenceDiagram
     B->>S: GET /assets/css/*.css, fonts, sprites (same origin)
     S-->>B: 200 static files
     B-->>V: "Уровни" page in Russian, switcher shows РУС as current
-    V->>B: Clicks ENG in the language switcher
+    V->>B: Opens MENU, clicks ENG in the language switcher
     Note over B: Link href="../en/education.html"<br/>(same page, other folder — no JS needed)
     B->>S: GET /en/education.html
     S-->>B: 200 HTML (lang="en")

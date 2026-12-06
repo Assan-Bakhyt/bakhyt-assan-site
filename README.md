@@ -56,6 +56,18 @@ python tests/run_tests.py --axe <temp>/node_modules/axe-core/axe.min.js
 python tests/run_tests.py --base https://<live-url>            # same tests on the deployed site
 ```
 
+## Submission package
+
+```bash
+python3 tools/export_transcript.py <Claude Code session .jsonl> docs/ai-transcripts/session-2026-12-06.md
+python3 tools/render_diagrams.py <temp>/node_modules/mermaid/dist/mermaid.min.js   # docs/diagrams/*.mmd -> *.svg
+python3 tools/make_submission.py --url https://<live-url>    # -> release/submission/ (01_Report.pdf, 02_Source.txt,
+                                                             #    03_AI_Evidence.pdf, 04_Demo.txt, email.txt)
+```
+
+`make_submission.py` builds the PDFs from the Markdown in `docs/` and lists what only the
+student can provide (reflection in `docs/reflection.md`, user test, AI-log evaluations, URL).
+
 ## Deploy (InfinityFree, free)
 
 1. Create a free InfinityFree account and a free subdomain (nothing is bought).

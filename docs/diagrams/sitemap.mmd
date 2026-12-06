@@ -7,7 +7,7 @@ flowchart TD
     nf["/404.html<br/>GAME OVER — CONTINUE?"] -.-> root
 
     subgraph lang["Same six pages in each language folder (kk / ru / en)"]
-        index["index.html<br/>Title screen<br/>(floating resume, bug hunt)"]
+        index["index.html<br/>Title screen<br/>(floating resume, timeline)"]
         education["education.html<br/>Levels"]
         portfolio["portfolio.html<br/>Inventory: subjects & projects"]
         life["life.html<br/>Achievements & side quests"]
@@ -15,7 +15,7 @@ flowchart TD
         contact["contact.html<br/>Save point: links, form, privacy"]
         index -->|PRESS START| education
         education --> plans
-        index -.->|HUD navigation on every page| portfolio
+        index -.->|MENU drawer on every page| portfolio
         index -.-> life
         index -.-> contact
     end
