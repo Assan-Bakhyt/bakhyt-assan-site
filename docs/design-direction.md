@@ -105,7 +105,8 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
 - Body text in **IBM Plex Sans** (proportional); pixel fonts stay on headings and labels.
 - **Light theme** keeps the dark theme's yellow fills (`--gold-bg`, `--on-gold`), indigo
   headings, soft shadows — it now looks like the same site in daylight.
-- **Background icons** only in the side margins, opacity 8 % (5 % on phones).
+- **Background icons** fainter: opacity 8 % (5 % on phones). They were moved to the side
+  margins, then put back scattered over the whole screen at the student's request.
 - **Phones**: the six screens are one sideways-scrolling row; every tap target ≥ 44 px;
   the timeline turns vertical. Navigation tiles have equal height on desktop.
 - **Cards**: fixed 64 px icon column; quest log as wide as other pages; project stack as tags.

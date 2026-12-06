@@ -1,4 +1,4 @@
-# Automated test results — 2026-12-06 20:49 (Asia/Almaty)
+# Automated test results — 2026-12-06 21:24 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
