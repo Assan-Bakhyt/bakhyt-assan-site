@@ -1,8 +1,8 @@
 # AI evidence log — TSIS #01
 
-Coverage: planning ✓ · implementation ☐ · testing ☐ · debugging ☐ · refactoring ☐ · review ☐
+Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ☐ (running)
 
-Entries: 1 / ≥ 6. Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 2 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing, debugging, refactoring and review are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -252,3 +252,88 @@ privacy & ethics" (Part B).
 ### Student evaluation
 
 *To be filled in by the student (useful / partly / not useful — why).*
+
+---
+
+## AI-02 · implementation (+ testing and debugging in the same exchange)
+
+- **Date/time:** 2026-12-06, ~18:55 – 19:35 (Asia/Almaty)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given (context engineering):** `AGENTS.md` (repository map, conventions),
+  `docs/requirements.md` (FR-01 – FR-14, NFR-01 – NFR-08, AC-01 – AC-17),
+  `docs/content-inventory.md`, `docs/privacy-ethics.md`; skills `pixel-art-ui`,
+  `frontend-design`, `trilingual-i18n`, `signature-features`, `privacy-guard`,
+  `qa-traceability`; the TSIS checklist PDF from the student's Downloads folder.
+
+### Exact prompt (verbatim)
+
+The same text is stored in `docs/initial-prompt.md` (Task 4 "exact initial prompt").
+
+```text
+1 прикрепил 
+2 Django + SQLite 
+3 с 2017 
+Получается в 2019 году меня пригласили в команду МФК СДЮСШОР Сарань и в том же году зимой мы взяли 3 место на ЧРК по футзалу 
+4 строки добавлять не надо чем нибудь ругим замени и добавь дисцпилину введение в машинное обучение 
+5 получается вот ссылка всех моих репозиторий https://github.com/Assan-Bakhyt 
+тебе не обязательно указывать ссылку для каждого проекта просто опиши сам проект и добавь компонент где будет объясение что все проекты можете найти у меня на гитхабе и ссылка на гитхаб 
+6 Gradecast моя роль в команде  Machine modelling lead, Pension Fund Evaluator один smart campus Software engineering, сертификат выдал Netacad CISCO
+Бахыт Асан 
+Бақыт Асан 
+ 
+дада 
+сам скопируй и све сам сделай
+```
+
+### Response summary
+
+1. Copied `frontend-design` into `.claude/skills/`; found that no photo had arrived.
+2. Drew 15 original ASCII sprites; wrote all site text in `content/{kk,ru,en}.json`;
+   wrote `tools/build.py` (generates 18 language pages + start menu + 404),
+   4 CSS files, 5 JS feature modules, `.htaccess`, `robots.txt` → commit `18c412a`.
+3. Checked: `check_i18n.py` (fixed one untranslated list), `html-validate` 0 errors,
+   `privacy_scan.py` 0 HIGH (reworded two rule texts), screenshots at 360/1280 px
+   (fixed resume position, slot overflow, bug overflow, star brightness).
+4. Wrote 22 Playwright tests incl. axe-core and Firefox/WebKit (`tests/run_tests.py`):
+   first run 19/22 → DEF-01 (real: Kazakh intro below the fold at 360 px, fixed in
+   `da01882`), DEF-02 (test too strict, fixed), axe injection crash (fixed) → 22/22
+   (`af670f9`).
+5. Wrote design, diagrams, wireframes, glossary, tests, traceability, defects,
+   security, README, launch template (`39ff33a`).
+
+Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
+
+### Problems found
+
+- The student's photo was not attached (answer 1) → pixel avatar used; photo slot ready.
+- The AI first gave three projects a status "Built" that the student never confirmed —
+  removed before commit (fabrication risk caught in self-review).
+- The privacy statement first said "no cookies" although the free host may set a
+  bot-protection cookie — corrected to be honest.
+- The AI's first mobile layout failed AC-01 in Kazakh (DEF-01) — found by its own test.
+- Kazakh and Russian texts are AI-written and need the student's proofreading.
+
+### Changes made by the student
+
+*To be filled in by the student.*
+
+### Verification
+
+`docs/evidence/test-results.md` (22/22), `docs/evidence/html-validate.txt`,
+`docs/evidence/i18n.txt`, `docs/evidence/privacy.txt`, screenshots in
+`docs/evidence/first-version.png`.
+
+### Student evaluation
+
+*To be filled in by the student.*
+
+---
+
+## Suggested next prompts (to complete the six categories)
+
+Each should be sent as its own message and logged here verbatim:
+
+- **testing:** "Use qa-traceability and webapp-testing. Run tests/run_tests.py against https://<live-url>, take screenshots of every page in kk/ru/en at 360 and 1440 px into docs/evidence/deployed/, and update docs/tests.md and docs/launch.md."
+- **debugging:** describe one concrete problem you saw yourself on the live site or on your phone and ask to fix it with a DEF-NN.
+- **refactoring:** "Refactor site/assets/css and tools/build.py for maintainability without changing behaviour; prove it with tests/run_tests.py before and after."
+- **review:** the agentic review (AI-03) is running now; log its prompt and your decisions.
