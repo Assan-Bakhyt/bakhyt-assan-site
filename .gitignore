@@ -11,6 +11,10 @@ __pycache__/
 # Local symlinks created by the skills CLI for other agents (absolute paths, machine-specific)
 .aider-desk/
 
+# Original portrait photo: kept out of git, only the 48x48 pixel version is published
+Gemini_Generated_Image_*
+/photo-original.*
+
 # OS / editor
 Thumbs.db
 .DS_Store

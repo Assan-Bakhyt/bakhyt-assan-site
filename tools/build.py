@@ -120,9 +120,9 @@ def body_index(c):
     p = c["index"]
     d = p["dialog"]
     q = p["qa"]
-    photo = SITE / "assets" / "img" / "photo.jpg"
-    if photo.exists():  # real photo in a pixel frame, if the student adds one
-        portrait = (f'<img class="portrait portrait--photo" src="../assets/img/photo.jpg" '
+    photo = SITE / "assets" / "img" / "photo.png"
+    if photo.exists():  # 48x48 pixel portrait made by tools/photo2pixel.py, shown x4
+        portrait = (f'<img class="portrait portrait--photo" src="../assets/img/photo.png" '
                     f'alt="{e(p["h1"])}" width="192" height="192">')
     else:
         portrait = sprite("avatar", 8, alt=p["avatarAlt"], cls="portrait")

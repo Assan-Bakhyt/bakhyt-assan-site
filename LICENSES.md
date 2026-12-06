@@ -21,6 +21,13 @@ provided the licence travels with them and the fonts are not sold on their own.
 
 ## Images
 
+`site/assets/img/photo.png` is a 48x48 pixel portrait of the student, made by
+`tools/photo2pixel.py` from an image the student supplied on 2026-12-06. The
+supplied image was generated with Google Gemini (its file name says so; the
+Gemini mark in the corner is outside the crop). The student chose it for the
+site and agrees it is public. The original file is not stored in the repository.
+
+
 `docs/inspiration/` holds reference screenshots used for mood only. They are not
 part of the deployed site, and nothing from them (characters, logos, layouts,
 text) is copied. See `docs/inspiration/README.md`.

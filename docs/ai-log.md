@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ✓ (AI-03)
 
-Entries: 3 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 4 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -443,6 +443,59 @@ marked for the student's confirmation in `docs/agentic-review.md`.
 ### Student evaluation
 
 *To be filled in by the student.*
+
+---
+
+## AI-04 · implementation (photo → pixel portrait, ENT wording)
+
+- **Date/time:** 2026-12-06, ~19:50 – 20:05 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the student's image file in the project root, `tools/build.py`,
+  `components.css`, `tokens.css`, `content/*.json`, `docs/glossary.md`.
+
+### Exact prompts (verbatim)
+
+```text
+я добавил фото
+добавь его или адаптируй под мой сайт
+```
+
+```text
+замени вместо UNT на ENT
+на русском ЕНТ
+```
+
+### Response summary
+
+- New script `tools/photo2pixel.py`: square crop → background flood-filled with
+  `--panel-raised` → 48x48 → 16-colour palette → PNG without metadata.
+- `build.py` uses `site/assets/img/photo.png`; CSS shows it with
+  `image-rendering: pixelated` at x4 (192 px) and x2 (96 px on phones).
+- English text now says ENT; Russian already said ЕНТ; Kazakh keeps ҰБТ (the
+  official Kazakh name of the same exam). Glossary updated.
+
+### Problems found in the AI's output
+
+- First crop was too tight (forehead and chin cut, no shoulders); widened to the
+  full photo width. Checked by looking at an enlarged preview.
+
+### Changes made
+
+- `tools/photo2pixel.py` (new), `tools/build.py`, `site/assets/css/components.css`,
+  `site/assets/img/photo.png`, `content/en.json`, `.gitignore` (original photo
+  never committed), `LICENSES.md`, `docs/content-inventory.md` (C-03),
+  `docs/requirements.md` (B-05), `docs/glossary.md`.
+
+### Verification
+
+- Screenshots at 1440 px (ru) and 360 px (kk): portrait 192 px / 96 px, natural
+  size 48 px, `image-rendering: pixelated`.
+- `run_tests.py`: 22 passed, 0 failed, 3 skipped (live-only). privacy scan 0 HIGH;
+  i18n 0 errors; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
 
 ---
 

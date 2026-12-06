@@ -87,8 +87,8 @@
 
 .screen--start .portrait { margin-inline: auto; }
 .portrait--photo {
-  object-fit: cover;
-  image-rendering: auto;
+  /* 48x48 pixel portrait scaled by whole numbers: keep the pixels hard */
+  image-rendering: pixelated;
   box-shadow: 0 0 0 var(--px) var(--gold), var(--s-2) var(--s-2) 0 var(--px) var(--outline);
 }
 

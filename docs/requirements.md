@@ -167,7 +167,7 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | B-02 | Design package: design-direction.md, tokens.css, DD-01…, sitemap, wireframes, diagrams | Task 3 | Must | 1 | Done |
 | B-03 | Page skeleton, shared CSS (tokens, base, layout, components), navigation | FR-02, FR-10, NFR-07 | Must | 1 | Done |
 | B-04 | Root title screen with start-menu language select (links + keyboard) | FR-01 | Must | 1 | Done |
-| B-05 | Title screen per language (photo or avatar, intro, PRESS START) | FR-02 | Must | 1 | Done (pixel avatar; photo slot ready) |
+| B-05 | Title screen per language (photo or avatar, intro, PRESS START) | FR-02 | Must | 1 | Done (pixel portrait from the student's photo) |
 | B-06 | Education — Levels page | FR-03 | Must | 1 | Done |
 | B-07 | Inventory — subjects and projects | FR-04, FR-05 | Must | 1 | Done |
 | B-08 | Achievements & side quests page | FR-06 | Must | 1 | Done |
