@@ -51,8 +51,9 @@
   --measure: 68ch;          /* max line length for paragraphs */
   --content: 1040px;        /* max width of a screen */
 
+  --gold-hover: #ffe58f;    /* button hover */
+  --backdrop: rgba(4, 6, 26, 0.8);  /* behind the resume dialog */
+
   /* Motion: stepped, game-like */
-  --step-fast: 120ms;
   --float-time: 2.4s;
-  --toast-time: 3s;
 }
