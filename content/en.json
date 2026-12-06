@@ -122,7 +122,8 @@
           "future": true
         }
       ]
-    }
+    },
+    "projects": "My projects"
   },
   "education": {
     "title": "Levels — education of Bakhyt Assan",
@@ -386,7 +387,7 @@
       "name": "Your name",
       "email": "Your email",
       "message": "Message",
-      "submit": "Save and send",
+      "submit": "Open in email app",
       "errName": "Enter your name.",
       "errEmailEmpty": "Enter your email.",
       "errEmailFormat": "Check the email: it needs an @ sign and a domain, for example gmail.com.",

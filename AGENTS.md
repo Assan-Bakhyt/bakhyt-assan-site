@@ -38,7 +38,8 @@ Fonts (self-hosted, SIL OFL 1.1, verified for Kazakh ә ғ қ ң ө ұ ү һ і)
 `@font-face` rules in `site/assets/css/fonts.css`:
 - Press Start 2P 400 — headings and big labels only (≥ 16 px)
 - Tiny5 400 — HUD labels, badges, small UI text (≥ 16 px)
-- IBM Plex Mono 400/700 — all body text
+- IBM Plex Sans 400/700 — all body text (paragraphs, item names, form fields)
+- IBM Plex Mono 400/700 — kept for small monospaced meta if needed
 
 ## Repository map
 

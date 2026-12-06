@@ -122,7 +122,8 @@
           "future": true
         }
       ]
-    }
+    },
+    "projects": "Мои проекты"
   },
   "education": {
     "title": "Уровни — образование Бахыта Асана",
@@ -386,7 +387,7 @@
       "name": "Ваше имя",
       "email": "Ваш email",
       "message": "Сообщение",
-      "submit": "Сохранить и отправить",
+      "submit": "Открыть в почте",
       "errName": "Введите имя.",
       "errEmailEmpty": "Введите email.",
       "errEmailFormat": "Проверьте email: нужен знак @ и домен, например gmail.com.",

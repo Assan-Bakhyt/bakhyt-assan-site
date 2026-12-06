@@ -24,6 +24,7 @@
     track.scrollBy({ left: dir * step(), behavior: smooth ? 'smooth' : 'auto' });
   }
 
+  box.dataset.js = 'on';               // CSS hides the native scrollbar: the arrows do its job
   prev.hidden = false;
   next.hidden = false;
   prev.addEventListener('click', function () { move(-1); });

@@ -102,8 +102,8 @@ dd { margin: 0; }
   padding: var(--s-2) var(--s-4);
   font-family: var(--font-hud);
   font-size: var(--fs-hud);
-  color: var(--bg-deep);
-  background: var(--gold);
+  color: var(--on-gold);
+  background: var(--gold-bg);
 }
 .skip-link:focus { top: var(--s-4); }
 

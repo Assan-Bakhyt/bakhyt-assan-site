@@ -28,7 +28,8 @@
   /* Type */
   --font-pixel: 'Press Start 2P', 'Courier New', monospace;   /* headings only */
   --font-hud: 'Tiny5', 'Courier New', monospace;              /* HUD labels, badges, buttons */
-  --font-body: 'IBM Plex Mono', 'Courier New', monospace;     /* all body text */
+  --font-body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif; /* paragraphs: proportional, easy to read */
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;     /* course codes and small meta */
   --fs-body: 1.0625rem;     /* 17px */
   --fs-small: 1rem;         /* 16px — nothing smaller than 16px except nav sub-labels on phones */
   --fs-hud: 1.25rem;        /* 20px Tiny5 reads like 16px */
@@ -52,6 +53,8 @@
   --content: 1040px;        /* max width of a screen */
 
   --gold-hover: #ffe58f;    /* button hover */
+  --gold-bg: #ffd65c;       /* gold as a fill (buttons, current tab): the same in both themes */
+  --on-gold: #070a1f;       /* text on --gold-bg: 13:1 */
   --backdrop: rgba(4, 6, 26, 0.8);  /* behind the resume dialog */
 
   /* Motion: stepped, game-like */
@@ -61,25 +64,26 @@
 /* Light theme (FR-15): "daytime" palette, set by feature-theme.js as <html data-theme="light">.
  * Same token names, so every component switches without extra rules.
  * Contrast checked: every text colour >= 4.7:1 on --bg-deep, --bg-night, --panel, --panel-raised;
- * --bg-deep text on --gold / --mint / --cyan / --ink-dim / --gold-hover >= 5.1:1. */
+ * --on-gold on --gold-bg 12:1; --bg-deep text on --mint / --cyan / --ink-dim >= 5.3:1. */
 :root[data-theme="light"] {
   --bg-deep: #dfe5ff;
   --bg-night: #f3f5ff;
   --panel: #ffffff;
   --panel-raised: #e9ecff;
   --line: #7c84d6;          /* 3.4:1 on --panel */
-  --outline: #1b1f4a;
+  --outline: #b4bbea;       /* soft offset shadows in daylight */
 
   --ink: #14183d;           /* 17.1:1 on --panel */
   --ink-dim: #3f4473;       /* 9.2:1 on --panel */
 
-  --gold: #8a5300;          /* dark amber: gold would be unreadable on white */
+  --gold: #3d35a8;          /* headings and labels in indigo: yellow would be unreadable on white */
   --mint: #0b6b3f;
   --cyan: #0a58a0;
   --red: #b3202b;
   --locked: #5b6094;
   --field-line: #5b6094;
 
-  --gold-hover: #6e4200;
+  --gold-hover: #ffe58f;
+  --on-gold: #14183d;
   --backdrop: rgba(20, 24, 61, 0.55);
 }

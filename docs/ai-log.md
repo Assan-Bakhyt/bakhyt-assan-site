@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 7 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 8 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -668,6 +668,52 @@ pointed this out; the student kept the decision. Recorded as a known limitation 
 ### Verification
 
 See the commit of this entry: full test suite, privacy scan, i18n check, html-validate.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-08 · implementation (UX pass from a pasted review)
+
+- **Date/time:** 2026-12-06, ~21:40 – 22:05 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the pasted UX review (see AI-07), screenshots, all CSS, `build.py`.
+
+### Exact prompt (verbatim)
+
+The AI asked which groups of the review to apply (mobile header and buttons; readability
+and style; home and projects; small text fixes). The student answered:
+
+```text
+то что ты считаешь нужным
+```
+
+### Response summary
+
+Applied the items that need no new facts: IBM Plex Sans for body text (Kazakh 18/18
+checked with fontTools), light theme with the dark theme's yellow fills, background icons
+only in the margins and fainter, one-row phone menu, 44 px tap targets, equal nav tiles,
+vertical timeline on phones, scrollbar hidden when the arrows work, fixed icon column in
+cards, full-width quest log, stack tags, "My projects" button, lighter form fields with a
+thick focus border, form button "Open in email app".
+
+Not applied, because they would need facts the AI does not have: per-project GitHub/demo
+links and screenshots, a resume PDF, "Java/Spring" as a skill (it is an internship goal,
+not experience), certificate dates and verification links. The footer line about TSIS was
+kept because the site is the coursework submission.
+
+### Problems found
+
+- A rule meant to put course codes in the mono font was overridden by an existing
+  `font-family` line in the same block; removed.
+
+### Verification
+
+Screenshots (ru 1440 light, kk 360 dark, en portfolio light, ru 360 timeline);
+`run_tests.py` 24 passed, 0 failed, 3 skipped; axe 0 serious in both themes; privacy
+0 HIGH; i18n 0 errors; html-validate OK.
 
 ### Student evaluation
 

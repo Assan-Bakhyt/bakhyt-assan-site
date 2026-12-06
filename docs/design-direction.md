@@ -43,7 +43,7 @@ text.
 |---|---|---|
 | Press Start 2P 400 | h1, section h2, start menu, GAME OVER | paragraphs, long item names |
 | Tiny5 400 | HUD, nav labels, badges, buttons, course codes (≥ 17 px) | paragraphs |
-| IBM Plex Mono 400/700 | all body text, item names (h3), form fields | — |
+| IBM Plex Sans 400/700 | all body text, item names (h3), form fields (iteration 5: replaced IBM Plex Mono, easier to read in long paragraphs; Kazakh 18/18 letters checked) | — |
 
 All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-kazakh.png`).
 
@@ -99,3 +99,16 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
   student's request (known limitation; "reduce motion" still stops everything).
 - **Transitions**: stepped fade between pages (cross-document View Transitions, HUD and
   sky stay still); the theme grows from the switch as a stepped circle.
+
+## Iteration 5 changes (2026-12-06, after a UX review the student pasted)
+
+- Body text in **IBM Plex Sans** (proportional); pixel fonts stay on headings and labels.
+- **Light theme** keeps the dark theme's yellow fills (`--gold-bg`, `--on-gold`), indigo
+  headings, soft shadows — it now looks like the same site in daylight.
+- **Background icons** only in the side margins, opacity 8 % (5 % on phones).
+- **Phones**: the six screens are one sideways-scrolling row; every tap target ≥ 44 px;
+  the timeline turns vertical. Navigation tiles have equal height on desktop.
+- **Cards**: fixed 64 px icon column; quest log as wide as other pages; project stack as tags.
+- **Hero**: a second, explicit button "My projects"; form button says "Open in email app".
+- Not done, needs the student's real data: per-project GitHub / demo links and screenshots,
+  a downloadable resume PDF, certificate dates and verification links.

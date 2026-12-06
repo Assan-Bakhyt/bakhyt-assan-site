@@ -28,15 +28,15 @@
   font-family: var(--font-hud);
   font-size: var(--fs-hud);
   line-height: 1.4;
-  color: var(--bg-deep);
-  background: var(--gold);
+  color: var(--on-gold);
+  background: var(--gold-bg);
   border: 0;
   text-decoration: none;
   cursor: pointer;
   box-shadow: var(--px) var(--px) 0 0 var(--outline);
 }
 
-.btn:hover { color: var(--bg-deep); background: var(--gold-hover); }
+.btn:hover { color: var(--on-gold); background: var(--gold-hover); }
 .btn:active { transform: translate(var(--px), var(--px)); box-shadow: none; }
 
 .btn--small { font-size: 1.125rem; padding: var(--s-1) var(--s-3); }
@@ -60,7 +60,7 @@
   background: var(--ink-dim);
 }
 .badge--done { background: var(--mint); }
-.badge--active { background: var(--gold); }
+.badge--active { background: var(--gold-bg); color: var(--on-gold); }
 .badge--planned { background: var(--cyan); }
 .badge--locked { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 2px var(--locked); }
 
@@ -97,7 +97,7 @@
   position: relative;
   display: block;
   padding: var(--px);
-  background: var(--gold);
+  background: var(--gold-bg);
   clip-path: var(--step);
 }
 .portrait-frame::after {
@@ -119,6 +119,7 @@
 }
 
 .title-screen__role {
+  text-wrap: balance;
   font-family: var(--font-hud);
   font-size: 1.5rem;
   color: var(--mint);
@@ -207,6 +208,9 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
+}
+.timeline[data-js] .timeline__track {
+  scrollbar-width: none;             /* the < > buttons replace the scrollbar when JS runs */
   padding: var(--s-2) 0 var(--s-4);
 }
 
@@ -360,17 +364,24 @@
 
 /* ---------- Cards (achievements) and quests ---------- */
 .card,
-.quest { display: flex; gap: var(--s-4); align-items: flex-start; }
+.quest {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);   /* fixed icon column: every text starts at the same x */
+  gap: var(--s-4);
+  align-items: start;
+}
+.card__sprite, .quest__sprite { justify-self: center; }
 
 .card__name,
 .quest__name { font-size: 1.125rem; color: var(--ink); }
 
-.quests { display: grid; gap: var(--s-6); max-width: 760px; }
+.quests { display: grid; gap: var(--s-6); }
 .quest__name { font-family: var(--font-body); font-weight: 700; line-height: 1.4; margin: var(--s-2) 0; }
 .quest .badge { margin-top: 0; }
 
 @media (max-width: 420px) {
-  .card, .quest, .github-card { flex-direction: column; }
+  .card, .quest { grid-template-columns: 1fr; }
+  .github-card { flex-direction: column; }
 }
 
 /* ---------- Save point: links and form ---------- */
@@ -393,15 +404,17 @@
   padding: var(--s-2) var(--s-3);
   font: inherit;
   color: var(--ink);
-  background: var(--bg-deep);
+  background: var(--panel-raised);
   border: 0;
   border-radius: 0;
-  box-shadow: inset 0 0 0 2px var(--field-line);
+  box-shadow: inset 0 0 0 3px var(--field-line);
 }
 
 .field textarea { resize: vertical; min-height: 140px; }
 .field input:focus-visible,
-.field textarea:focus-visible { outline-offset: 0; }
+.field textarea:focus-visible { outline-offset: 0; box-shadow: inset 0 0 0 3px var(--gold); }
+.field input::placeholder,
+.field textarea::placeholder { color: var(--ink-dim); opacity: 1; }
 .field [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
 
 .field__error { margin: 0; color: var(--red); font-size: var(--fs-small); }
@@ -497,3 +510,52 @@
 
 .continue-list { display: grid; gap: var(--s-6); margin-top: var(--s-4); }
 .continue-list p { margin: 0 auto var(--s-2); }
+
+/* ---------- Iteration 5: hero actions, stack tags ---------- */
+.title-screen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-4);
+}
+.btn--ghost {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: inset 0 0 0 3px var(--gold);
+}
+.btn--ghost:hover { color: var(--on-gold); background: var(--gold-bg); }
+
+.tags { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-2); }
+.tags li {
+  padding: 0 var(--s-2);
+  font-family: var(--font-hud);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+/* ---------- Timeline on phones: vertical, every event whole (no sideways scroll) ---------- */
+@media (max-width: 520px) {
+  .timeline__arrow { display: none !important; }
+  .timeline__track { flex-direction: column; overflow: visible; scroll-snap-type: none; padding: 0; }
+  .timeline__event {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: var(--s-3);
+    padding: 0 0 var(--s-6);
+    text-align: left;
+  }
+  .timeline__event::before {
+    left: 13px; right: auto; top: 0; bottom: 0;
+    width: var(--px); height: auto;
+    background: repeating-linear-gradient(180deg, var(--gold) 0 var(--px), transparent var(--px) calc(2 * var(--px)));
+  }
+  .timeline__event--future::before {
+    background: repeating-linear-gradient(180deg, var(--locked) 0 var(--px), transparent var(--px) calc(3 * var(--px)));
+  }
+  .timeline__event:first-child::before { left: 13px; top: 14px; }
+  .timeline__event:last-child::before { right: auto; bottom: auto; height: 14px; }
+  .timeline__gem { grid-column: 1; grid-row: 1 / span 3; margin: 0; }
+  .timeline__date, .timeline__tag, .timeline__label { grid-column: 2; height: auto; margin: 0; }
+}

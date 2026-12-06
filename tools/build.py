@@ -172,7 +172,8 @@ def body_index(c):
     <h1 id="page-title" class="title-screen__name">{e(p['h1'])}</h1>
     <p class="title-screen__role">{e(p['role'])}</p>
     <p class="title-screen__intro">{e(p['intro'])}</p>
-    <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> {e(p['start'])}</a></p>
+    <p class="title-screen__actions"><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> {e(p['start'])}</a>
+      <a class="btn btn--ghost" href="portfolio.html">{e(p['projects'])}</a></p>
   </section>
 
   <dialog class="dialog" id="resume-dialog" aria-labelledby="resume-title">
@@ -250,7 +251,12 @@ def body_education(c):
 
 
 def dl(pairs):
-    return "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in pairs if v)
+    """<dl> rows; a value that is a list becomes a row of tags (used for the stack)."""
+    def value(v):
+        if isinstance(v, list):
+            return '<ul class="tags">' + "".join(f"<li>{e(t)}</li>" for t in v) + "</ul>"
+        return e(v)
+    return "".join(f"<div><dt>{e(k)}</dt><dd>{value(v)}</dd></div>" for k, v in pairs if v)
 
 
 def body_portfolio(c):
@@ -269,7 +275,7 @@ def body_portfolio(c):
         f'<li class="item"><article>{sprite("laptop", 4, cls="item__sprite")}'
         f'<h3 class="item__name">{e(pr["name"])}</h3><p class="item__kind">{e(pr["kind"])}</p>'
         f'<p>{e(pr["desc"])}</p>'
-        f'<dl class="meta">{dl([(lb["role"], pr["role"]), (lb["stack"], pr["stack"]), (lb["status"], pr["status"])])}</dl>'
+        f'<dl class="meta">{dl([(lb["role"], pr["role"]), (lb["stack"], [t.strip() for t in pr["stack"].split(",")]), (lb["status"], pr["status"])])}</dl>'
         f'</article></li>'
         for pr in p["projects"])
     g = p["github"]
