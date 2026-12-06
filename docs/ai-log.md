@@ -1,8 +1,8 @@
 # AI evidence log — TSIS #01
 
-Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ☐ (running)
+Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ✓ (AI-03)
 
-Entries: 2 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing, debugging, refactoring and review are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 3 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -329,6 +329,123 @@ Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
 
 ---
 
+## AI-03 · review (agentic code review, Task 7)
+
+- **Date/time:** 2026-12-06, ~19:10 – 19:40 (Asia/Almaty)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`).
+  The reviewer was a separate sub-agent in a fresh context. It had not seen the
+  implementation conversation and was read-only.
+- **Context given (context engineering):** `AGENTS.md`, `docs/requirements.md`,
+  `.claude/skills/pixel-art-ui/SKILL.md`, `docs/privacy-ethics.md`, `git ls-files`, and the
+  list of implementation and test files. The four-axis instruction comes from the
+  `agentic-review` skill.
+
+### Exact prompt sent to the reviewer (verbatim)
+
+```text
+You are an independent reviewer for a student's static personal website (TSIS #01, CSCI2208 Software Engineering, KBTU). You have NOT seen how it was built. Do not modify, create or delete any files — read only. Do not run git commands that change anything.
+
+Repository: d:\bakhyt_assan_portofilo_site_se (Windows; use forward slashes in Bash, e.g. /d/bakhyt_assan_portofilo_site_se).
+
+Context to read first:
+- AGENTS.md (scope, conventions, repository map)
+- docs/requirements.md (FR-01..FR-14, NFR-01..NFR-08, AC-01..AC-17)
+- .claude/skills/pixel-art-ui/SKILL.md (locked visual concept and its accessibility/motion rules)
+- docs/privacy-ethics.md
+- Repository map: run `git -C /d/bakhyt_assan_portofilo_site_se ls-files`.
+
+Relevant implementation files:
+- tools/build.py (generates all HTML from content/{kk,ru,en}.json — the generated HTML is in site/kk, site/ru, site/en, site/index.html, site/404.html)
+- content/en.json, content/ru.json, content/kk.json
+- site/assets/css/tokens.css, base.css, layout.css, components.css, fonts.css
+- site/assets/js/feature-start-menu.js, feature-resume.js, feature-toasts.js, feature-bug-hunt.js, feature-contact-form.js
+- site/.htaccess, site/robots.txt
+- tests/run_tests.py (Playwright tests; results in docs/evidence/test-results.md)
+You may run read-only checks, e.g. `python3 .claude/skills/trilingual-i18n/scripts/check_i18n.py site`, `npx -y html-validate "site/**/*.html"`, or serve the site with `python -m http.server --directory site` if useful.
+
+Reviewer instruction (follow exactly):
+
+> Review this static personal website against four axes:
+> 1) Requirements — is every FR/NFR/AC actually met? cite the AC ID.
+> 2) Security & privacy — HTTPS assumptions, input validation, secrets,
+>    third-party scripts, private data exposure.
+> 3) Accessibility — semantics, headings, alt, contrast, keyboard, focus,
+>    reduced motion, lang attributes.
+> 4) Maintainability — duplication, dead code, naming, CSS organisation,
+>    unused dependencies, placeholder or fabricated content.
+> For each finding give: ID (R-NN), axis, severity, file:line, evidence,
+> concrete suggested fix. Do not fix anything yourself. At least 10 findings
+> if they genuinely exist; do not invent problems.
+
+Return your findings as a Markdown table (R-ID | Axis | Severity | File:line | Finding | Evidence | Suggested fix), followed by a short summary. Be precise and verify each finding by reading the file before you report it.
+```
+
+### Response summary
+
+20 findings (R-01 – R-20) on four axes: requirements, security & privacy, accessibility
+and maintainability. The most important were:
+- R-01: AC-08 not met, three projects have no status, and the test did not notice.
+- R-07: another student's name was in a reference screenshot.
+- R-09: endless animations.
+- R-10: form border contrast 1.77:1.
+- R-04: the live checks were missing.
+
+The reviewer also confirmed:
+- the build is byte-identical to its sources
+- 0 validator errors and 0 i18n errors
+- 0 HIGH privacy findings
+- no third-party requests
+
+Full table and summary: `docs/agentic-review.md`, plus the transcript (`/export`).
+
+### Problems found in the AI's own review
+
+- R-18 was out of date: the files it called missing were committed while it was running.
+- Two suggested fixes would have been wrong for this project:
+  - R-01 "add a status": that would invent facts.
+  - R-08 "add HSTS": risky on a free subdomain.
+- The reviewer did not notice the flaky TC-22 crash (DEF-06). It was found when re-running
+  the suite after the fixes.
+
+### Changes made
+
+14 accepted, 3 corrected and 2 rejected, plus 1 that was already fixed. Each accepted or
+corrected finding has its own commit:
+
+| Commit | Findings |
+|---|---|
+| `94331cc` | R-10 |
+| `41e0b7c` | R-16 |
+| `ff9a2ad` | R-11 |
+| `be5f7d5` | R-09 |
+| `02a07e4` | R-12 |
+| `fdabc44` | R-13 |
+| `6788456` | R-14 |
+| `d332075` | R-06 |
+| `d4d4300` | R-07 |
+| `71e1728` | R-20 |
+| `6af0d41` | R-01, R-05, R-15 |
+| `83ba151` | R-04 |
+| `f2d6a91` | R-03 |
+| `0c84a2a` | DEF-06 |
+
+Decisions were proposed and applied by the AI under the student's delegation. They are
+marked for the student's confirmation in `docs/agentic-review.md`.
+
+### Verification
+
+- `tests/run_tests.py`: 22 passed, 0 failed, 3 skipped. The skipped ones are TC-23, TC-25
+  and TC-28, which run only on the live site.
+- `html-validate`: 0 errors.
+- `check_i18n.py`: 0 errors.
+- `privacy_scan.py`: 0 HIGH.
+
+### Student evaluation
+
+*To be filled in by the student.*
+
+---
+
 ## Suggested next prompts (to complete the six categories)
 
 Each should be sent as its own message and logged here verbatim:
@@ -336,4 +453,4 @@ Each should be sent as its own message and logged here verbatim:
 - **testing:** "Use qa-traceability and webapp-testing. Run tests/run_tests.py against https://<live-url>, take screenshots of every page in kk/ru/en at 360 and 1440 px into docs/evidence/deployed/, and update docs/tests.md and docs/launch.md."
 - **debugging:** describe one concrete problem you saw yourself on the live site or on your phone and ask to fix it with a DEF-NN.
 - **refactoring:** "Refactor site/assets/css and tools/build.py for maintainability without changing behaviour; prove it with tests/run_tests.py before and after."
-- **review:** the agentic review (AI-03) is running now; log its prompt and your decisions.
+- **review:** done (AI-03). Optional second reviewer: run `/code-review` or `web-design-guidelines` and log it as AI-04.

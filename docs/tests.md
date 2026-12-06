@@ -21,7 +21,7 @@
 | Accessibility | TC-05, TC-14, TC-15, TC-20, TC-21 |
 | Browsers | TC-22 (Firefox, WebKit) + all others in Chromium |
 | Error handling | TC-16, TC-20 |
-| Deployed-site checks | TC-23 – TC-26 (run after deployment) |
+| Deployed-site checks | TC-23 – TC-26, TC-28 (run after deployment; TC-23, TC-25, TC-28 automated) |
 | Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (bug hunt), TC-15 (reduced motion) |
 | Manual test with another person | TC-27, see `docs/user-test.md` |
 
@@ -56,6 +56,8 @@
 | TC-25 | AC-16, deployed | Open `https://<live>/no-such-page` | Status 404, GAME OVER page | — | Pending deployment |
 | TC-26 | NFR-06, deployed | Lighthouse mobile on `/ru/index.html` | Performance ≥ 90, Accessibility ≥ 90, LCP < 2.5 s | — | Pending deployment |
 | TC-27 | NFR-02, manual | Another person does the tasks in `docs/user-test.md` | Finds contact page and language switch in < 30 s each | — | Pending (student) |
+| TC-28 | NFR-05, deployed (R-04) | `python tests/run_tests.py --base https://<live>` | `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` present on `/en/index.html` | — | Pending deployment (skipped locally) |
 
-TC-23 – TC-26 also run automatically: `python tests/run_tests.py --base https://<live-url>`
-(TC-01 – TC-22 on the live site) plus the manual steps above.
+`python tests/run_tests.py --base https://<live-url>` runs TC-01 – TC-22 on the live site
+plus the live-only TC-23 (HTTP → HTTPS 301), TC-25 (status 404) and TC-28 (security headers),
+added after agentic review R-04. Locally these three are skipped. TC-24, TC-26 and TC-27 stay manual.
