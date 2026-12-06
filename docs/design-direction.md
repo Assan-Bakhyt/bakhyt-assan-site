@@ -73,3 +73,18 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
 | **Options** | (a) Terminal / CLI session; (b) record book (зачётка) with stamps; (c) mountain route through Alatau; (d) QA test report; (e) **pixel-art retro game**. |
 | **Decision** | (e) Pixel-art retro game, with a QA bug-hunt easter egg. |
 | **Trade-offs** | + memorable, matches gamified projects and the QA goal, gives natural signature features (start menu, achievements, save point). − pixel fonts are hard to read and wide (mitigated: body in IBM Plex Mono, pixel font only for short headings); − game motion can hurt accessibility (mitigated: reduced motion, keyboard play, no flashing); − risk of looking like existing pixel landing pages (mitigated: original sprites and layout, references documented as mood only). (a) and (d) were closest to QA but are common among CS students; (b) would invite showing grades, which are forbidden; (c) fits Almaty more than the student's Karaganda roots. |
+
+## Iteration 3 changes (2026-12-06, student decision)
+
+- The bug hunt is replaced by a **timeline**: a dotted level line with gem markers
+  (FR-13). It keeps the "game map" idea and shows real dates instead of a mini-game.
+- **Light / dark theme** (FR-15): the night sky stays the default; the day palette
+  re-defines the same tokens (`:root[data-theme="light"]` in `tokens.css`), so no
+  component needs its own colours. Gold becomes dark amber in the day palette for contrast.
+- **Photo**: the student's real photo, not pixelated, inside a frame with stepped
+  pixel corners, a gold border and faint scanlines. The photo keeps its quality; the
+  frame carries the 8-bit style.
+- **Tech sky**: faint monochrome icons of the student's real stack (Python, Django,
+  FastAPI, React, Streamlit, pandas, NumPy, SQLite, HTML5, Jinja, Git, GitHub) behind
+  every page. Big-tech company logos were rejected: they would suggest a sponsorship or
+  employment that does not exist.

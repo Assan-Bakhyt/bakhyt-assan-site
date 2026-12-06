@@ -23,7 +23,7 @@ Implements FR-02, FR-10, FR-11, FR-13. Real result: `docs/evidence/first-version
 |                            [ > Press start ]   (-> education.html)             |
 |                                                                                |
 |  +--------------------------------------------------------------------------+  |
-|  | QA zone (h2)                                                              |  |  hidden without JS
+|  | Timeline (h2)  < 2017 · 2019 · 2024 · 2026 … >                           |  |  scrollable without JS
 |  | Five bugs got into this screen ...                                        |  |
 |  | +----------------------------------------------------------------------+ |  |
 |  | |   (bug)        (bug)      (bug)        (bug)        (bug)            | |  |  buttons
@@ -35,7 +35,7 @@ Implements FR-02, FR-10, FR-11, FR-13. Real result: `docs/evidence/first-version
 +--------------------------------------------------------------------------------+
                                             +-------------------------------+
                                             | [trophy] Achievement unlocked:|  toast, bottom right
-                                            |          QA zone              |
+                                            |          Timeline             |
                                             +-------------------------------+
 ```
 
@@ -58,7 +58,7 @@ Implements FR-02, FR-10, FR-11, FR-13. Real result: `docs/evidence/first-version
 |   I test, design and build ...     |
 |        [ > Press start ]           |  <- all above 740 px (AC-01)
 |------------------------------------|
-| QA zone                            |
+| Timeline                           |
 | [ bugs field ]                     |
 | Bugs caught: 0 of 5                |
 | footer                             |

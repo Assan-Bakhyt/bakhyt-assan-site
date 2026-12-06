@@ -39,7 +39,7 @@ In scope:
   `contact` (save point: links, form, privacy statement).
 - `404.html` (GAME OVER), `.htaccess`, `robots.txt`, `sitemap.xml`.
 - Signature features: floating resume dialog, start-menu language select,
-  achievement toasts, bug hunt easter egg.
+  achievement toasts, timeline, light/dark theme.
 - Desktop and mobile layouts (from 360 px).
 - Deployment to an InfinityFree free subdomain over HTTPS.
 
@@ -92,7 +92,8 @@ student ID, scans of certificates or other documents, teammates' names.
 | FR-10 | **Language switcher on every page.** A switcher (KK / RU / EN) on every page opens the *same* page in the chosen language; the current language is marked with `aria-current`. Every page has `<html lang>` set to `kk`, `ru` or `en`. | Must |
 | FR-11 | **Floating resume (signature).** On the title screen a resume sprite floats (stepped animation). Click, Enter or Space opens a pixel dialog with a short CV summary (study, skills, projects, links to sections; no phone, address or grades). `Esc` and a close button close it and return focus to the sprite. Without JS the sprite is a link to the Inventory page. | Should |
 | FR-12 | **Achievement unlocked toasts (signature).** The first time each main section scrolls into view, a toast "Achievement unlocked: <section>" (in the page language) appears for about 3 s, announced through `aria-live="polite"`. One toast at a time; each section only once per visit; no toasts when reduced motion is requested. | Should |
-| FR-13 | **Bug hunt easter egg (signature, QA theme).** Five small bug sprites move slowly in a separate "QA zone" panel on the home page (while the visitor hovers or focuses it). Each can be caught by click/tap or by keyboard (Tab + Enter); a counter shows progress; catching all shows "QA ACHIEVEMENT: ALL TESTS PASSED" in the page language. Bugs never cover text or controls and can be ignored. | Should |
+| FR-13 | **Timeline (signature, replaces the bug hunt in iteration 3).** A "Timeline" panel on the home page shows the student's path as a dotted level line with gem markers: 2017 football, 2019 MFK Saran / 3rd place, 2024 school → KBTU, 2026–2027 student council, Nov 2026 hackathon, summer 2027 internship (planned, shown as an empty gem). Date, category and label for each event in the page language. `<` and `>` buttons scroll it by one event; without JS it is a horizontally scrollable list. | Should |
+| FR-15 | **Light / dark theme.** A sun/moon switch in the HUD changes the whole site between the night palette (default) and a day palette. First visit follows the system setting; the choice is kept in `localStorage` (no cookie) and used on every page. Both palettes meet WCAG AA contrast. Without JS the site stays in the dark theme. | Should |
 | FR-14 | **GAME OVER (404).** Unknown URLs return `404.html` styled as "GAME OVER — CONTINUE?" with links to the home page in all three languages. | Must |
 
 ## 9. Non-functional requirements
@@ -145,7 +146,8 @@ so that I can trust the site and the form. *(FR-08, NFR-04)*
 **US-07** — As a curious visitor, I want small game moments, so that I remember this
 site among others. *(FR-12, FR-13)*
 - **AC-13:** Given a main section scrolls into view for the first time, then one "Achievement unlocked" toast in the page language appears, is announced by `aria-live="polite"`, disappears after about 3 s and does not appear again for that section during the visit.
-- **AC-14:** Given the bug hunt on the home page, when the visitor catches all bugs using only the keyboard (Tab + Enter), then "QA ACHIEVEMENT: ALL TESTS PASSED" appears in the page language.
+- **AC-14:** Given the timeline on the home page in any language, then it lists 6 events with date, category and label, the planned event is marked as planned, and the `>` / `<` buttons scroll it by one event with Tab + Enter only.
+- **AC-18:** Given a visitor whose system uses a light theme, when they open any page, then it is light; when they press the theme switch, the whole site changes theme and stays that way on the next page; the switch's label is in the page language.
 - **AC-15:** Given the system setting "reduce motion" is on, when any page loads, then nothing floats, blinks or wanders, no toasts appear, and all content is still shown.
 
 **US-08** — As a visitor who followed a broken link, I want a clear way back, so that
@@ -180,12 +182,14 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | B-15 | First deploy to InfinityFree over HTTPS | CON-01, RSK-06 | Must | 1 | To do (student: InfinityFree account) |
 | B-16 | Floating resume dialog | FR-11 | Should | 2 | Done |
 | B-17 | Achievement unlocked toasts | FR-12 | Should | 2 | Done |
-| B-18 | Bug hunt easter egg | FR-13 | Should | 2 | Done |
+| B-18 | ~~Bug hunt easter egg~~ → Timeline on the home page | FR-13 | Should | 3 | Done (bug hunt removed in iteration 3) |
 | B-19 | Reduced-motion and no-JS pass | NFR-03, AC-15 | Must | 2 | Done |
-| B-20 | Tests ≥ 12, traceability table, manual test with another person | NFR-01 – NFR-08 | Must | 2 | Done for automated (22 tests); manual test pending |
+| B-20 | Tests ≥ 12, traceability table, manual test with another person | NFR-01 – NFR-08 | Must | 2 | Done for automated (23 tests); manual test pending |
 | B-21 | Agentic review: ≥ 3 accepted / 1 corrected / 1 rejected | Task 7 | Must | 2 | In progress |
 | B-22 | Final deploy, release tag, `04_Demo.txt` | Task 8 | Must | 2 | To do |
 | B-23 | Twinkling CSS night sky background | DD-01 | Could | 2 | Done |
+| B-26 | Light / dark theme switch | FR-15 | Should | 3 | Done |
+| B-27 | Real photo in a pixel frame; faint icons of the real tech stack behind the pages | FR-02, DD-01 | Could | 3 | Done |
 | B-24 | Pause menu (`Esc` / `Ctrl+K`) | — | Won't (this release) | — | — |
 | B-25 | 8-bit sound effects with toggle | — | Won't (this release) | — | — |
 
@@ -198,4 +202,5 @@ Iteration 2 (2026-12-06, ~20:30 – 22:00): signature features, tests, review, f
 | 2026-12-06 | FR-12: "once per visit" implemented per browser tab with `sessionStorage` (no cookies) | Design detail found during implementation; privacy statement unchanged in meaning |
 | 2026-12-06 | Privacy statement (C-42): now says the free host may set one technical bot-protection cookie | Honesty: InfinityFree free plan behaviour (PE-07) |
 | 2026-12-06 · Iteration 1 → 2 | Mobile HUD and title screen made more compact (AC-01 unchanged) | Testing: TC-04 failed for Kazakh at 360 px → DEF-01 |
+| 2026-12-06 · Iteration 3 | FR-13: bug hunt replaced by a timeline (AC-14 rewritten); new FR-15 / AC-18 light-dark theme; FR-02: real photo in a pixel frame instead of the avatar; background icons of the student's real stack; "Claude Code" removed from site text (kept in the AI evidence log) | Student decision after viewing the site (AI-05) |
 | 2026-12-06 · Iteration 2 | AC-08: status only where confirmed (R-01); FR-13: bugs live in a separate QA zone and move only while the visitor plays (R-15, R-09); NFR-04: "the site's own code sets no cookies" (R-05) | Agentic review, see `docs/agentic-review.md` |

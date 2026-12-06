@@ -14,7 +14,7 @@ GitHub repository.
 | **Third-party code** | The site loads no third-party scripts, styles, fonts or images (fonts are self-hosted). | TC-19 |
 | **Dependencies** | The site has zero runtime dependencies. Test tools (Playwright, axe-core, html-validate) are installed outside the repository and never deployed. | `git ls-files` has no `node_modules`/`package.json` |
 | **Private data** | No phone, address, grades, IIN, ID, documents or other people's names. | `docs/content-inventory.md`, TC-07, `privacy_scan.py` |
-| **Graceful failure** | Unknown URL → GAME OVER page with links home (FR-14). JS off → every page readable, the bug hunt is hidden, forms fall back to `required` + `mailto:` action. Fonts fail → monospace fallbacks in `tokens.css`. `<dialog>` not supported → the resume is a normal link to the Inventory. | TC-16, TC-20, `feature-resume.js` |
+| **Graceful failure** | Unknown URL → GAME OVER page with links home (FR-14). JS off → every page readable, the timeline is a plain scrollable list, the theme switch is hidden, forms fall back to `required` + `mailto:` action. Fonts fail → monospace fallbacks in `tokens.css`. `<dialog>` not supported → the resume is a normal link to the Inventory. | TC-16, TC-20, `feature-resume.js` |
 | **Clickjacking / framing** | `frame-ancestors 'none'` + `X-Frame-Options: DENY`. | `site/.htaccess` |
 | **Backup of sources** | Git history on GitHub (`Assan-Bakhyt/bakhyt-assan-site`), release tag `v1.0`, and a zip of `site/` kept with the submission. | `docs/launch.md` |
 | **Account security** | 2FA on GitHub and email; unique InfinityFree password; passwords never in the repository or the submission. | `docs/privacy-ethics.md` PE-06 |

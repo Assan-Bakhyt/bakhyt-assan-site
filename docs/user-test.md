@@ -20,7 +20,7 @@ nothing below is filled in by AI.
 | 2 | "Find where Bakhyt studied before KBTU — in Kazakh." | Opens Деңгейлер, reads school No. 12 | FR-03 |
 | 3 | "On the projects page, switch to English without going back to the start." | `/en/portfolio.html` in one click | FR-10, AC-04 |
 | 4 | "Send Bakhyt a short message." | Finds Save point in < 30 s; form opens their mail app or shows clear errors | FR-08, FR-09 |
-| 5 | (optional) "Is there anything hidden to play with?" | Finds resume or bug hunt | FR-11, FR-13 |
+| 5 | (optional) "Is there anything hidden to play with?" | Finds the resume, scrolls the timeline or switches the theme | FR-11, FR-13, FR-15 |
 
 ## Record
 

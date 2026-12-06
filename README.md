@@ -30,7 +30,7 @@ Save point (contact). Broken links end on a GAME OVER page.
 | `tests/` | Automated browser tests (Playwright) |
 | `docs/` | Requirements, design, diagrams, tests, evidence, AI log, review |
 | `.claude/skills/` | Instructions (skills) used by Claude Code in this project |
-| `LICENSES.md` | Licences of reused fonts |
+| `LICENSES.md` | Licences of reused fonts and icons |
 
 ## Run locally
 
@@ -39,6 +39,7 @@ Requirements: Python 3.10+.
 ```bash
 python3 tools/build.py                                         # rebuild pages after editing content/*.json
 python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites   # after editing sprites
+python3 tools/photo_prep.py <photo> site/assets/img/photo.jpg              # new photo (needs Pillow)
 python3 -m http.server 8000 --directory site                   # open http://localhost:8000
 ```
 

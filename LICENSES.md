@@ -19,10 +19,24 @@ npm packages. The full licence text of each font is stored next to the files.
 The OFL allows using, embedding and redistributing the fonts with a website,
 provided the licence travels with them and the fonts are not sold on their own.
 
+## Icons
+
+`site/assets/icons/tech/*.svg` — 12 monochrome technology icons (Python, Django,
+FastAPI, React, Streamlit, pandas, NumPy, SQLite, HTML5, Jinja, Git, GitHub) from
+[Simple Icons](https://simpleicons.org) 16.40.0, licence **CC0 1.0**
+(`site/assets/icons/tech/LICENSE-simple-icons.md`). The logos are trademarks of their
+owners; they are shown only to name technologies the student has used, and do not
+suggest any endorsement.
+
 ## Images
 
-`site/assets/img/photo.png` is a 48x48 pixel portrait of the student, made by
-`tools/photo2pixel.py` from an image the student supplied on 2026-12-06. The
+`site/assets/img/kbtu.png` — the logo of Kazakh-British Technical University (KBTU),
+supplied by the student on 2026-12-06, background made transparent, colours unchanged.
+It is the university's trademark, used only on the Education page to identify the
+university the student attends; no endorsement of this site by KBTU is implied.
+
+`site/assets/img/photo.jpg` is a 384×384 portrait of the student, cropped by
+`tools/photo_prep.py` from an image the student supplied on 2026-12-06. The
 supplied image was generated with Google Gemini (its file name says so; the
 Gemini mark in the corner is outside the crop). The student chose it for the
 site and agrees it is public. The original file is not stored in the repository.

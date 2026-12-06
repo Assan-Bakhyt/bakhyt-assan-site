@@ -34,7 +34,7 @@ Diagram: `docs/diagrams/components.mmd`.
 | File (same in `kk/`, `ru/`, `en/`) | Game screen | Main content | FR |
 |---|---|---|---|
 | `site/index.html` | Start menu | name, language menu | FR-01 |
-| `index.html` | Title screen | avatar, name, role, intro, PRESS START, floating resume + dialog, QA zone (bug hunt) | FR-02, FR-11, FR-13 |
+| `index.html` | Title screen | avatar, name, role, intro, PRESS START, floating resume + dialog, timeline (iteration 3; was the QA-zone bug hunt) | FR-02, FR-11, FR-13 |
 | `education.html` | Levels | 3 levels: school, KBTU, internship | FR-03 |
 | `portfolio.html` | Inventory | 8 completed subjects, 2 in progress, 6 projects, GitHub card | FR-04, FR-05 |
 | `life.html` | Achievements | achievements, side quests (hobbies), guild (student council) | FR-06 |

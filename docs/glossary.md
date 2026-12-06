@@ -43,5 +43,6 @@ courses, projects, certificates and the hackathon are not translated.
 | Press start | Бастау | Нажми старт | Press start |
 | Resume | Түйіндеме | Резюме | Resume |
 | Achievement unlocked | Жетістік ашылды | Достижение открыто | Achievement unlocked |
-| QA zone · bug | QA аймағы · баг | Зона QA · баг | QA zone · bug |
+| Timeline | Хронология | Хронология | Timeline |
+| Light / dark theme | Жарық / қараңғы тақырып | Светлая / тёмная тема | Light / dark theme |
 | GAME OVER — CONTINUE? | (kept in English on the shared 404 page; the explanation and links are translated) | | |

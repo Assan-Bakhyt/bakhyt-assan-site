@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ✓ (AI-03)
 
-Entries: 4 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 5 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -492,6 +492,77 @@ marked for the student's confirmation in `docs/agentic-review.md`.
   size 48 px, `image-rendering: pixelated`.
 - `run_tests.py`: 22 passed, 0 failed, 3 skipped (live-only). privacy scan 0 HIGH;
   i18n 0 errors; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-05 · implementation (iteration 3: timeline, light/dark theme, photo, tech icons)
+
+- **Date/time:** 2026-12-06, ~20:05 – 20:45 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** 4 screenshots (a hackathon sponsors section and a pixel timeline from
+  another event's site, the site's QA zone, the Kazakh footer), `tools/build.py`, all CSS,
+  `content/*.json`, `tests/run_tests.py`.
+
+### Exact prompt (verbatim)
+
+```text
+добавь типа такие же иконки только бигтех компаний на фоне
+также обязательно добавь иконку КБТУ которую я прикрепил
+также добавь возможности 2 тем ( темный и светлый ) и вместо QA zone добавь типа хронологию что ли как на 2 прикрепленном фото
+также сделай чуть качевственне чтобы не было прям все пиксельно а то мое фото не видно или как можно будет сделать так чтобы фото было в своем качевстве но не руинило стилистику сайта
+также убери упоминианя про клод в проекте
+```
+
+The AI asked 3 questions before coding; the student answered: background icons = the
+student's real tech stack (not big-tech logos, which would suggest a sponsorship that does
+not exist); KBTU logo = "I will put the file in the project" (it was not attached; the
+student then added `images.png`, which became `site/assets/img/kbtu.png` on the KBTU level
+of the Education page, white tile, original navy);
+Claude = remove from all site text.
+
+### Response summary
+
+- **Timeline** (FR-13) replaces the bug hunt: 6 real events per language, gem markers on a
+  dotted line, `<` / `>` buttons (`feature-timeline.js`); plain scrollable list without JS.
+- **Theme** (FR-15, AC-18): `feature-theme.js` in `<head>` (no flash), saved choice →
+  system setting → dark; day palette in `tokens.css`, contrast checked (≥ 4.7:1).
+- **Photo**: real photo 384×384 (`tools/photo_prep.py`, no EXIF) in a CSS pixel frame
+  (stepped corners, gold border, scanlines); the 48×48 pixel version was dropped.
+- **Tech sky**: 12 Simple Icons (CC0) of the real stack, faint, behind every page.
+- "Claude Code" removed from the footer, the intro and the resume dialog in kk/ru/en.
+- Privacy statement (3 languages) now mentions the theme stored in `localStorage`.
+
+### Problems found in the AI's output
+
+- Light theme background showed stripes: the 192 px star tile size was applied to the
+  gradient. Fixed with `background-size: 100% 100%` for the light theme.
+- On a 360 px phone the new switch pushed the language buttons to a second row; the name
+  next to the avatar is now visually hidden on phones (still read by screen readers).
+- The timeline cut the 5th event in half on desktop; events are now 25 % wide.
+- A patch script with `
+` inside a shell heredoc broke; the change was redone with the
+  editor tool.
+
+### Changes made
+
+`content/*.json`, `tools/build.py`, `tools/photo_prep.py` (was `photo2pixel.py`),
+`site/assets/js/feature-theme.js`, `feature-timeline.js` (new), `feature-bug-hunt.js`
+(deleted), `tokens.css`, `base.css`, `layout.css`, `components.css`, sprites `gem`,
+`gem-future`, `sun`, `moon`, `site/assets/icons/tech/`, `site/assets/img/photo.jpg`, `site/assets/img/kbtu.png`,
+`tests/run_tests.py` (TC-14, TC-20, TC-21, new TC-29), `docs/requirements.md`,
+`tests.md`, `traceability.md`, `design.md`, `design-direction.md`, `glossary.md`,
+`security.md`, `privacy-ethics.md`, `user-test.md`, `wireframes/home.md`,
+`content-inventory.md`, `LICENSES.md`, `README.md`.
+
+### Verification
+
+- Screenshots: ru 1440 px dark and light, kk 360 px dark, en 360 px light; no console errors.
+- `run_tests.py`: 23 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in
+  both themes on all 20 pages. privacy scan 0 HIGH; i18n 0 errors; html-validate OK.
 
 ### Student evaluation
 

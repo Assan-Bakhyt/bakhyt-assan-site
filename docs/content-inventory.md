@@ -16,7 +16,7 @@ student, never on the site · `omitted`: not used anywhere.
 |---|---|---|---|---|---|---|---|---|---|
 | C-01 | Name: Bakhyt Assan (EN) · Бахыт Асан (RU) · Бақыт Асан (KK) | all | ✎ | ✎ | ✎ | student | own | public | spelling confirmed by the student (AI-02) |
 | C-02 | One-line intro: 3rd-year Information Systems student at KBTU, aiming to grow into a QA engineer, confident in AI-assisted development | home | ✎ | ✎ | ✎ | student | own | public | modest wording, no "expert" |
-| C-03 | Personal photo | home | – | – | – | student | own (student's consent) | public | received 2026-12-06 (image made with Google Gemini); published only as the 48x48 pixel portrait `site/assets/img/photo.png` (tools/photo2pixel.py, no metadata); original kept out of git |
+| C-03 | Personal photo | home | – | – | – | student | own (student's consent) | public | received 2026-12-06 (image made with Google Gemini); published as `site/assets/img/photo.jpg`, 384×384, no metadata (tools/photo_prep.py); original kept out of git |
 | C-04 | Pixel avatar sprite (generic figure, no face) | home, start, HUD | – | – | – | original, drawn for this project | own | public | used while C-03 is missing |
 | C-05 | CV summary for the floating resume dialog (study, skills, projects, links) | home | ✎ | ✎ | ✎ | compiled from C-02, C-08 – C-30 | own | public | no phone, address, grades |
 
@@ -103,7 +103,8 @@ Teachers' names are not shown.
 |---|---|---|---|---|---|---|---|---|---|
 | C-47 | Navigation, screen titles (TITLE SCREEN, LEVELS, INVENTORY, ACHIEVEMENTS, QUEST LOG, SAVE POINT), PRESS START, language names | all | ✎ | ✎ | ✎ | original | own | public | terms fixed in `docs/glossary.md` |
 | C-48 | Page `<title>` and meta descriptions (7 pages × 3 languages) | all | ✎ | ✎ | ✎ | original | own | public | |
-| C-49 | Toast texts "Achievement unlocked: …", bug hunt texts | home, all | ✎ | ✎ | ✎ | original | own | public | |
+| C-50 | KBTU logo (education level 02) | education | ✎ | ✎ | ✎ | KBTU (supplied by student) | trademark, identification only | public | `site/assets/img/kbtu.png`; original file kept out of git |
+| C-49 | Toast texts "Achievement unlocked: …", timeline events (only facts already in C-xx rows), theme switch labels | home, all | ✎ | ✎ | ✎ | original | own | public | |
 | C-50 | GAME OVER — CONTINUE? page | 404 | ✎ | ✎ | ✎ | original | own | public | one page, three languages |
 | C-51 | Sprites `resume`, `bug` (+ avatar, star, trophy, heart, book, laptop, building to draw) | all | – | – | – | original ASCII sprites, `site/assets/sprites/src/` | own | public | decorative ones `aria-hidden` |
 | C-52 | Fonts Press Start 2P, Tiny5, IBM Plex Mono | all | – | – | – | Fontsource npm packages | SIL OFL 1.1 | public | see `LICENSES.md` |
