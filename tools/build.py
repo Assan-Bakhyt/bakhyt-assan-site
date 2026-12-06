@@ -2,7 +2,8 @@
 """Build the static trilingual site from content/{kk,ru,en}.json.
 
 Usage:
-    python3 tools/build.py
+    python3 tools/build.py                                   # pages, index, 404, robots.txt
+    python3 tools/build.py --base-url https://<live-url>     # + sitemap.xml (needs the public URL)
 
 Writes site/index.html (start menu), site/404.html (GAME OVER) and the same six
 pages in site/kk/, site/ru/, site/en/. All text comes from the JSON files; this
@@ -11,6 +12,7 @@ Edit the JSON (or this file), then rebuild. Do not edit the generated HTML by ha
 Standard library only.
 """
 import json
+import sys
 from html import escape
 from pathlib import Path
 
@@ -425,7 +427,22 @@ def write(path, html):
 CONTENT = {l: json.loads((ROOT / "content" / f"{l}.json").read_text(encoding="utf-8")) for l in LANGS}
 
 
+def sitemap(base):
+    """sitemap.xml with every language page and its hreflang alternates (needs the public URL)."""
+    urls = []
+    for page in PAGES:
+        alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{base}/{l}/{page}.html"/>' for l in LANGS)
+        for l in LANGS:
+            urls.append(f"  <url>\n    <loc>{base}/{l}/{page}.html</loc>{alts}\n  </url>")
+    urls.insert(0, f"  <url>\n    <loc>{base}/</loc>\n  </url>")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(urls) + "\n</urlset>\n")
+
+
 def main():
+    # Optional: python3 tools/build.py --base-url https://<live-url>  → also writes sitemap.xml
+    base = sys.argv[sys.argv.index("--base-url") + 1].rstrip("/") if "--base-url" in sys.argv else None
     count = 0
     for l in LANGS:
         c = CONTENT[l]
@@ -437,7 +454,12 @@ def main():
             count += 1
     write(SITE / "index.html", root_index())
     write(SITE / "404.html", not_found())
-    print(f"built {count} language pages + index.html + 404.html")
+    robots = "User-agent: *\nAllow: /\n"
+    if base:
+        write(SITE / "sitemap.xml", sitemap(base))
+        robots += f"Sitemap: {base}/sitemap.xml\n"
+    write(SITE / "robots.txt", robots)
+    print(f"built {count} language pages + index.html + 404.html" + (" + sitemap.xml" if base else ""))
 
 
 if __name__ == "__main__":
