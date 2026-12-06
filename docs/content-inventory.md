@@ -103,7 +103,9 @@ Teachers' names are not shown.
 |---|---|---|---|---|---|---|---|---|---|
 | C-47 | Navigation, screen titles (TITLE SCREEN, LEVELS, INVENTORY, ACHIEVEMENTS, QUEST LOG, SAVE POINT), PRESS START, language names | all | ✎ | ✎ | ✎ | original | own | public | terms fixed in `docs/glossary.md` |
 | C-48 | Page `<title>` and meta descriptions (7 pages × 3 languages) | all | ✎ | ✎ | ✎ | original | own | public | |
-| C-50 | KBTU logo (education level 02) | education | ✎ | ✎ | ✎ | KBTU (supplied by student) | trademark, identification only | public | `site/assets/img/kbtu.png`; original file kept out of git |
+| C-50 | KBTU logo (education level 02) | education | ✎ | ✎ | ✎ | KBTU (supplied by student) | trademark, identification only | public | redrawn as pixel art `site/assets/icons/kbtu.svg` (source `icons/src/kbtu.txt`); original file kept out of git |
+| C-51 | Telegram username @Sandew | contact | ✎ | ✎ | ✎ | student | own | public | added at the student's request 2026-12-06 |
+| C-52 | Reading: self-development, religious and technical books; anime: Naruto, Hajime no Ippo, Black Clover motivate and relax | life | ✎ | ✎ | ✎ | student | own | public | student's words 2026-12-06; titles only, no images of characters |
 | C-49 | Toast texts "Achievement unlocked: …", timeline events (only facts already in C-xx rows), theme switch labels | home, all | ✎ | ✎ | ✎ | original | own | public | |
 | C-50 | GAME OVER — CONTINUE? page | 404 | ✎ | ✎ | ✎ | original | own | public | one page, three languages |
 | C-51 | Sprites `resume`, `bug` (+ avatar, star, trophy, heart, book, laptop, building to draw) | all | – | – | – | original ASCII sprites, `site/assets/sprites/src/` | own | public | decorative ones `aria-hidden` |

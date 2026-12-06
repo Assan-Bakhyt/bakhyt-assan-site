@@ -8,6 +8,7 @@
 | DEF-04 | Screenshot review (AI) | Low | 360 px: the fifth bug in the QA zone moved partly outside the field. | `18c412a` — bugs spread over 62 % of the width, shorter wander path | Visual check at 360 px |
 | DEF-05 | `check_i18n.py` | Low | The project list in the resume dialog was identical in en, ru and kk (flagged as untranslated). | `18c412a` — joined with the language's own "and / и / және" | `check_i18n.py` 0 errors |
 | DEF-06 | Re-test after the agentic review (automated) | Low (test defect) | TC-22 (Firefox/WebKit) crashed at random with "Target closed": the runner opened a new browser context for every page and never closed them, so later tests ran out of resources. The site was not affected. | `0c84a2a` — every context is closed after each test | Full suite: 22 passed, 0 failed, 3 skipped (live-only) |
+| DEF-07 | Re-test after iteration 4 (automated) | Low (test defect) | TC-29 reported "switch did not change the theme": since iteration 4 the theme changes inside a View Transition, one frame after the click, but the test read it at once. The site was not affected (screenshot of the theme circle shows the switch working). | `6a47039` — TC-29 waits for `data-theme` to change and for the 0.7 s circle to end | Full suite: 24 passed, 0 failed, 3 skipped (live-only) |
 
 Agentic-review findings that led to changes are recorded in `docs/agentic-review.md`
 with their own commits.

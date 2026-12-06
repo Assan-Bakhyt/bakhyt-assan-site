@@ -2,7 +2,8 @@
 
 Every third-party font, icon, image or library used in this repository is listed here.
 Everything not listed (HTML, CSS, JS, ASCII sprites in `site/assets/sprites/src/`,
-generated SVG sprites) is original work of Bakhyt Assan for TSIS #01.
+generated SVG sprites in `site/assets/sprites/`) is original work of Bakhyt Assan for
+TSIS #01. Third-party logos redrawn as pixel art are kept apart, in `site/assets/icons/`.
 
 ## Fonts
 
@@ -21,17 +22,19 @@ provided the licence travels with them and the fonts are not sold on their own.
 
 ## Icons
 
-`site/assets/icons/tech/*.svg` — 12 monochrome technology icons (Python, Django,
-FastAPI, React, Streamlit, pandas, NumPy, SQLite, HTML5, Jinja, Git, GitHub) from
+`site/assets/icons/tech-*.svg` — 12 technology icons (Python, Django, FastAPI, React,
+Streamlit, pandas, NumPy, SQLite, HTML5, Jinja, Git, GitHub) from
 [Simple Icons](https://simpleicons.org) 16.40.0, licence **CC0 1.0**
-(`site/assets/icons/tech/LICENSE-simple-icons.md`). The logos are trademarks of their
+(`site/assets/icons/LICENSE-simple-icons.md`), redrawn on a 32×32 pixel grid by
+`tools/icon2pixel.py` from the vector files in `tools/icon-src/`. The logos are trademarks of their
 owners; they are shown only to name technologies the student has used, and do not
 suggest any endorsement.
 
 ## Images
 
-`site/assets/img/kbtu.png` — the logo of Kazakh-British Technical University (KBTU),
-supplied by the student on 2026-12-06, background made transparent, colours unchanged.
+`site/assets/icons/kbtu.svg` — the logo of Kazakh-British Technical University (KBTU),
+supplied by the student on 2026-12-06 and redrawn by hand as pixel art in the
+university's navy (`site/assets/icons/src/kbtu.txt`).
 It is the university's trademark, used only on the Education page to identify the
 university the student attends; no endorsement of this site by KBTU is implied.
 

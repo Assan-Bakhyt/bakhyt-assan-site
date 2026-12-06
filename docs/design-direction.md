@@ -88,3 +88,13 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
   FastAPI, React, Streamlit, pandas, NumPy, SQLite, HTML5, Jinja, Git, GitHub) behind
   every page. Big-tech company logos were rejected: they would suggest a sponsorship or
   employment that does not exist.
+
+## Iteration 4 changes (2026-12-06, student decision)
+
+- **Everything pixel**: the KBTU logo and the tech icons are redrawn on pixel grids
+  (`site/assets/icons/src/*.txt` → `sprite2svg.py`); new original sprites `books`
+  (three genres) and `tv` (anime, no characters from any show).
+- **Living background** (FR-16): icons and resume bob every 2 s in hard steps, out of
+  phase; a pause/play button covers WCAG 2.2.2.
+- **Transitions**: stepped fade between pages (cross-document View Transitions, HUD and
+  sky stay still); the theme grows from the switch as a stepped circle.

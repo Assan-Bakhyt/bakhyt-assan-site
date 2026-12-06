@@ -1,8 +1,8 @@
 # AI evidence log — TSIS #01
 
-Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ☐ · review ✓ (AI-03)
+Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 5 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 6 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -563,6 +563,73 @@ Claude = remove from all site text.
 - Screenshots: ru 1440 px dark and light, kk 360 px dark, en 360 px light; no console errors.
 - `run_tests.py`: 23 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in
   both themes on all 20 pages. privacy scan 0 HIGH; i18n 0 errors; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-06 · implementation + refactoring (iteration 4: motion, pixel logos, texts)
+
+- **Date/time:** 2026-12-06, ~20:50 – 21:30 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** 3 screenshots (Side quests cards, the KBTU logo tile, the GitHub card),
+  `TSIS01_Checklist.pdf`, `tools/build.py`, all CSS and JS, `content/*.json`, tests.
+
+### Exact prompt (verbatim)
+
+```text
+в первой картинке добавь больше описание к разделу книги
+опиши то что я люблю читать книги по саморазвитию религиозные книги и технические книги
+про аниме напиши то что такие аниме как наруто первый шаг черный клевер мотивируют развиваться и в целом во время просмтора я расслабляюсь во время просмторта
+прорисуй КБТУ в пискельный формат а то он не уместен
+и замени кнопку просто как открыть гитхаб
+и во время переключений темы чтобы от самой иконки переключталеся расползался новая тема типа захватывает пространство постепенно
+и сделай так чтобы задний фон всгеда был в движение имеется ввиду иконки языков программирования и иконка резюме чтобы они с частотой 2 с были в движений
+также прорисуй пиксельные картинки при необходимости
+также сделай плавность при переходе между разделами
+также добавь в раздел контакты мое ТГ @Sandew
+также ответь на мой вопрос сначала насколько процентов мы покрыли требования ТСИСа?
+```
+
+### Response summary
+
+- Coverage answer: about 78 % of the required checklist items; what is left is mostly the
+  student's own work (deploy, manual test, reflection, PDFs, push).
+- Reading / anime texts in 3 languages; new original sprites `books` and `tv`.
+- KBTU logo redrawn as a pixel grid; tech icons rasterised to 32×32 pixel grids
+  (`tools/icon2pixel.py`, refactoring the icon pipeline onto `sprite2svg.py`); vector
+  sources moved out of `site/` to `tools/icon-src/`.
+- Always-moving background icons and resume (2 s cycle) + pause/play button
+  (`feature-motion.js`, WCAG 2.2.2); stepped page fade (cross-document View Transitions);
+  theme grows as a circle from the switch (`feature-theme.js`).
+- GitHub button "Open GitHub"; Telegram @Sandew on the contact page; privacy statement
+  mentions the stored pause choice.
+
+### Problems found in the AI's output
+
+- A CSS patch cut a block from `layout.css` (the marker `.tech-sky__icon {` also matched
+  the phone media rule). Caught in `git diff`, the file was restored and patched again.
+- The privacy scanner read the pixel character `X` in icon grids as "XXX" placeholders
+  (67 false MEDIUM findings); the generator now uses `N`.
+- Continuous motion contradicts the R-09 correction; recorded in
+  `docs/agentic-review.md` and the requirements change log, with the pause button as the
+  WCAG 2.2.2 mechanism.
+
+### Changes made
+
+`content/*.json`, `tools/build.py`, `tools/icon2pixel.py` (new), `tools/icon-src/`,
+`site/assets/icons/`, sprites `books`, `tv`, `pause`, `play`, `feature-motion.js` (new),
+`feature-theme.js`, `tokens.css`, `base.css`, `layout.css`, `components.css`,
+`tests/run_tests.py` (TC-12 Telegram, new TC-30), requirements, tests, traceability,
+agentic review note, design direction, content inventory, licences, glossary, README.
+
+### Verification
+
+- Screenshots: theme circle mid-way, Achievements (light), Education with pixel KBTU (dark).
+- `run_tests.py`: 24 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in both
+  themes; privacy 0 HIGH; i18n 0 errors; html-validate OK.
 
 ### Student evaluation
 

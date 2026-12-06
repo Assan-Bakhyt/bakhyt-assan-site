@@ -40,6 +40,7 @@ Requirements: Python 3.10+.
 python3 tools/build.py                                         # rebuild pages after editing content/*.json
 python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites   # after editing sprites
 python3 tools/photo_prep.py <photo> site/assets/img/photo.jpg              # new photo (needs Pillow)
+python3 tools/icon2pixel.py tools/icon-src site/assets/icons/src && python3 tools/sprite2svg.py site/assets/icons/src site/assets/icons   # pixel tech icons
 python3 -m http.server 8000 --directory site                   # open http://localhost:8000
 ```
 

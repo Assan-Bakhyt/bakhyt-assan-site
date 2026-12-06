@@ -19,6 +19,7 @@ Every acceptance criterion has at least one executed test. Evidence:
 | AC-12 | US-06 | FR-08, NFR-04 | `#privacy` section | TC-12 | Pass |
 | AC-13 | US-07 | FR-12 | `feature-toasts.js`, `.toast-region` | TC-13 | Pass |
 | AC-14 | US-07 | FR-13 | `feature-timeline.js`, `.timeline` (components.css), `timeline_items()` (build.py) | TC-14, TC-20 | Pass |
+| AC-19 | US-07 | FR-16 | `feature-motion.js`, `.tech-sky__icon` / `.resume__sprite` animations, `@view-transition` (base.css) | TC-30, TC-15 | Pass |
 | AC-18 | US-07 | FR-15 | `feature-theme.js`, `:root[data-theme="light"]` (tokens.css) | TC-29, TC-21 | Pass |
 | AC-15 | US-07 | NFR-03 | `base.css` reduced-motion block, `feature-toasts.js` | TC-15 | Pass |
 | AC-16 | US-08 | FR-14 | `site/404.html`, `.htaccess ErrorDocument` | TC-16 (local), TC-25 (live) | Pass locally · live pending |
@@ -46,4 +47,5 @@ Every acceptance criterion has at least one executed test. Evidence:
 | Achievement toasts | FR-12 | TC-13, TC-15 |
 | Timeline | FR-13 | TC-14, TC-20 |
 | Light / dark theme | FR-15 | TC-29, TC-21 |
+| Living background + pause | FR-16 | TC-30, TC-15 |
 | GAME OVER page | FR-14 | TC-16, TC-25 |

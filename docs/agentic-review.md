@@ -66,3 +66,11 @@ because the test runner never closed its browser contexts. Fixed in `0c84a2a` (s
 *To be filled in by the student:* for each row, "agree" or the change you want.
 In particular, decide on R-07 (rewrite git history before the first push?) and R-17
 (do the refactoring exchange or leave as is?).
+
+## Later change to R-09 (iteration 4, 2026-12-06)
+
+The student asked for the background icons and the resume to move all the time. The R-09
+correction ("every decorative motion stops within 5 s") is therefore replaced: motion now
+runs continuously, and WCAG 2.2.2 (Pause, Stop, Hide) is met by a pause/play button in the
+HUD that is remembered across pages (FR-16, AC-19, TC-30). "Reduce motion" still turns all
+motion off (TC-15).

@@ -22,7 +22,7 @@
 | Browsers | TC-22 (Firefox, WebKit) + all others in Chromium |
 | Error handling | TC-16, TC-20 |
 | Deployed-site checks | TC-23 – TC-26, TC-28 (run after deployment; TC-23, TC-25, TC-28 automated) |
-| Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (timeline), TC-15 (reduced motion), TC-29 (theme) |
+| Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (timeline), TC-15 (reduced motion), TC-29 (theme), TC-30 (motion + pause) |
 | Manual test with another person | TC-27, see `docs/user-test.md` |
 
 ## Test cases
@@ -40,7 +40,7 @@
 | TC-09 | AC-09, FR-09 | Submit empty form in kk, ru, en | 3 errors in page language, `aria-invalid`, focus on name | As expected | Pass |
 | TC-10 | AC-10, FR-09 | ru form: name, email `abc@`, message; submit | Only the email error, with the "format" text | As expected | Pass |
 | TC-11 | AC-11, FR-09, NFR-04 | en form with valid data; submit; record requests | No error, status "email app is opening", no POST/fetch/XHR/document request, localStorage empty | First run flagged a toast image request — test was too strict (**DEF-02**, test defect); fixed: as expected | Pass (retest) |
-| TC-12 | AC-12, FR-08 | Open Save point in 3 languages | Privacy statement (> 200 chars, mentions cookies); no `tel:` link | As expected | Pass |
+| TC-12 | AC-12, FR-08 | Open Save point in 3 languages | Privacy statement (> 200 chars, mentions cookies); no `tel:` link; Telegram link `t.me/Sandew` present | As expected | Pass |
 | TC-13 | AC-13, FR-12 | Open `/en/portfolio.html`, wait; reload | Toast "Achievement unlocked: …" in `aria-live="polite"` region; not repeated after reload in the same tab | As expected | Pass |
 | TC-14 | AC-14, FR-13 | `/kk/`, `/ru/`, `/en/index.html`: count events; focus `>`, Enter; focus `<`, Enter | 6 events, 1 marked planned; `<` disabled at start; Enter on `>` scrolls, Enter on `<` scrolls back | As expected | Pass |
 | TC-15 | AC-15, NFR-03 | Reduced motion on; open title, inventory, start menu; scroll | `document.getAnimations()` is empty; no toast | As expected | Pass |
@@ -50,6 +50,7 @@
 | TC-19 | NFR-04, NFR-05 | Open 4 pages; record request hosts and cookies | Only same-origin requests; no cookies set by the site | As expected | Pass |
 | TC-20 | NFR-03 | JS disabled: title screen and inventory in 3 languages | Intro visible, 6 timeline events readable and scrollable, arrows and theme switch hidden, 6 projects listed | As expected | Pass |
 | TC-21 | NFR-03, FR-15 | axe-core 4.14 on all 20 pages (reduced motion), dark and light theme | 0 serious / critical violations | As expected | Pass |
+| TC-30 | AC-19, FR-16 | `/ru/index.html`: wait 2.5 s, count running animations; Enter on pause; open `/en/education.html` | ≥ 13 animations still running; after Enter 0 running, `data-motion="paused"`; still paused on the next page, label "Play animation"; no console errors | As expected | Pass |
 | TC-29 | AC-18, FR-15 | System light; `/en/index.html`: check theme, label; Enter on switch; open `/ru/contact.html` | Light at start, label "Switch to dark theme"; dark after Enter; still dark on the next page, label in Russian; no console errors | As expected | Pass |
 | TC-22 | NFR-02, browsers | Firefox 153 and WebKit 26.5: open `/en/index.html`, open resume, Esc | Dialog opens, no JS errors | As expected | Pass |
 | TC-23 | NFR-05, deployed | Open `http://<live>/` | 301 to `https://<live>/`; valid certificate | — | Pending deployment |
