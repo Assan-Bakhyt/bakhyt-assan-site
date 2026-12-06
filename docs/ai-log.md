@@ -1,8 +1,8 @@
 # AI evidence log — TSIS #01
 
-Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02; AI-10 on the deployed site) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
+Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02; AI-13 on the live site) · debugging ✓ (inside AI-02; AI-10 on the deployed site) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 12 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcript (every prompt and answer verbatim, times from the session log): `docs/ai-transcripts/session-2026-12-06.md`, made by `tools/export_transcript.py`. All times below were checked against it.
+Entries: 13 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcript (every prompt and answer verbatim, times from the session log): `docs/ai-transcripts/session-2026-12-06.md`, made by `tools/export_transcript.py`. All times below were checked against it.
 
 ---
 
@@ -238,7 +238,12 @@ privacy & ethics" (Part B).
 
 ### Changes made by the student
 
-*To be filled in by the student.*
+*From the transcript (Prompts 6–7).* The student answered the open questions: school No. 12,
+Karaganda Region, graduated in 2024; the full list of completed courses; the stack of the
+projects (Django + SQLite), football since 2017 and the 2019 futsal result; project roles and
+the Cisco certificate. The student dropped the one-line subject descriptions ("строки
+добавлять не надо"), asked to add Introduction to Machine Learning, and asked for one GitHub
+link for all projects instead of a link per project.
 
 ### Verification
 
@@ -249,9 +254,11 @@ privacy & ethics" (Part B).
 - Requirement counts checked against the TSIS minimums (≥ 8 FR, ≥ 6 NFR, ≥ 6 US).
 - *Student review of the requirements — to be filled in by the student.*
 
-### Student evaluation
+### Evaluation
 
-*To be filled in by the student (useful / partly / not useful — why).*
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The whole baseline (scope, functional and non-functional requirements with thresholds, user stories with Given/When/Then, MoSCoW backlog, design decisions, Mermaid diagrams) existed before any code, and the Kazakh letters were checked in every font. Weak point: some early choices did not survive contact with the real site (the bug-hunt feature and the "motion stops after 5 s" rule were replaced later), so the change log had to be kept up to date.
 
 ---
 
@@ -315,7 +322,10 @@ Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
 
 ### Changes made by the student
 
-*To be filled in by the student.*
+*From the transcript (Prompts 8–10).* After viewing the first version the student added the
+portrait photo, asked to write ENT (ЕНТ in Russian) instead of UNT, and then started
+iteration 3: tech-stack icons, the KBTU logo, light and dark themes, a timeline instead of
+the QA zone, the photo in its own quality, and no mention of Claude on the site.
 
 ### Verification
 
@@ -323,9 +333,11 @@ Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
 `docs/evidence/i18n.txt`, `docs/evidence/privacy.txt`, screenshots in
 `docs/evidence/first-version.png`.
 
-### Student evaluation
+### Evaluation
 
-*To be filled in by the student.*
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful, but needed checking.** One prompt produced a working trilingual site with tests. Self-review caught real problems: project statuses the student never confirmed (removed), a "no cookies" claim that is not true on the free host (corrected) and a phone layout that failed AC-01 in Kazakh (DEF-01). The Kazakh and Russian texts are AI-written and still need the student's proofreading.
 
 ---
 
@@ -440,9 +452,11 @@ marked for the student's confirmation in `docs/agentic-review.md`.
 - `check_i18n.py`: 0 errors.
 - `privacy_scan.py`: 0 HIGH.
 
-### Student evaluation
+### Evaluation
 
-*To be filled in by the student.*
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The independent reviewer found 20 issues the implementation pass had missed (contrast of form fields, a start-menu key bug, a toast-queue bug, another student's name in an inspiration screenshot). Each finding was checked; most were accepted, R-07 and R-09 corrected, R-08 and R-17 rejected with reasons. Not everything held: the R-09 motion rule was later replaced by a student decision (AI-07).
 
 ---
 
@@ -493,9 +507,11 @@ marked for the student's confirmation in `docs/agentic-review.md`.
 - `run_tests.py`: 22 passed, 0 failed, 3 skipped (live-only). privacy scan 0 HIGH;
   i18n 0 errors; html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Partly useful.** The photo was turned into a 48-pixel portrait that fits the style, and "ENT" / "ҰБТ" were fixed as asked. But the face was hard to recognise at that size, so in AI-05 the real photo in a pixel frame replaced it.
 
 ---
 
@@ -564,9 +580,11 @@ Claude = remove from all site text.
 - `run_tests.py`: 23 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in
   both themes on all 20 pages. privacy scan 0 HIGH; i18n 0 errors; html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** Timeline, light/dark theme, the real photo and the KBTU logo all work and pass axe in both themes. The AI's advice to show the real tech stack instead of big-tech logos (which would suggest a sponsorship) was accepted by the student.
 
 ---
 
@@ -631,9 +649,11 @@ agentic review note, design direction, content inventory, licences, glossary, RE
 - `run_tests.py`: 24 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in both
   themes; privacy 0 HIGH; i18n 0 errors; html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful, partly reverted later.** Motion, page and theme transitions and the new texts work. The pixel tech icons and pixel stars turned out too harsh and were replaced in AI-09; the pause button added here was removed in AI-07; a test-timing problem (DEF-07) appeared and was fixed.
 
 ---
 
@@ -669,9 +689,11 @@ pointed this out; the student kept the decision. Recorded as a known limitation 
 
 See the commit of this entry: full test suite, privacy scan, i18n check, html-validate.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The button was removed as asked, and the AI pointed out the WCAG 2.2.2 consequence instead of hiding it; the limitation is recorded in the requirements, security review and agentic review.
 
 ---
 
@@ -715,9 +737,11 @@ Screenshots (ru 1440 light, kk 360 dark, en portfolio light, ru 360 timeline);
 `run_tests.py` 24 passed, 0 failed, 3 skipped; axe 0 serious in both themes; privacy
 0 HIGH; i18n 0 errors; html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** Readability and mobile fixes (body font, 44 px tap targets, one-row phone menu, vertical timeline) were applied without inventing missing data (project links, resume PDF, certificate dates were left out). One rule conflict was caught before commit; the icon placement was later reverted at the student's request.
 
 ---
 
@@ -763,9 +787,11 @@ sprite sheet); `run_tests.py --axe` 25 passed, 0 failed, 3 skipped (live-only); 
 the drawer open, both themes, 1280 and 360 px: 0 violations; privacy 0 HIGH; i18n 0 errors;
 html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The menu drawer and the smoother graphics answered the request. Three bugs (an invalid `aria-label`, the drawer painted under the cards, a muddy flag sprite) were found by its own validation and screenshots before the commit, not by the student.
 
 ---
 
@@ -813,9 +839,11 @@ when one version is removed and passes on the build. Full suite with axe: 26 pas
 0 failed, 3 skipped (live-only). html-validate OK, privacy 0 HIGH, i18n 0 errors.
 Still to do on the host: re-upload and check the live site (TC-23, TC-25, TC-28).
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Very useful.** The broken live site was diagnosed from evidence (archive check, header simulation, a two-step cache simulation), not by guessing, and fixed with a new test. Weak point: the cache rules that caused the problem were written by the AI earlier and were not tested for re-uploads before deployment.
 
 ---
 
@@ -844,9 +872,11 @@ Fix: `align-items: baseline`; the hills became a CSS mask painted in `--panel` w
 Screenshots light/dark at 845 and 360 px; measured text bottoms equal on desktop; full suite
 with axe passed; html-validate OK.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** Both footer problems were fixed and measured in both themes. They should have been caught earlier, when the light theme was introduced.
 
 ---
 
@@ -893,9 +923,56 @@ Demo
 PDF pages rendered and checked (cover, tables, diagrams, screenshots, transcript);
 privacy scan 0 HIGH; names and private emails absent from the working tree and history.
 
-### Student evaluation
+### Evaluation
 
-_To be written by the student._
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The package is built from the documents, so it cannot drift from them; while building the transcript the AI found that its own earlier time estimates in this log were up to an hour off and corrected them, and it removed teachers' names before publishing. Weak point: the reflection and evaluations needed the student's decision (the teacher allowed AI-written ones).
+
+---
+
+## AI-13 · testing (live site on InfinityFree)
+
+- **Date/time:** 2026-12-06, ~22:20 – 22:40 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the public URL; `tests/run_tests.py`, `docs/launch.md`, `docs/tests.md`.
+
+### Exact prompt (verbatim)
+
+```text
+https://bakhyt.infinityfreeapp.com/
+```
+
+### Response summary
+
+- Checked that the live site serves the latest build (same `?v=` hashes as the local one).
+- First live run: 23 passed, 6 failed. All 6 were test problems caused by the host's bot
+  protection and by the site's own CSP (DEF-10); the tests now pass the host check once and
+  reuse its cookie, TC-29 polls instead of evaluating a string.
+- Full live run: **29 passed, 0 failed, 0 skipped**, axe in both themes.
+- Lighthouse mobile on `/ru/`: Performance 76 (target 90 not met → DEF-11, open),
+  Accessibility 100, Best practices 100, SEO 92, LCP 2.2 s, 291 KiB.
+- 11 screenshots of the live site in `docs/evidence/deployed/` (three languages, desktop and
+  phone, light and dark, menu open, Kazakh letters, 404).
+- `sitemap.xml` / `robots.txt` generated with the live URL; `launch.md`, `tests.md`,
+  `traceability.md`, `defects.md` updated.
+
+### Problems found
+
+- `curl` gets no answer from the host (bot protection), so checks were done in Chromium.
+- The Performance target of NFR-06 is not met on this host; recorded honestly as DEF-11
+  instead of changing the target.
+
+### Verification
+
+`docs/evidence/test-results-live.md`, `docs/evidence/deployed/lighthouse-ru-mobile.html`,
+screenshots in `docs/evidence/deployed/`.
+
+### Evaluation
+
+*Written by Claude Code at the student's request (the teacher allowed AI-written evaluations).*
+
+**Useful.** The live checks found that the first failures were caused by the host's bot protection and the site's own CSP, fixed the tests, and recorded the Lighthouse Performance score (76 < 90) honestly as DEF-11 instead of changing the target.
 
 ---
 

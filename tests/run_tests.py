@@ -46,6 +46,28 @@ class Ctx:
     def __init__(self, browser, base, axe):
         self.browser, self.base, self.axe = browser, base, axe
         self.contexts = []   # closed after every test (DEF-06: leaked contexts crashed later tests)
+        self.host_cookies = None
+
+    def live(self):
+        return self.base.startswith("https://")
+
+    def pass_host_check(self):
+        """DEF-10: InfinityFree's free-plan bot protection answers the first request of a new
+        visitor with a JavaScript check page (status 200) that sets the cookie __test. Real
+        browsers pass it once. For the live run we pass it once in a normal browser and give
+        the cookie to every test context, so the tests see the site, not the host's check page
+        (also for the no-JS and raw-request tests)."""
+        if self.host_cookies is None:
+            context = self.browser.new_context()
+            page = context.new_page()
+            page.goto(self.base + "/")
+            for _ in range(30):
+                if any(c["name"] == "__test" for c in context.cookies()):
+                    break
+                page.wait_for_timeout(500)
+            self.host_cookies = context.cookies()
+            context.close()
+        return self.host_cookies
 
     def close_all(self):
         for c in self.contexts:
@@ -57,6 +79,8 @@ class Ctx:
             viewport={"width": width, "height": height}, java_script_enabled=js,
             reduced_motion="reduce" if reduced else "no-preference", color_scheme=scheme)
         self.contexts.append(context)
+        if self.live():
+            context.add_cookies(self.pass_host_check())
         page = context.new_page()
         page.errors = []
         page.on("pageerror", lambda e: page.errors.append(str(e)))
@@ -372,8 +396,13 @@ def tc29(ctx):
     check(btn.get_attribute("aria-label") == "Switch to dark theme", f"label: {btn.get_attribute('aria-label')}")
     btn.focus()
     p.keyboard.press("Enter")
-    # DEF-07: the theme now changes inside a View Transition, i.e. one frame later
-    p.wait_for_function("document.documentElement.dataset.theme === 'dark'", timeout=3000)
+    # DEF-07: the theme now changes inside a View Transition, i.e. one frame later.
+    # DEF-10: polled from the test, because wait_for_function evaluates a string in the page,
+    # which the live site's CSP (no 'unsafe-eval') rightly blocks.
+    for _ in range(30):
+        if theme() == "dark":
+            break
+        p.wait_for_timeout(100)
     p.wait_for_timeout(800)                  # let the 0.7 s circle finish before reading colours
     check(theme() == "dark", "switch did not change the theme")
     bg = p.evaluate("getComputedStyle(document.body).backgroundColor")

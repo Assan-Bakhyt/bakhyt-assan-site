@@ -5,6 +5,7 @@
 - Environment (local): Windows 11, Python `http.server` serving `site/`;
   Chromium 151, Firefox 153, WebKit 26.5 (TC-22). Date: 2026-12-06.
 - Latest automated run: `docs/evidence/test-results.md` — **26 passed, 0 failed, 3 skipped (live-only)**.
+- Live run on https://bakhyt.infinityfreeapp.com: `docs/evidence/test-results-live.md` — **29 passed, 0 failed, 0 skipped**.
 - Other automated checks: `docs/evidence/html-validate.txt`, `docs/evidence/i18n.txt`,
   `docs/evidence/privacy.txt`.
 - Viewport for "mobile" tests: 360 × 740.
@@ -55,12 +56,12 @@
 | TC-29 | AC-18, FR-15 | System light; `/en/index.html`: open MENU; check theme, label; Enter on switch; open `/ru/contact.html` | Light at start, label "Switch to dark theme"; dark after Enter; still dark on the next page, label in Russian; no console errors | As expected | Pass |
 | TC-32 | DEF-08, NFR-07 | Read all 20 built pages; for every `src`/`href` to `assets/` compare `?v=` with the MD5 of the file | Every link carries `?v=` equal to the first 8 hex digits of the current file's hash | As expected (fails when a link has no version: checked by removing one) | Pass |
 | TC-22 | NFR-02, browsers | Firefox 153 and WebKit 26.5: open `/en/index.html`, open resume, Esc | Dialog opens, no JS errors | As expected | Pass |
-| TC-23 | NFR-05, deployed | Open `http://<live>/` | 301 to `https://<live>/`; valid certificate | — | Pending deployment |
-| TC-24 | NFR-08, deployed | Open `/kk/index.html` on the live site, screenshot | Kazakh letters ә ғ қ ң ө ұ ү һ і render in the site fonts | — | Pending deployment |
-| TC-25 | AC-16, deployed | Open `https://<live>/no-such-page` | Status 404, GAME OVER page | — | Pending deployment |
-| TC-26 | NFR-06, deployed | Lighthouse mobile on `/ru/index.html` | Performance ≥ 90, Accessibility ≥ 90, LCP < 2.5 s | — | Pending deployment |
+| TC-23 | NFR-05, deployed | Request `http://bakhyt.infinityfreeapp.com/en/index.html` without following redirects | 301 to `https://…`; valid certificate | 301, Location https:// (after DEF-10 test fix) | Pass |
+| TC-24 | NFR-08, deployed | Open `/kk/index.html` and `/kk/life.html` on the live site, screenshot | Kazakh letters ә ғ қ ң ө ұ ү һ і render in the site fonts | All letters on the pages render in Press Start 2P / Tiny5 / IBM Plex Sans (`docs/evidence/deployed/`) | Pass |
+| TC-25 | AC-16, deployed | Open `https://bakhyt.infinityfreeapp.com/no-such-page` | Status 404, GAME OVER page | 404 + GAME OVER | Pass |
+| TC-26 | NFR-06, deployed | Lighthouse 12.8 mobile on `/ru/index.html` | Performance ≥ 90, Accessibility ≥ 90, LCP < 2.5 s, ≤ 600 KB | Performance 76, Accessibility 100, LCP 2.2 s, 291 KiB; main losses: host bot-check redirect ~770 ms, main-thread work 4.0 s, no HTTP/2 / compression | **Fail (Performance)** — DEF-11, open |
 | TC-27 | NFR-02, manual | Another person does the tasks in `docs/user-test.md` | Finds contact page and language switch in < 30 s each | — | Pending (student) |
-| TC-28 | NFR-05, deployed (R-04) | `python tests/run_tests.py --base https://<live>` | `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` present on `/en/index.html` | — | Pending deployment (skipped locally) |
+| TC-28 | NFR-05, deployed (R-04) | `python tests/run_tests.py --base https://bakhyt.infinityfreeapp.com` | `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy` present on `/en/index.html` | All three present | Pass |
 
 `python tests/run_tests.py --base https://<live-url>` runs TC-01 – TC-22 on the live site
 plus the live-only TC-23 (HTTP → HTTPS 301), TC-25 (status 404) and TC-28 (security headers),

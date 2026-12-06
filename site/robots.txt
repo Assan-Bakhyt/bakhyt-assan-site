@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://bakhyt.infinityfreeapp.com/sitemap.xml

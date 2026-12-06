@@ -35,7 +35,7 @@ Every acceptance criterion has at least one executed test. Evidence:
 | NFR-03 Accessibility | TC-05, TC-14, TC-15, TC-20, TC-21; Lighthouse in TC-26 | Pass · Lighthouse pending |
 | NFR-04 Privacy | TC-07, TC-11, TC-12, TC-19, `privacy_scan.py` 0 HIGH | Pass |
 | NFR-05 Security | TC-19, `docs/security.md`, TC-23 (HTTPS live), TC-28 (headers live) | Pass · live pending |
-| NFR-06 Performance | TC-26 (Lighthouse, live) | Pending deployment |
+| NFR-06 Performance | TC-26 (Lighthouse, live) | Partly met: LCP 2.2 s ✓, 291 KiB ✓, Performance 76 < 90 ✗ (DEF-11, open) |
 | NFR-07 Maintainability | TC-18, TC-32, `html-validate` 0 errors, `check_i18n.py` 0 errors | Pass |
 | NFR-08 Localisation | `check_i18n.py`, TC-24 (live Kazakh letters) | Pass · live pending |
 

@@ -129,7 +129,7 @@ def report(url, commit):
         words = len(re.findall(r"\w+", re.sub(r"^#.*$", "", refl.read_text(encoding="utf-8"), flags=re.M)))
         if not 400 <= words <= 600:
             missing.append(f"reflection has {words} words (400–600 required)")
-        reflection = doc("reflection.md", "10. Reflection (written by the student)")
+        reflection = doc("reflection.md", "10. Reflection")
     else:
         reflection = '<section class="part"><h1>10. Reflection (written by the student)</h1>' + \
             missing_box("reflection, 400–600 words, written by the student in docs/reflection.md") + "</section>"
@@ -164,7 +164,7 @@ def report(url, commit):
 
 def ai_evidence(url, commit):
     log = (DOCS / "ai-log.md").read_text(encoding="utf-8")
-    open_evals = log.count("_To be written by the student._")
+    open_evals = log.count("_To be written by the student._") + log.count("To be filled in by the student")
     if open_evals:
         missing.append(f"student evaluation in {open_evals} AI log entries (docs/ai-log.md)")
     items = ["AI evidence log (tool, model, date, exact prompt, result, problems, changes, verification, evaluation)",
@@ -208,9 +208,12 @@ Test credentials: not applicable (no login, no accounts on the site)
 Languages: Kazakh /kk/, Russian /ru/, English /en/ (start menu at /)
 
 Known limitations:
-- Hosting: InfinityFree free plan; its bot protection may set a __test cookie and need
-  JavaScript on the very first visit; the free SSL certificate and subdomain can take time
-  to activate.
+- Hosting: InfinityFree free plan. Its bot protection answers a new visitor with a
+  JavaScript check (cookie __test, reload with ?i=1), so on this host the site needs
+  JavaScript on the first visit (it works without JS locally) and tools like curl get no
+  answer. No HTTP/2 or compression on the free plan.
+- Performance: Lighthouse mobile Performance 76 on /ru/ (target 90 not met, DEF-11);
+  LCP 2.2 s, page weight 291 KiB, Accessibility 100.
 - Contact form: no server-side sending (PHP mail is unreliable on the free plan); it checks
   the fields and opens the visitor's own email app (mailto:). Nothing is stored.
 - Background icons and the resume move all the time; there is no on-page pause button
