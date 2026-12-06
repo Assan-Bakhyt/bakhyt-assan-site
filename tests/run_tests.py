@@ -50,10 +50,10 @@ class Ctx:
             c.close()
         self.contexts.clear()
 
-    def page(self, path="", width=1280, height=800, js=True, reduced=False):
+    def page(self, path="", width=1280, height=800, js=True, reduced=False, scheme="dark"):
         context = self.browser.new_context(
             viewport={"width": width, "height": height}, java_script_enabled=js,
-            reduced_motion="reduce" if reduced else "no-preference")
+            reduced_motion="reduce" if reduced else "no-preference", color_scheme=scheme)
         self.contexts.append(context)
         page = context.new_page()
         page.errors = []
@@ -239,17 +239,24 @@ def tc13(ctx):
     check(p.locator(".toast").count() == 0, "toast repeated in the same visit")
 
 
-@test("TC-14", "Bug hunt: all five bugs caught with Tab + Enter only", "AC-14, FR-13")
+@test("TC-14", "Timeline: 6 events in each language; > and < scroll it with the keyboard", "AC-14, FR-13")
 def tc14(ctx):
-    p = ctx.page("kk/index.html")
-    p.focus("#qa-title")
-    for _ in range(5):
-        if not p.evaluate("document.activeElement.classList.contains('bug')"):
-            p.keyboard.press("Tab")        # from the heading to the first bug
-        check(p.evaluate("document.activeElement.classList.contains('bug')"), "focus is not on a bug")
-        p.keyboard.press("Enter")
-    status = p.inner_text("[data-bug-status]")
-    check(status == p.get_attribute("[data-bug-hunt]", "data-done"), f"status: {status}")
+    for lang in LANGS:
+        p = ctx.page(f"{lang}/index.html", reduced=True)
+        check(p.locator(".timeline__event").count() == 6, f"{lang}: not 6 events")
+        check(p.locator(".timeline__event--future").count() == 1, f"{lang}: planned event not marked")
+    prev, nxt = p.locator("[data-timeline-prev]"), p.locator("[data-timeline-next]")
+    check(prev.is_disabled() and nxt.is_enabled(), "arrows: wrong state at the start")
+    nxt.focus()
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(200)
+    left = p.evaluate("document.querySelector('[data-timeline-track]').scrollLeft")
+    check(left > 0, "Enter on > did not scroll")
+    check(prev.is_enabled(), "< still disabled after scrolling")
+    prev.focus()
+    p.keyboard.press("Enter")
+    p.wait_for_timeout(200)
+    check(p.evaluate("document.querySelector('[data-timeline-track]').scrollLeft") == 0, "< did not scroll back")
 
 
 @test("TC-15", "Reduced motion: nothing animates and no toasts appear", "AC-15, NFR-03")
@@ -316,30 +323,53 @@ def tc19(ctx):
         check(not own, f"{path}: cookies {own}")
 
 
-@test("TC-20", "Without JavaScript all content is readable; the bug hunt is hidden", "NFR-03")
+@test("TC-20", "Without JavaScript all content is readable; timeline scrolls, JS-only buttons hidden", "NFR-03")
 def tc20(ctx):
     for lang in LANGS:
         p = ctx.page(f"{lang}/index.html", js=False)
-        check(p.locator("[data-bug-hunt]").is_hidden(), f"{lang}: QA zone visible without JS")
+        check(p.locator(".timeline__event").count() == 6, f"{lang}: timeline missing without JS")
+        check(p.locator("[data-timeline-next]").is_hidden(), f"{lang}: arrows visible without JS")
+        check(p.locator("[data-theme-toggle]").is_hidden(), f"{lang}: theme switch visible without JS")
+        overflow = p.evaluate("getComputedStyle(document.querySelector('[data-timeline-track]')).overflowX")
+        check(overflow == "auto", f"{lang}: timeline cannot be scrolled without JS")
         check(p.locator(".title-screen__intro").is_visible(), f"{lang}: intro not visible")
         p.goto(f"{ctx.base}/{lang}/portfolio.html")
         check(p.locator(".item").count() == 6, f"{lang}: projects missing without JS")
 
 
-@test("TC-21", "Accessibility: axe-core finds no serious or critical violations", "NFR-03")
+@test("TC-21", "Accessibility: axe-core finds no serious or critical violations (dark and light theme)", "NFR-03, FR-15")
 def tc21(ctx):
     if not ctx.axe:
         raise SkipTest("run with --axe path/to/axe.min.js")
     report = []
-    for path in ["index.html", "404.html"] + [f"{l}/{p}.html" for l in LANGS for p in PAGES]:
-        p = ctx.page(path, reduced=True)
+    paths = ["index.html", "404.html"] + [f"{l}/{p}.html" for l in LANGS for p in PAGES]
+    for scheme, path in [(s, x) for s in ("dark", "light") for x in paths]:   # FR-15: both themes
+        p = ctx.page(path, reduced=True, scheme=scheme)
         p.evaluate(Path(ctx.axe).read_text(encoding="utf-8"))
         res = p.evaluate("async () => (await axe.run(document, {resultTypes: ['violations']})).violations"
                          ".map(v => ({id: v.id, impact: v.impact, n: v.nodes.length}))")
         serious = [v for v in res if v["impact"] in ("serious", "critical")]
         if serious:
-            report.append(f"{path}: {serious}")
+            report.append(f"{scheme} {path}: {serious}")
     check(not report, "; ".join(report))
+
+
+@test("TC-29", "Theme: follows the system, the switch toggles it, the choice is kept on other pages", "AC-18, FR-15")
+def tc29(ctx):
+    p = ctx.page("en/index.html", scheme="light")
+    theme = lambda: p.evaluate("document.documentElement.dataset.theme")
+    check(theme() == "light", f"system light not followed: {theme()}")
+    btn = p.locator("[data-theme-toggle]")
+    check(btn.get_attribute("aria-label") == "Switch to dark theme", f"label: {btn.get_attribute('aria-label')}")
+    btn.focus()
+    p.keyboard.press("Enter")
+    check(theme() == "dark", "switch did not change the theme")
+    bg = p.evaluate("getComputedStyle(document.body).backgroundColor")
+    check(bg == "rgb(13, 16, 48)", f"dark colours not applied: {bg}")
+    p.goto(f"{ctx.base}/ru/contact.html")
+    check(theme() == "dark", "choice not kept on another page")
+    check(p.get_attribute("[data-theme-toggle]", "aria-label") == "Включить светлую тему", "label not translated")
+    check(not p.errors, f"console errors: {p.errors}")
 
 
 @test("TC-22", "Browsers: title screen and resume dialog work in Firefox and WebKit", "NFR-02, browsers")

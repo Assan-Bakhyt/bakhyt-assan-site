@@ -1,8 +1,8 @@
-# Automated test results — 2026-12-06 19:55 (Asia/Almaty)
+# Automated test results — 2026-12-06 20:13 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
-**22 passed · 0 failed · 3 skipped**
+**23 passed · 0 failed · 3 skipped**
 
 | Test | Title | Covers | Result | Note |
 |---|---|---|---|---|
@@ -19,14 +19,15 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-11 | Form: valid data opens mailto, makes no network request, stores nothing | AC-11, FR-09, NFR-04 | PASS |  |
 | TC-12 | Privacy statement on the Save point page in all three languages | AC-12, FR-08 | PASS |  |
 | TC-13 | Achievement toast: appears on scroll, is announced politely, not repeated | AC-13, FR-12 | PASS |  |
-| TC-14 | Bug hunt: all five bugs caught with Tab + Enter only | AC-14, FR-13 | PASS |  |
+| TC-14 | Timeline: 6 events in each language; > and < scroll it with the keyboard | AC-14, FR-13 | PASS |  |
 | TC-15 | Reduced motion: nothing animates and no toasts appear | AC-15, NFR-03 | PASS |  |
 | TC-16 | GAME OVER page links to the home page in KK, RU and EN | AC-16, FR-14 | PASS |  |
 | TC-17 | No horizontal scrolling at 360, 768, 1280, 1920 px on all 20 pages | AC-17, NFR-01 | PASS |  |
 | TC-18 | No broken internal links or missing assets | NFR-07, DoD | PASS |  |
 | TC-19 | Privacy: no third-party requests and no cookies set by the site | NFR-04, NFR-05 | PASS |  |
-| TC-20 | Without JavaScript all content is readable; the bug hunt is hidden | NFR-03 | PASS |  |
-| TC-21 | Accessibility: axe-core finds no serious or critical violations | NFR-03 | PASS |  |
+| TC-20 | Without JavaScript all content is readable; timeline scrolls, JS-only buttons hidden | NFR-03 | PASS |  |
+| TC-21 | Accessibility: axe-core finds no serious or critical violations (dark and light theme) | NFR-03, FR-15 | PASS |  |
+| TC-29 | Theme: follows the system, the switch toggles it, the choice is kept on other pages | AC-18, FR-15 | PASS |  |
 | TC-22 | Browsers: title screen and resume dialog work in Firefox and WebKit | NFR-02, browsers | PASS |  |
 | TC-23 | Live: http:// redirects to https:// (301) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |
 | TC-25 | Live: unknown URL answers 404 with the GAME OVER page | AC-16, FR-14 | SKIP | live-only: run with --base https://<live-url> |
