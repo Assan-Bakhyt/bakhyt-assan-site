@@ -356,6 +356,40 @@ class SkipTest(Exception):
     pass
 
 
+# ---- Deployed-site tests (review R-04): only meaningful against the live HTTPS host ----
+
+def live_only(ctx):
+    if not ctx.base.startswith("https://"):
+        raise SkipTest("live-only: run with --base https://<live-url>")
+
+
+@test("TC-23", "Live: http:// redirects to https:// (301)", "NFR-05")
+def tc23(ctx):  # noqa: D401
+    live_only(ctx)
+    p = ctx.page(None)
+    r = p.request.get(ctx.base.replace("https://", "http://", 1) + "/en/index.html", max_redirects=0)
+    check(r.status in (301, 302, 308), f"status {r.status}")
+    check(r.headers.get("location", "").startswith("https://"), f"location {r.headers.get('location')}")
+
+
+@test("TC-25", "Live: unknown URL answers 404 with the GAME OVER page", "AC-16, FR-14")
+def tc25(ctx):
+    live_only(ctx)
+    p = ctx.page(None)
+    r = p.goto(f"{ctx.base}/no-such-page-404-check")
+    check(r.status == 404, f"status {r.status}")
+    check("GAME OVER" in p.inner_text("body"), "GAME OVER page not shown")
+
+
+@test("TC-28", "Live: security headers present (CSP, nosniff, Referrer-Policy)", "NFR-05")
+def tc28(ctx):
+    live_only(ctx)
+    p = ctx.page(None)
+    h = p.request.get(f"{ctx.base}/en/index.html").headers
+    for name in ("content-security-policy", "x-content-type-options", "referrer-policy"):
+        check(name in h, f"missing header {name}")
+
+
 # ------------------------------------------------------------------ runner
 
 def main():
