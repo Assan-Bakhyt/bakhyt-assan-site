@@ -20,6 +20,7 @@
   --cyan: #5ce1e6;          /* links */
   --red: #ff6b74;           /* errors, GAME OVER (lighter than sprite red for contrast) */
   --locked: #8b8fc4;        /* locked level */
+  --field-line: #8b8fc4;    /* form field borders: 5.1:1 on --panel (WCAG 1.4.11 needs 3:1) */
 
   /* One "pixel" of the UI */
   --px: 4px;
