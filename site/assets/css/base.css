@@ -109,11 +109,6 @@ dd { margin: 0; }
 
 [hidden] { display: none !important; }
 
-/* Pause button (FR-16, WCAG 2.2.2): <html data-motion="paused"> freezes every animation. */
-:root[data-motion="paused"] *,
-:root[data-motion="paused"] *::before,
-:root[data-motion="paused"] *::after { animation-play-state: paused !important; }
-
 /* Smooth change between pages (FR-16): the old screen fades out and the new one rises in,
  * in hard steps like a game. The HUD and the background sky stay in place.
  * Browsers without cross-document View Transitions simply open the page as before. */
@@ -134,9 +129,7 @@ dd { margin: 0; }
 html.is-theme-switch .hud,
 html.is-theme-switch .tech-sky { view-transition-name: none; }
 html.is-theme-switch::view-transition-old(root),
-html.is-theme-switch::view-transition-new(root),
-:root[data-motion="paused"]::view-transition-old(root),
-:root[data-motion="paused"]::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.is-theme-switch::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 /* Reduced motion: everything static (AC-15). */
 @media (prefers-reduced-motion: reduce) {

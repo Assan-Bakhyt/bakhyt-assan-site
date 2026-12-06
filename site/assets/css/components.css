@@ -137,7 +137,7 @@
   color: var(--ink);
 }
 
-/* Always floats, up and down every 2 s (FR-16); the HUD pause button stops it (WCAG 2.2.2). */
+/* Always floats, up and down every 2 s (FR-16); "reduce motion" stops it (AC-15). */
 .resume__sprite { animation: float var(--float-time) steps(6) infinite alternate; }
 
 .resume__caption {

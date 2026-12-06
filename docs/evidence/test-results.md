@@ -1,4 +1,4 @@
-# Automated test results — 2026-12-06 20:34 (Asia/Almaty)
+# Automated test results — 2026-12-06 20:43 (Asia/Almaty)
 
 Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromium (TC-22: Firefox, WebKit)
 
@@ -28,7 +28,7 @@ Target: `http://localhost:8790` · Runner: `python tests/run_tests.py` · Chromi
 | TC-20 | Without JavaScript all content is readable; timeline scrolls, JS-only buttons hidden | NFR-03 | PASS |  |
 | TC-21 | Accessibility: axe-core finds no serious or critical violations (dark and light theme) | NFR-03, FR-15 | PASS |  |
 | TC-29 | Theme: follows the system, the switch toggles it, the choice is kept on other pages | AC-18, FR-15 | PASS |  |
-| TC-30 | Motion: background and resume keep moving; the pause button stops them and is remembered | AC-19, FR-16 | PASS |  |
+| TC-30 | Motion: background icons and resume keep moving after 2.5 s; reduced motion stops them | AC-19, FR-16 | PASS |  |
 | TC-22 | Browsers: title screen and resume dialog work in Firefox and WebKit | NFR-02, browsers | PASS |  |
 | TC-23 | Live: http:// redirects to https:// (301) | NFR-05 | SKIP | live-only: run with --base https://<live-url> |
 | TC-25 | Live: unknown URL answers 404 with the GAME OVER page | AC-16, FR-14 | SKIP | live-only: run with --base https://<live-url> |

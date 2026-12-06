@@ -58,9 +58,6 @@
 .theme-toggle:hover { background: var(--panel-raised); }
 :root[data-theme="light"] .theme-toggle__sun,
 :root:not([data-theme="light"]) .theme-toggle__moon { display: none; }
-/* Motion switch (FR-16): pause icon while things move, play icon when paused. */
-:root[data-motion="paused"] .motion-toggle__pause,
-:root:not([data-motion="paused"]) .motion-toggle__play { display: none; }
 
 .lang-switch a {
   display: block;
@@ -214,7 +211,7 @@
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
   /* Always moving (student's choice, FR-16): up and down every 2 s in 4 hard steps,
-   * each icon out of phase. The pause button and reduced-motion stop it (WCAG 2.2.2). */
+   * each icon out of phase. "Reduce motion" in the system settings stops it (AC-15). */
   animation: bob 2s steps(4, jump-none) var(--delay, 0s) infinite;
 }
 

@@ -37,7 +37,7 @@
     label();
     btn.addEventListener('click', function () {
       var next = root.dataset.theme === 'light' ? 'dark' : 'light';
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches || root.dataset.motion === 'paused';
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // Browsers without the View Transitions API (or visitors who asked for less motion)
       // just switch at once.
       if (!document.startViewTransition || still) { apply(next); return; }

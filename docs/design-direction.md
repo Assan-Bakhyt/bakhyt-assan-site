@@ -95,6 +95,7 @@ All three verified for ә ғ қ ң ө ұ ү һ і (`docs/inspiration/font-check-
   (`site/assets/icons/src/*.txt` → `sprite2svg.py`); new original sprites `books`
   (three genres) and `tv` (anime, no characters from any show).
 - **Living background** (FR-16): icons and resume bob every 2 s in hard steps, out of
-  phase; a pause/play button covers WCAG 2.2.2.
+  phase. The pause/play button added for WCAG 2.2.2 was removed in iteration 5 at the
+  student's request (known limitation; "reduce motion" still stops everything).
 - **Transitions**: stepped fade between pages (cross-document View Transitions, HUD and
   sky stay still); the theme grows from the switch as a stepped circle.

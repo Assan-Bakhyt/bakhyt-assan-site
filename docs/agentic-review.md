@@ -74,3 +74,8 @@ correction ("every decorative motion stops within 5 s") is therefore replaced: m
 runs continuously, and WCAG 2.2.2 (Pause, Stop, Hide) is met by a pause/play button in the
 HUD that is remembered across pages (FR-16, AC-19, TC-30). "Reduce motion" still turns all
 motion off (TC-15).
+
+**Iteration 5 (same day):** the student removed the pause button. Continuous motion now has
+no on-page pause, which does not meet WCAG 2.2.2; this is recorded as a known limitation
+accepted by the student. The system "reduce motion" setting still stops every animation
+(TC-15, TC-30).

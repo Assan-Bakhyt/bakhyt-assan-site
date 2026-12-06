@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 6 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 7 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -630,6 +630,44 @@ agentic review note, design direction, content inventory, licences, glossary, RE
 - Screenshots: theme circle mid-way, Achievements (light), Education with pixel KBTU (dark).
 - `run_tests.py`: 24 passed, 0 failed, 3 skipped (live-only); axe 0 serious/critical in both
   themes; privacy 0 HIGH; i18n 0 errors; html-validate OK.
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-07 · implementation (remove the pause button)
+
+- **Date/time:** 2026-12-06, ~21:35 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** the student's message plus a pasted UX review of the site (mobile
+  header, project cards, home page, background, typography, light theme, tap targets).
+
+### Exact prompt (verbatim, the student's own words)
+
+```text
+убери кнопку паузы
+```
+
+The pasted review was kept as context only; none of its suggestions were applied in this
+exchange, and the student was asked which of them to do.
+
+### Response summary
+
+Removed `feature-motion.js`, the `pause` / `play` sprites, the HUD button, its CSS and
+strings, and the privacy-statement words about the stored pause. TC-30 now checks that the
+motion runs, that there is no pause button, and that "reduce motion" stops everything.
+
+### Problems found
+
+Removing the button means continuous motion has no on-page pause (WCAG 2.2.2). The AI
+pointed this out; the student kept the decision. Recorded as a known limitation in
+`docs/security.md`, the requirements change log and `docs/agentic-review.md`.
+
+### Verification
+
+See the commit of this entry: full test suite, privacy scan, i18n check, html-validate.
 
 ### Student evaluation
 

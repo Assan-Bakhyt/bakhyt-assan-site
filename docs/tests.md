@@ -22,7 +22,7 @@
 | Browsers | TC-22 (Firefox, WebKit) + all others in Chromium |
 | Error handling | TC-16, TC-20 |
 | Deployed-site checks | TC-23 – TC-26, TC-28 (run after deployment; TC-23, TC-25, TC-28 automated) |
-| Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (timeline), TC-15 (reduced motion), TC-29 (theme), TC-30 (motion + pause) |
+| Signature features | TC-01 (start menu), TC-05 (resume), TC-13 (toasts), TC-14 (timeline), TC-15 (reduced motion), TC-29 (theme), TC-30 (motion) |
 | Manual test with another person | TC-27, see `docs/user-test.md` |
 
 ## Test cases
@@ -50,7 +50,7 @@
 | TC-19 | NFR-04, NFR-05 | Open 4 pages; record request hosts and cookies | Only same-origin requests; no cookies set by the site | As expected | Pass |
 | TC-20 | NFR-03 | JS disabled: title screen and inventory in 3 languages | Intro visible, 6 timeline events readable and scrollable, arrows and theme switch hidden, 6 projects listed | As expected | Pass |
 | TC-21 | NFR-03, FR-15 | axe-core 4.14 on all 20 pages (reduced motion), dark and light theme | 0 serious / critical violations | As expected | Pass |
-| TC-30 | AC-19, FR-16 | `/ru/index.html`: wait 2.5 s, count running animations; Enter on pause; open `/en/education.html` | ≥ 13 animations still running; after Enter 0 running, `data-motion="paused"`; still paused on the next page, label "Play animation"; no console errors | As expected | Pass |
+| TC-30 | AC-19, FR-16 | `/ru/index.html`: wait 2.5 s, count running animations; open again with reduced motion | ≥ 13 animations still running, no pause button, no console errors; with reduced motion 0 animations | As expected | Pass |
 | TC-29 | AC-18, FR-15 | System light; `/en/index.html`: check theme, label; Enter on switch; open `/ru/contact.html` | Light at start, label "Switch to dark theme"; dark after Enter; still dark on the next page, label in Russian; no console errors | As expected | Pass |
 | TC-22 | NFR-02, browsers | Firefox 153 and WebKit 26.5: open `/en/index.html`, open resume, Esc | Dialog opens, no JS errors | As expected | Pass |
 | TC-23 | NFR-05, deployed | Open `http://<live>/` | 301 to `https://<live>/`; valid certificate | — | Pending deployment |

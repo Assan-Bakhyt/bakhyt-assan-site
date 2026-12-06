@@ -39,10 +39,6 @@
     "theme": {
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"
-    },
-    "motion": {
-      "pause": "Pause animation",
-      "play": "Play animation"
     }
   },
   "index": {
@@ -399,7 +395,7 @@
       "subject": "Message from your website"
     },
     "privacyTitle": "Privacy",
-    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) and the animation pause are remembered only in your browser (localStorage) and are never sent anywhere.",
+    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) is remembered only in your browser (localStorage) and is never sent anywhere.",
     "telegramLabel": "Telegram"
   },
   "notFound": {

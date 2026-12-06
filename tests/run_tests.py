@@ -376,24 +376,17 @@ def tc29(ctx):
     check(not p.errors, f"console errors: {p.errors}")
 
 
-@test("TC-30", "Motion: background and resume keep moving; the pause button stops them and is remembered", "AC-19, FR-16")
+@test("TC-30", "Motion: background icons and resume keep moving after 2.5 s; reduced motion stops them", "AC-19, FR-16")
 def tc30(ctx):
     p = ctx.page("ru/index.html")
     p.wait_for_timeout(2500)              # longer than one 2 s cycle: still moving
     running = p.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
     check(running >= 13, f"only {running} animations running after 2.5 s (12 icons + resume expected)")
-    btn = p.locator("[data-motion-toggle]")
-    check(btn.get_attribute("aria-label") == "Остановить анимацию", f"label: {btn.get_attribute('aria-label')}")
-    btn.focus()
-    p.keyboard.press("Enter")
-    check(p.evaluate("document.documentElement.dataset.motion") == "paused", "not paused")
-    p.wait_for_timeout(100)
-    running = p.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
-    check(running == 0, f"{running} animations still running after pause")
-    p.goto(f"{ctx.base}/en/education.html")
-    check(p.evaluate("document.documentElement.dataset.motion") == "paused", "pause not kept on another page")
-    check(p.get_attribute("[data-motion-toggle]", "aria-label") == "Play animation", "label not switched")
+    check(p.locator("[data-motion-toggle]").count() == 0, "pause button still present")
     check(not p.errors, f"console errors: {p.errors}")
+    q = ctx.page("ru/index.html", reduced=True)
+    q.wait_for_timeout(500)
+    check(q.evaluate("document.getAnimations().length") == 0, "reduced motion: something still moves")
 
 
 @test("TC-22", "Browsers: title screen and resume dialog work in Firefox and WebKit", "NFR-02, browsers")

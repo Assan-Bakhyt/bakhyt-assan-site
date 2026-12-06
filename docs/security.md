@@ -28,3 +28,7 @@ GitHub repository.
   them, the site still works (no inline code), only the extra protection is lost.
   Verified on the live site after deployment (`docs/launch.md`).
 - `mailto:` needs a configured mail client; the address is shown as a link too.
+- Accessibility: the background icons and the resume move all the time and there is no
+  pause button on the page (student decision, iteration 5). This does not meet WCAG 2.2.2
+  (Pause, Stop, Hide). Visitors who need still pages get them through the system
+  "reduce motion" setting, which stops every animation (TC-15, TC-30).

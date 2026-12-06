@@ -45,5 +45,4 @@ courses, projects, certificates and the hackathon are not translated.
 | Achievement unlocked | Жетістік ашылды | Достижение открыто | Achievement unlocked |
 | Timeline | Хронология | Хронология | Timeline |
 | Light / dark theme | Жарық / қараңғы тақырып | Светлая / тёмная тема | Light / dark theme |
-| Pause / play animation | Анимацияны тоқтату / қосу | Остановить / включить анимацию | Pause / play animation |
 | GAME OVER — CONTINUE? | (kept in English on the shared 404 page; the explanation and links are translated) | | |

@@ -46,9 +46,7 @@ TECH = ["python", "django", "fastapi", "react", "streamlit", "pandas",
 # Loaded in <head> WITHOUT defer on purpose: it sets data-theme before the page is
 # painted, so a visitor who chose the light theme never sees a dark flash (FR-15).
 THEME_JS = "feature-theme"
-# Same reason: data-motion="paused" must be set before the background starts moving (FR-16).
-MOTION_JS = "feature-motion"
-HEAD_JS = [THEME_JS, MOTION_JS]
+HEAD_JS = [THEME_JS]
 
 
 def tech_sky():
@@ -63,17 +61,6 @@ def theme_button(c, prefix="../"):
             f'data-to-light="{e(t["toLight"])}" data-to-dark="{e(t["toDark"])}" aria-label="{e(t["toLight"])}">'
             f'<img class="sprite theme-toggle__sun" src="{prefix}assets/sprites/sun.svg" alt="" width="22" height="22">'
             f'<img class="sprite theme-toggle__moon" src="{prefix}assets/sprites/moon.svg" alt="" width="22" height="22">'
-            f'</button>')
-
-
-def motion_button(c, prefix="../"):
-    """Pause / play for the always-moving background (WCAG 2.2.2). Hidden without JS;
-    reduced-motion in the system settings stops all motion anyway."""
-    m = c["ui"]["motion"]
-    return (f'<button class="theme-toggle motion-toggle" type="button" data-motion-toggle hidden '
-            f'data-pause="{e(m["pause"])}" data-play="{e(m["play"])}" aria-label="{e(m["pause"])}">'
-            f'<img class="sprite motion-toggle__pause" src="{prefix}assets/sprites/pause.svg" alt="" width="22" height="22">'
-            f'<img class="sprite motion-toggle__play" src="{prefix}assets/sprites/play.svg" alt="" width="22" height="22">'
             f'</button>')
 
 
@@ -131,7 +118,6 @@ def header(c, page):
   <div class="hud__bar">
     <a class="hud__home" href="index.html">{sprite('avatar', 2)}<span>{e(c['index']['h1'])}</span></a>
     <div class="hud__tools">
-      {motion_button(c)}
       {theme_button(c)}
       <ul class="lang-switch" aria-label="{e(ui['langLabel'])}">
       {nl.join(langs)}
@@ -445,7 +431,6 @@ def root_index():
 <link rel="icon" href="assets/sprites/star.svg" type="image/svg+xml">
 {css}
 <script src="assets/js/{THEME_JS}.js"></script>
-<script src="assets/js/{MOTION_JS}.js"></script>
 <script src="assets/js/feature-start-menu.js" defer></script>
 </head>
 <body class="page-start">
@@ -482,7 +467,6 @@ def not_found():
 <link rel="icon" href="/assets/sprites/star.svg" type="image/svg+xml">
 {css}
 <script src="/assets/js/{THEME_JS}.js"></script>
-<script src="/assets/js/{MOTION_JS}.js"></script>
 </head>
 <body class="page-404">
 <main id="main" class="screen screen--start">
