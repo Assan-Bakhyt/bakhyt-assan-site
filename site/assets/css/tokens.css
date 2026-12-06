@@ -1,0 +1,57 @@
+/* Design tokens — the only place for colours, type, spacing and motion values.
+ * Concept: original pixel-art retro game (DD-01, docs/design-direction.md).
+ * Contrast of every text colour on --bg-night and --panel is >= 4.5:1. */
+:root {
+  /* Night sky over the steppe */
+  --bg-deep: #070a1f;
+  --bg-night: #0d1030;
+  --panel: #1b1f4a;
+  --panel-raised: #252a5e;
+  --line: #3b4290;          /* pixel borders of panels */
+  --outline: #04061a;       /* hard offset shadows */
+
+  /* Text */
+  --ink: #e6e6ff;           /* 14.6:1 on --bg-night, 11.9:1 on --panel */
+  --ink-dim: #b4b7e3;       /* 9.5:1 on --bg-night, 7.7:1 on --panel */
+
+  /* Accents, each with one job */
+  --gold: #ffd65c;          /* headings, focus ring, current item, start */
+  --mint: #5ce1a0;          /* cleared / active quests / success */
+  --cyan: #5ce1e6;          /* links */
+  --red: #ff6b74;           /* errors, GAME OVER (lighter than sprite red for contrast) */
+  --locked: #8b8fc4;        /* locked level */
+
+  /* One "pixel" of the UI */
+  --px: 4px;
+
+  /* Type */
+  --font-pixel: 'Press Start 2P', 'Courier New', monospace;   /* headings only */
+  --font-hud: 'Tiny5', 'Courier New', monospace;              /* HUD labels, badges, buttons */
+  --font-body: 'IBM Plex Mono', 'Courier New', monospace;     /* all body text */
+  --fs-body: 1.0625rem;     /* 17px */
+  --fs-small: 0.9375rem;    /* 15px */
+  --fs-hud: 1.25rem;        /* 20px Tiny5 reads like 16px */
+  --fs-h3: 1.0625rem;
+  --fs-h2: clamp(1rem, 0.85rem + 0.8vw, 1.25rem);
+  --fs-h1: clamp(1.5rem, 1rem + 2.6vw, 2.5rem);
+  --lh-body: 1.6;
+  --lh-pixel: 1.6;
+
+  /* Spacing scale (multiples of --px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  --measure: 68ch;          /* max line length for paragraphs */
+  --content: 1040px;        /* max width of a screen */
+
+  /* Motion: stepped, game-like */
+  --step-fast: 120ms;
+  --float-time: 2.4s;
+  --toast-time: 3s;
+}

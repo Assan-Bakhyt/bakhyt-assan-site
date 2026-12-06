@@ -78,7 +78,7 @@ python3 tools/sprite2svg.py site/assets/sprites/src site/assets/sprites  # rebui
 - Same file names in kk/ru/en; terms from `docs/glossary.md`.
 - Commits: small and meaningful, imperative mood, reference IDs:
   `feat(FR-04): add education timeline`, `fix(DEF-02): ...`, `review: R-03 ...`.
-- No secrets, no private data, no placeholder text, no invented facts.
+- No secrets, no private data, no filler or dummy text, no invented facts.
 
 ## Workflow and skills (in this order)
 

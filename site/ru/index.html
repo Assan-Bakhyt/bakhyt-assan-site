@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бахыт Асан — студент КБТУ, Информационные системы</title>
+<meta name="description" content="Личный сайт Бахыта Асана, студента 3 курса КБТУ по специальности «Информационные системы», который растёт в QA-инженера. Сайт сделан как небольшая пиксельная игра.">
+<link rel="alternate" hreflang="kk" href="../kk/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="icon" href="../assets/sprites/star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-resume.js" defer></script>
+<script src="../assets/js/feature-bug-hunt.js" defer></script>
+<script src="../assets/js/feature-toasts.js" defer></script>
+</head>
+<body class="page-index">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+<header class="hud">
+  <div class="hud__bar">
+    <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Бахыт Асан</span></a>
+    <ul class="lang-switch" aria-label="Язык">
+    <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <li><a href="../ru/index.html" hreflang="ru" lang="ru" aria-current="true"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
+    <li><a href="../en/index.html" hreflang="en" lang="en"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
+    </ul>
+  </div>
+  <nav class="hud__nav" aria-label="Основная навигация">
+    <ol>
+    <li><a href="index.html" aria-current="page"><span class="nav__game">Старт</span><span class="nav__plain">Главная</span></a></li>
+    <li><a href="education.html"><span class="nav__game">Уровни</span><span class="nav__plain">Образование</span></a></li>
+    <li><a href="portfolio.html"><span class="nav__game">Инвентарь</span><span class="nav__plain">Предметы и проекты</span></a></li>
+    <li><a href="life.html"><span class="nav__game">Достижения</span><span class="nav__plain">Хобби и активность</span></a></li>
+    <li><a href="plans.html"><span class="nav__game">Журнал квестов</span><span class="nav__plain">Планы</span></a></li>
+    <li><a href="contact.html"><span class="nav__game">Точка сохранения</span><span class="nav__plain">Контакты</span></a></li>
+    </ol>
+  </nav>
+</header>
+<main id="main" class="screen screen--title">
+  <section class="title-screen" aria-labelledby="page-title">
+    <div class="title-screen__art">
+      <img class="sprite portrait" src="../assets/sprites/avatar.svg" alt="Пиксельный аватар Бахыта Асана" width="128" height="128">
+      <a class="resume" href="portfolio.html" data-resume-open aria-haspopup="dialog" title="Открыть резюме">
+        <img class="sprite resume__sprite" src="../assets/sprites/resume.svg" alt="" width="80" height="80" aria-hidden="true">
+        <span class="resume__caption">Резюме</span>
+      </a>
+    </div>
+    <h1 id="page-title" class="title-screen__name">Бахыт Асан</h1>
+    <p class="title-screen__role">Информационные системы, КБТУ, 3 курс</p>
+    <p class="title-screen__intro">Тестирую, проектирую и создаю программы, расту в QA-инженера. Уверенно разрабатываю с помощью ИИ: Claude Code, LLM API и архитектура ИИ-агентов.</p>
+    <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> Нажми старт</a></p>
+  </section>
+
+  <dialog class="dialog" id="resume-dialog" aria-labelledby="resume-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 id="resume-title">Резюме</h2>
+        <button class="btn btn--small" type="button" data-resume-close>Закрыть</button>
+      </div>
+      <dl class="cv">
+      <div><dt>Учёба</dt><dd>Информационные системы, Казахстанско-Британский технический университет (КБТУ), с 2024 года, 3 курс</dd></div>
+      <div><dt>Цель</dt><dd>Стажировка в QA, Java &amp; Spring backend или AI engineering летом 2027 года; в перспективе — QA-инженер</dd></div>
+      <div><dt>Что я делаю</dt><dd>Тестирую программы на соответствие требованиям, проектирую архитектуру ИИ-агентов, пишу на Python (Django, FastAPI, Streamlit, pandas) и React</dd></div>
+      <div><dt>ИИ-инструменты</dt><dd>Claude Code, LLM API, автоматизация задач с помощью ИИ</dd></div>
+      <div><dt>Проекты</dt><dd>ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator и Smart Campus Room Availability Checker</dd></div>
+      <div><dt>Ещё</dt><dd>Вице-президент студенческого совета общежития КБТУ; 3 место на зимнем чемпионате Казахстана по футзалу (2019)</dd></div>
+      </dl>
+      <p class="dialog__links"><a href="portfolio.html">Все предметы — в инвентаре</a> <a href="contact.html">Перейти к точке сохранения</a></p>
+    </div>
+  </dialog>
+
+  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="Зона QA"
+    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="Поймано багов: {n} из {total}"
+    data-done="Достижение QA: все тесты пройдены" data-bug="Поймать баг {n}" hidden>
+    <h2 id="qa-title" tabindex="-1">Зона QA</h2>
+    <p>На этот экран пробрались пять багов. Поймайте их кликом или клавишами Tab и Enter. А можно просто не обращать на них внимания.</p>
+    <div class="bug-field" data-bug-field></div>
+    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© 2026 Бахыт Асан</p>
+    <p>Сделано с Claude Code как проект TSIS #01 в КБТУ</p>
+    <p><a href="contact.html#privacy">Конфиденциальность</a></p>
+  </div>
+</footer>
+<div class="toast-region" data-toast-region data-prefix="Достижение открыто:" aria-live="polite"></div>
+</body>
+</html>

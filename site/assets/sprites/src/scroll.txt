@@ -1,0 +1,19 @@
+# Scroll — quests and certificates
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+P #f4e3b5
+D #d4b97a
+R #5c6bc0
+---
+.KKKKKKKKKK.
+KDDKPPPPPPK.
+KDDKPRRRRPK.
+.KKKPPPPPPK.
+...KPRRRPPK.
+...KPPPPPPK.
+...KPRRRRPK.
+...KPPPPPPK.
+...KPRRPPPK.
+...KPPPPPPK.
+...KKKKKKKK.

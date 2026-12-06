@@ -24,7 +24,7 @@ Facts about me (use ONLY these, do not invent anything):
 - Projects: [название — что делает — стек — ссылка если можно публиковать]
 - Future plans: [например: QA engineer / backend developer, стажировка ...]
 - Public contact: [публичный email], [LinkedIn], [GitHub]
-- Do NOT publish: phone, address, grades/GPA, IIN, documents.
+- Do NOT publish: phone, address, grades and average score, IIN, documents.
 
 Create docs/requirements.md (scope, audience, constraints, risks, exclusions,
 ≥8 FR, ≥6 NFR, ≥6 user stories with Given/When/Then AC, backlog with 2 iterations),

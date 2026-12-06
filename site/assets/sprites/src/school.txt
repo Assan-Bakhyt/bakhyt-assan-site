@@ -1,0 +1,21 @@
+# School building — level 01 (generic, no logo)
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+R #e43b44
+W #f4f1e8
+B #5c6bc0
+D #8d5a3b
+---
+......KKKK......
+....KKRRRRKK....
+..KKRRRRRRRRKK..
+KKRRRRRRRRRRRRKK
+.KWWWWWWWWWWWWK.
+.KWBBWWBBWWBBWK.
+.KWBBWWBBWWBBWK.
+.KWWWWWWWWWWWWK.
+.KWBBWWDDWWBBWK.
+.KWBBWWDDWWBBWK.
+.KWWWWWDDWWWWWK.
+KKKKKKKKKKKKKKKK

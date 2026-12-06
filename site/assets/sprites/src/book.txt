@@ -1,0 +1,21 @@
+# Book — completed subjects
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+B #5c6bc0
+L #8e99f3
+W #f4f1e8
+Y #ffd65c
+---
+.KKKKKKKKKK.
+.KBBBBBBBBK.
+.KBLLLLLLBK.
+.KBBBBBBBBK.
+.KBBLLLLBBK.
+.KBBBBBBBBK.
+.KBBBBBBBBK.
+.KBBBBBBBBK.
+.KBBBBBBBBK.
+.KWWWWWWWWK.
+.KKKKKKKKKK.
+......KYK...

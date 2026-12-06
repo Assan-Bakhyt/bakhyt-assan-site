@@ -1,0 +1,175 @@
+/* Layout: HUD (header), screens (main), grids, footer with the steppe horizon. */
+
+/* ---------- HUD ---------- */
+.hud {
+  background: var(--bg-deep);
+  box-shadow: 0 var(--px) 0 0 var(--line);
+  padding: var(--s-3) var(--s-4) var(--s-4);
+}
+
+.hud__bar,
+.hud__nav ol {
+  max-width: var(--content);
+  margin: 0 auto;
+}
+
+.hud__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--s-3);
+}
+
+.hud__home {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lang-switch {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.lang-switch a {
+  display: block;
+  min-width: 48px;
+  padding: var(--s-1) var(--s-2);
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.lang-switch a[aria-current="true"] {
+  color: var(--bg-deep);
+  background: var(--gold);
+  box-shadow: none;
+}
+
+/* Stage select: 6 screens of the game, in order. */
+.hud__nav ol {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--s-2);
+  counter-reset: stage;
+}
+
+.hud__nav a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--s-2) var(--s-3);
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.hud__nav a:hover { background: var(--panel-raised); color: var(--ink); }
+
+.nav__game {
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+.nav__plain {
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--ink-dim);
+}
+
+.hud__nav a[aria-current="page"] {
+  background: var(--gold);
+  box-shadow: var(--px) var(--px) 0 0 var(--outline);
+}
+.hud__nav a[aria-current="page"] .nav__game,
+.hud__nav a[aria-current="page"] .nav__plain { color: var(--bg-deep); }
+
+@media (max-width: 900px) {
+  .hud__nav ol { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .hud { padding-inline: var(--s-3); }
+  .hud__nav ol { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s-12) var(--s-4) var(--s-16);
+}
+
+.screen > section + section,
+.screen > section + aside,
+.screen > .save-grid + section { margin-top: var(--s-12); }
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--ink-dim);
+  margin-bottom: var(--s-8);
+}
+
+.screen__next { margin-top: var(--s-8); }
+
+/* Grids of inventory slots, project items and cards */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: var(--s-6);
+}
+
+.items,
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: var(--s-6);
+}
+
+.save-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s-8);
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .save-grid { grid-template-columns: 1fr; }
+  .screen { padding-top: var(--s-8); }
+}
+
+/* ---------- Footer with a pixel steppe horizon ---------- */
+.footer {
+  padding-top: var(--s-8);
+  background:
+    url("../sprites/hills.svg") 0 0 / 128px 32px repeat-x,
+    linear-gradient(transparent 32px, var(--panel) 32px);
+}
+
+.footer__inner {
+  max-width: var(--content);
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-4) var(--s-8);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  font-size: var(--fs-small);
+  color: var(--ink-dim);
+}
+
+.footer__inner p { margin: 0; }

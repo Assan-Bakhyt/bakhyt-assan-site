@@ -1,0 +1,26 @@
+# Generic student avatar (no real face) — original, drawn for this project
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+H #3b2a20
+S #e8b58c
+D #c98f68
+M #5ce1a0
+N #2a9d6e
+---
+....KKKKKKKK....
+...KHHHHHHHHK...
+..KHHHHHHHHHHK..
+..KHHHHHHHHHHK..
+..KHSSSSSSSSHK..
+..KSSKKSSKKSSK..
+..KSSSSSSSSSSK..
+..KSSSSKKSSSSK..
+...KDSSSSSSDK...
+....KKSSSSKK....
+......KSSK......
+...KKMMSSMMKK...
+..KMMMMMMMMMMK..
+.KMMNMMMMMMNMMK.
+.KMMNMMMMMMNMMK.
+.KKKKKKKKKKKKKK.

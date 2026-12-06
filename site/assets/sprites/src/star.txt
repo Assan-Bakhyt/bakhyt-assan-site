@@ -1,0 +1,19 @@
+# Star — in progress / extracurricular
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+G #ffd65c
+W #fff6c9
+---
+.....KK.....
+....KGGK....
+....KGGK....
+KKKKKGGKKKKK
+KGGGGGGGGGGK
+.KGGGWGGGGK.
+..KGGGGGGK..
+..KGGGGGGK..
+.KGGGKKGGGK.
+.KGGK..KGGK.
+KGGK....KGGK
+KKK......KKK

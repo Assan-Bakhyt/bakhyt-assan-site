@@ -1,0 +1,17 @@
+# Heart — hobbies
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+R #e43b44
+W #ffb3b8
+---
+..KKK..KKK..
+.KRRRKKRRRK.
+KRRWRRRRRRRK
+KRWRRRRRRRRK
+KRRRRRRRRRRK
+.KRRRRRRRRK.
+..KRRRRRRK..
+...KRRRRK...
+....KRRK....
+.....KK.....

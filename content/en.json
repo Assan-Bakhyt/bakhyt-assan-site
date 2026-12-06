@@ -1,0 +1,366 @@
+{
+  "lang": "en",
+  "short": "ENG",
+  "name": "English",
+  "ui": {
+    "skip": "Skip to content",
+    "navLabel": "Main navigation",
+    "langLabel": "Language",
+    "nav": {
+      "index": [
+        "Start",
+        "Home"
+      ],
+      "education": [
+        "Levels",
+        "Education"
+      ],
+      "portfolio": [
+        "Inventory",
+        "Subjects & projects"
+      ],
+      "life": [
+        "Achievements",
+        "Hobbies & activities"
+      ],
+      "plans": [
+        "Quest log",
+        "Plans"
+      ],
+      "contact": [
+        "Save point",
+        "Contact"
+      ]
+    },
+    "footerCopy": "© 2026 Bakhyt Assan",
+    "footerBuilt": "Built with Claude Code as a TSIS #01 project at KBTU",
+    "footerPrivacy": "Privacy",
+    "toastPrefix": "Achievement unlocked:"
+  },
+  "index": {
+    "title": "Bakhyt Assan — Information Systems student at KBTU",
+    "description": "Personal website of Bakhyt Assan, a 3rd-year Information Systems student at KBTU who is growing into a QA engineer. Built as a small pixel-art game.",
+    "h1": "Bakhyt Assan",
+    "avatarAlt": "Pixel-art avatar of Bakhyt Assan",
+    "role": "Information Systems, KBTU, 3rd year",
+    "intro": "I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: Claude Code, LLM APIs and AI-agent architecture.",
+    "start": "Press start",
+    "resumeCaption": "Resume",
+    "resumeOpen": "Open the resume",
+    "dialog": {
+      "title": "Resume",
+      "close": "Close",
+      "rows": [
+        [
+          "Study",
+          "Information Systems, Kazakh-British Technical University (KBTU), 2024 – present, 3rd year"
+        ],
+        [
+          "Goal",
+          "Internship in QA, Java & Spring backend or AI engineering in summer 2027; long term — QA engineer"
+        ],
+        [
+          "What I do",
+          "Test software against its requirements, design the architecture of AI agents, build with Python (Django, FastAPI, Streamlit, pandas) and React"
+        ],
+        [
+          "AI tools",
+          "Claude Code, LLM APIs, automating tasks with AI"
+        ],
+        [
+          "Projects",
+          "ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator and Smart Campus Room Availability Checker"
+        ],
+        [
+          "Also",
+          "Vice-president of the KBTU dormitory student council; 3rd place at the Winter Futsal Championship of Kazakhstan (2019)"
+        ]
+      ],
+      "more": "See all items in the Inventory",
+      "contact": "Go to the save point"
+    },
+    "qa": {
+      "title": "QA zone",
+      "text": "Five bugs got into this screen. Catch them by clicking, or with Tab and Enter. You can also just ignore them.",
+      "counter": "Bugs caught: {n} of {total}",
+      "done": "QA achievement: all tests passed",
+      "bug": "Catch bug {n}"
+    }
+  },
+  "education": {
+    "title": "Levels — education of Bakhyt Assan",
+    "description": "Education path of Bakhyt Assan: Secondary school No. 12 in Karaganda Region, Information Systems at KBTU, and the next level — an internship in 2027.",
+    "h1": "Levels",
+    "lead": "My education path, level by level.",
+    "levelWord": "Level",
+    "levels": [
+      {
+        "sprite": "school",
+        "name": "Secondary school No. 12",
+        "meta": "Karaganda Region · finished in 2024",
+        "status": "Cleared",
+        "kind": "done"
+      },
+      {
+        "sprite": "campus",
+        "name": "KBTU — Kazakh-British Technical University",
+        "meta": "Information Systems · 2024 – present · 3rd year",
+        "status": "In progress",
+        "kind": "active"
+      },
+      {
+        "sprite": "flag",
+        "name": "Next level: internship",
+        "meta": "QA, Java & Spring backend or AI engineering · summer 2027",
+        "status": "Locked",
+        "kind": "locked"
+      }
+    ],
+    "next": "Open the quest log"
+  },
+  "portfolio": {
+    "title": "Inventory — subjects and projects of Bakhyt Assan",
+    "description": "Completed KBTU subjects and software projects of Bakhyt Assan: AI agents, an education platform, a gym booking system, machine learning and a pension fund evaluator.",
+    "h1": "Inventory",
+    "lead": "Subjects I have completed at KBTU and projects I have built. These are items, not scores: no grades here.",
+    "subjectsTitle": "Completed subjects",
+    "semesterLabel": "Completed",
+    "areaLabel": "Area",
+    "subjects": [
+      [
+        "CSCI1103",
+        "Programming Principles I",
+        "Programming",
+        "Fall 2024"
+      ],
+      [
+        "CSCI1204",
+        "Programming Principles II",
+        "Programming",
+        "Spring 2025"
+      ],
+      [
+        "CSCI2105",
+        "Algorithms and Data Structures",
+        "Algorithms",
+        "Fall 2025"
+      ],
+      [
+        "CSCI2104",
+        "Databases",
+        "Data",
+        "Fall 2025"
+      ],
+      [
+        "STAT2201",
+        "Statistics",
+        "Data",
+        "Fall 2025"
+      ],
+      [
+        "CSCI2106",
+        "Object-Oriented Programming and Design",
+        "Programming",
+        "Spring 2026"
+      ],
+      [
+        "INFT2205",
+        "Web Development",
+        "Web",
+        "Spring 2026"
+      ],
+      [
+        "INFT2102",
+        "IT Infrastructure and Computer Networks",
+        "Networks",
+        "Spring 2026"
+      ]
+    ],
+    "progressTitle": "Equipped now: fall 2026",
+    "progress": [
+      [
+        "CSCI3237",
+        "Introduction to Machine Learning",
+        "In progress."
+      ],
+      [
+        "CSCI2208",
+        "Software Engineering",
+        "In progress. Smart Campus Room Availability Checker and this website are projects for this course."
+      ]
+    ],
+    "projectsTitle": "Projects",
+    "labels": {
+      "role": "My role",
+      "stack": "Stack",
+      "status": "Status"
+    },
+    "projects": [
+      {
+        "name": "ReqCheck",
+        "kind": "Team project",
+        "desc": "AI agents that check software requirements. Our team built it at the BCC-HUB x MNU FinTech Hackathon.",
+        "role": "AI-agent architecture and QA: I tested the agent against the requirements",
+        "stack": "Python, Jinja, HTML",
+        "status": "Hackathon project, November 2026"
+      },
+      {
+        "name": "OneStep",
+        "kind": "Solo project",
+        "desc": "An education platform for school graduates preparing for the UNT (Unified National Testing), with gamification and an individual AI tutor.",
+        "role": "Founder and developer",
+        "stack": "Python (FastAPI), React",
+        "status": "In development"
+      },
+      {
+        "name": "Quat Gym",
+        "kind": "Team project",
+        "desc": "A gym booking system: membership with barcode entry, group classes with a waiting list, “flames” for gamification, statistics and an AI coach. Installs on a phone as an app (PWA). Languages: EN, RU, KZ, 中文.",
+        "role": "Security architecture and QA",
+        "stack": "Python, Django, SQLite, PWA",
+        "status": ""
+      },
+      {
+        "name": "Gradecast",
+        "kind": "Team project",
+        "desc": "Predicts students' final grades from demographic, social and school data with regression models, using the UCI Student Performance dataset.",
+        "role": "Modelling lead (machine learning)",
+        "stack": "Python, NumPy, pandas",
+        "status": ""
+      },
+      {
+        "name": "Pension Fund Evaluator",
+        "kind": "Solo project",
+        "desc": "A small app for a Kazakhstani saver who is deciding whether to move pension savings from ENPF (managed by the National Bank) to a private portfolio manager. For any manager and period it shows the real (after-inflation) return, the risk and one headline number — M² vs ENPF, % per year — compared with ENPF and a tenge deposit.",
+        "role": "Developer",
+        "stack": "Python, Streamlit",
+        "status": ""
+      },
+      {
+        "name": "Smart Campus Room Availability Checker",
+        "kind": "Solo project",
+        "desc": "Checks which rooms on campus are available. A course project for Software Engineering.",
+        "role": "Full-stack developer",
+        "stack": "Built with Bolt.new",
+        "status": "Fall 2026"
+      }
+    ],
+    "github": {
+      "title": "All my projects are on GitHub",
+      "text": "Code, history and README files for my projects live in one place.",
+      "link": "Open github.com/Assan-Bakhyt"
+    }
+  },
+  "life": {
+    "title": "Achievements — hobbies and activities of Bakhyt Assan",
+    "description": "Achievements, hobbies and extracurricular activities of Bakhyt Assan: futsal, a FinTech hackathon, certificates and the KBTU dormitory student council.",
+    "h1": "Achievements",
+    "lead": "What I have earned, what I play outside of code, and my guild.",
+    "achievementsTitle": "Achievements unlocked",
+    "achievements": [
+      {
+        "sprite": "trophy",
+        "name": "3rd place — Winter Futsal Championship of the Republic of Kazakhstan",
+        "meta": "2019 · with MFK SDYUSSHOR Saran"
+      },
+      {
+        "sprite": "laptop",
+        "name": "BCC-HUB x MNU FinTech Hackathon",
+        "meta": "November 2026 · team member: I designed the architecture of our AI agent ReqCheck and tested it against the requirements"
+      },
+      {
+        "sprite": "scroll",
+        "name": "Certificate: AI Fundamentals",
+        "meta": "Google"
+      },
+      {
+        "sprite": "scroll",
+        "name": "Certificate: Computer Networks Essentials",
+        "meta": "Cisco Networking Academy"
+      }
+    ],
+    "sideTitle": "Side quests",
+    "side": [
+      {
+        "sprite": "ball",
+        "name": "Football",
+        "text": "From 2017 I played football competitively: I started with the team Zhastar and travelled to tournaments and national championships. In 2019 I was invited to MFK SDYUSSHOR Saran, and that winter we took 3rd place in futsal."
+      },
+      {
+        "sprite": "book",
+        "name": "Reading",
+        "text": "I read books."
+      },
+      {
+        "sprite": "heart",
+        "name": "Anime",
+        "text": "I watch anime."
+      }
+    ],
+    "guildTitle": "Guild",
+    "guild": [
+      {
+        "sprite": "star",
+        "name": "Vice-president, KBTU dormitory student council",
+        "text": "Academic year 2026–2027. I take part in key decisions and plan events and projects for students who live in the dormitory."
+      }
+    ]
+  },
+  "plans": {
+    "title": "Quest log — plans of Bakhyt Assan",
+    "description": "Study and career plans of Bakhyt Assan: growing into a QA engineer, building OneStep and an internship in QA, backend or AI engineering in summer 2027.",
+    "h1": "Quest log",
+    "lead": "Quests I am working on now and the one that comes next.",
+    "statusLabel": "Status",
+    "quests": [
+      {
+        "status": "Active",
+        "kind": "active",
+        "name": "Grow into a QA engineer",
+        "text": "I practise testing software against its requirements in my courses and in projects such as ReqCheck and Quat Gym."
+      },
+      {
+        "status": "Active",
+        "kind": "active",
+        "name": "Build OneStep",
+        "text": "My education platform for UNT preparation is in development."
+      },
+      {
+        "status": "Planned",
+        "kind": "planned",
+        "name": "Internship — summer 2027",
+        "text": "In QA, Java & Spring backend or AI engineering."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Save point — contact Bakhyt Assan",
+    "description": "Contact Bakhyt Assan by email, LinkedIn or GitHub, or leave a message through the form. No phone number, no tracking.",
+    "h1": "Save point",
+    "lead": "Leave a message and I will reply by email.",
+    "linksTitle": "Professional links",
+    "emailLabel": "Email",
+    "linkedinLabel": "LinkedIn",
+    "githubLabel": "GitHub",
+    "formTitle": "Message",
+    "form": {
+      "hint": "All three fields are required. The button opens your email app with the message ready to send.",
+      "name": "Your name",
+      "email": "Your email",
+      "message": "Message",
+      "submit": "Save and send",
+      "errName": "Enter your name.",
+      "errEmailEmpty": "Enter your email.",
+      "errEmailFormat": "Check the email: it needs an @ sign and a domain, for example gmail.com.",
+      "errMessage": "Write at least 10 characters.",
+      "sent": "Your email app is opening. If nothing happens, write to asanbahit@gmail.com.",
+      "subject": "Message from your website"
+    },
+    "privacyTitle": "Privacy",
+    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you."
+  },
+  "notFound": {
+    "text": "This page was not found.",
+    "continue": "Continue — home page"
+  }
+}

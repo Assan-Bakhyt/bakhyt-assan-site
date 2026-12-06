@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakhyt Assan — Information Systems student at KBTU</title>
+<meta name="description" content="Personal website of Bakhyt Assan, a 3rd-year Information Systems student at KBTU who is growing into a QA engineer. Built as a small pixel-art game.">
+<link rel="alternate" hreflang="kk" href="../kk/index.html">
+<link rel="alternate" hreflang="ru" href="../ru/index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="icon" href="../assets/sprites/star.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/fonts.css">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/layout.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<script src="../assets/js/feature-resume.js" defer></script>
+<script src="../assets/js/feature-bug-hunt.js" defer></script>
+<script src="../assets/js/feature-toasts.js" defer></script>
+</head>
+<body class="page-index">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="hud">
+  <div class="hud__bar">
+    <a class="hud__home" href="index.html"><img class="sprite" src="../assets/sprites/avatar.svg" alt="" width="32" height="32" aria-hidden="true"><span>Bakhyt Assan</span></a>
+    <ul class="lang-switch" aria-label="Language">
+    <li><a href="../kk/index.html" hreflang="kk" lang="kk"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></a></li>
+    <li><a href="../ru/index.html" hreflang="ru" lang="ru"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></a></li>
+    <li><a href="../en/index.html" hreflang="en" lang="en" aria-current="true"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></a></li>
+    </ul>
+  </div>
+  <nav class="hud__nav" aria-label="Main navigation">
+    <ol>
+    <li><a href="index.html" aria-current="page"><span class="nav__game">Start</span><span class="nav__plain">Home</span></a></li>
+    <li><a href="education.html"><span class="nav__game">Levels</span><span class="nav__plain">Education</span></a></li>
+    <li><a href="portfolio.html"><span class="nav__game">Inventory</span><span class="nav__plain">Subjects &amp; projects</span></a></li>
+    <li><a href="life.html"><span class="nav__game">Achievements</span><span class="nav__plain">Hobbies &amp; activities</span></a></li>
+    <li><a href="plans.html"><span class="nav__game">Quest log</span><span class="nav__plain">Plans</span></a></li>
+    <li><a href="contact.html"><span class="nav__game">Save point</span><span class="nav__plain">Contact</span></a></li>
+    </ol>
+  </nav>
+</header>
+<main id="main" class="screen screen--title">
+  <section class="title-screen" aria-labelledby="page-title">
+    <div class="title-screen__art">
+      <img class="sprite portrait" src="../assets/sprites/avatar.svg" alt="Pixel-art avatar of Bakhyt Assan" width="128" height="128">
+      <a class="resume" href="portfolio.html" data-resume-open aria-haspopup="dialog" title="Open the resume">
+        <img class="sprite resume__sprite" src="../assets/sprites/resume.svg" alt="" width="80" height="80" aria-hidden="true">
+        <span class="resume__caption">Resume</span>
+      </a>
+    </div>
+    <h1 id="page-title" class="title-screen__name">Bakhyt Assan</h1>
+    <p class="title-screen__role">Information Systems, KBTU, 3rd year</p>
+    <p class="title-screen__intro">I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: Claude Code, LLM APIs and AI-agent architecture.</p>
+    <p><a class="btn btn--start" href="education.html"><span class="btn__cursor" aria-hidden="true">▶</span> Press start</a></p>
+  </section>
+
+  <dialog class="dialog" id="resume-dialog" aria-labelledby="resume-title">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 id="resume-title">Resume</h2>
+        <button class="btn btn--small" type="button" data-resume-close>Close</button>
+      </div>
+      <dl class="cv">
+      <div><dt>Study</dt><dd>Information Systems, Kazakh-British Technical University (KBTU), 2024 – present, 3rd year</dd></div>
+      <div><dt>Goal</dt><dd>Internship in QA, Java &amp; Spring backend or AI engineering in summer 2027; long term — QA engineer</dd></div>
+      <div><dt>What I do</dt><dd>Test software against its requirements, design the architecture of AI agents, build with Python (Django, FastAPI, Streamlit, pandas) and React</dd></div>
+      <div><dt>AI tools</dt><dd>Claude Code, LLM APIs, automating tasks with AI</dd></div>
+      <div><dt>Projects</dt><dd>ReqCheck, OneStep, Quat Gym, Gradecast, Pension Fund Evaluator and Smart Campus Room Availability Checker</dd></div>
+      <div><dt>Also</dt><dd>Vice-president of the KBTU dormitory student council; 3rd place at the Winter Futsal Championship of Kazakhstan (2019)</dd></div>
+      </dl>
+      <p class="dialog__links"><a href="portfolio.html">See all items in the Inventory</a> <a href="contact.html">Go to the save point</a></p>
+    </div>
+  </dialog>
+
+  <section class="panel qa-zone" aria-labelledby="qa-title" data-achievement="QA zone"
+    data-bug-hunt data-sprite="../assets/sprites/bug.svg" data-counter="Bugs caught: {n} of {total}"
+    data-done="QA achievement: all tests passed" data-bug="Catch bug {n}" hidden>
+    <h2 id="qa-title" tabindex="-1">QA zone</h2>
+    <p>Five bugs got into this screen. Catch them by clicking, or with Tab and Enter. You can also just ignore them.</p>
+    <div class="bug-field" data-bug-field></div>
+    <p class="bug-status" data-bug-status aria-live="polite"></p>
+  </section>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <p>© 2026 Bakhyt Assan</p>
+    <p>Built with Claude Code as a TSIS #01 project at KBTU</p>
+    <p><a href="contact.html#privacy">Privacy</a></p>
+  </div>
+</footer>
+<div class="toast-region" data-toast-region data-prefix="Achievement unlocked:" aria-live="polite"></div>
+</body>
+</html>

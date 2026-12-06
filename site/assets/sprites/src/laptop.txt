@@ -1,0 +1,16 @@
+# Laptop — projects
+# Original pixel art for Bakhyt Assan's TSIS #01 site.
+. transparent
+K #1b1440
+C #5ce1e6
+G #a9acd9
+---
+..KKKKKKKK..
+..KCCCCCCK..
+..KCKKKCCK..
+..KCCKKKCK..
+..KCCCCCCK..
+..KKKKKKKK..
+.KGGGGGGGGK.
+KGGGGGGGGGGK
+KKKKKKKKKKKK

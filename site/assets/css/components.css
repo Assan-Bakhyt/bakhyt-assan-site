@@ -1,0 +1,428 @@
+/* Components: panels, buttons, badges and every game screen. */
+
+/* ---------- Panel: notched pixel border (no corner pixels) + hard shadow ---------- */
+.panel,
+.slot,
+.item,
+.card,
+.quest,
+.level__body,
+.dialog__inner {
+  position: relative;
+  padding: var(--s-6);
+  background: var(--panel);
+  box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(-1 * var(--px)) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line),
+    calc(3 * var(--px)) calc(3 * var(--px)) 0 0 var(--outline);
+}
+
+/* ---------- Buttons: press down on :active ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  line-height: 1.4;
+  color: var(--bg-deep);
+  background: var(--gold);
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--px) var(--px) 0 0 var(--outline);
+}
+
+.btn:hover { color: var(--bg-deep); background: #ffe58f; }
+.btn:active { transform: translate(var(--px), var(--px)); box-shadow: none; }
+
+.btn--small { font-size: 1.125rem; padding: var(--s-1) var(--s-3); }
+
+/* Blinking start cursor: 1 blink per second, hard steps. */
+.btn--start .btn__cursor { animation: blink 1s steps(1, end) infinite; }
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- Badges (status is text, colour only supports it) ---------- */
+.badge {
+  display: inline-block;
+  margin: var(--s-2) 0 0;
+  padding: 0 var(--s-2);
+  font-family: var(--font-hud);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--bg-deep);
+  background: var(--ink-dim);
+}
+.badge--done { background: var(--mint); }
+.badge--active { background: var(--gold); }
+.badge--planned { background: var(--cyan); }
+.badge--locked { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 2px var(--locked); }
+
+/* Shared meta lists inside cards */
+.meta { display: grid; gap: var(--s-1); margin-top: var(--s-3); font-size: var(--fs-small); }
+.meta div { display: grid; grid-template-columns: minmax(7.5em, auto) 1fr; gap: var(--s-2); }
+/* Narrow inventory slots: label and value flow on one line and wrap by words. */
+.slot .meta div { display: flex; flex-wrap: wrap; gap: 0 0.5em; }
+.slot .meta dt::after { content: ":"; }
+
+/* ---------- Title screen ---------- */
+.screen--title { padding-top: var(--s-8); }
+
+.title-screen { text-align: center; }
+.title-screen p { margin-inline: auto; }
+
+.title-screen__art {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: var(--s-12);
+  margin-bottom: var(--s-6);
+}
+
+.screen--start .portrait { margin-inline: auto; }
+.portrait--photo {
+  object-fit: cover;
+  image-rendering: auto;
+  box-shadow: 0 0 0 var(--px) var(--gold), var(--s-2) var(--s-2) 0 var(--px) var(--outline);
+}
+
+.title-screen__name {
+  font-size: clamp(1.75rem, 1rem + 4vw, 3.25rem);
+  margin-bottom: var(--s-3);
+}
+
+.title-screen__role {
+  font-family: var(--font-hud);
+  font-size: 1.5rem;
+  color: var(--mint);
+}
+
+.title-screen__intro { color: var(--ink-dim); margin-bottom: var(--s-8); }
+
+/* Floating resume (FR-11): stepped float, only transform changes. */
+.resume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.resume__sprite { animation: float var(--float-time) steps(6) infinite alternate; }
+.resume:hover .resume__sprite { animation-play-state: paused; }
+
+.resume__caption {
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-12px); }
+}
+
+/* ---------- Resume dialog ---------- */
+.dialog {
+  width: min(640px, calc(100% - 2 * var(--s-4)));
+  max-height: calc(100% - 2 * var(--s-4));
+  padding: var(--px);
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+}
+
+.dialog::backdrop { background: rgba(4, 6, 26, 0.8); }
+
+.dialog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s-4);
+}
+
+.cv { display: grid; gap: var(--s-3); margin: var(--s-2) 0 var(--s-6); }
+.cv div { display: grid; grid-template-columns: 9em 1fr; gap: var(--s-3); }
+.cv dt { font-family: var(--font-hud); font-size: 1.125rem; color: var(--gold); }
+
+.dialog__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); }
+
+@media (max-width: 520px) {
+  .cv div { grid-template-columns: 1fr; gap: 0; }
+  .title-screen__art { gap: var(--s-6); }
+}
+
+/* ---------- QA zone / bug hunt (FR-13) ---------- */
+.qa-zone { margin-top: var(--s-16); }
+
+.bug-field {
+  position: relative;
+  height: 128px;
+  margin: var(--s-4) 0;
+  background:
+    repeating-linear-gradient(90deg, var(--line) 0 var(--px), transparent var(--px) var(--s-8)) 0 0 / 100% var(--px) no-repeat,
+    repeating-linear-gradient(90deg, var(--line) 0 var(--px), transparent var(--px) var(--s-8)) 0 100% / 100% var(--px) no-repeat,
+    var(--bg-deep);
+  overflow: hidden;
+}
+
+.bug {
+  position: absolute;
+  top: 36px;
+  left: var(--x, 0);
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  animation: wander 7s steps(14) var(--delay, 0s) infinite alternate;
+}
+
+.bug img { display: block; image-rendering: pixelated; }
+
+@keyframes wander {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(16px, -24px); }
+  50% { transform: translate(36px, 16px); }
+  75% { transform: translate(12px, 28px); }
+  100% { transform: translate(40px, -16px); }
+}
+
+.bug-status {
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  color: var(--mint);
+}
+
+.qa-zone.is-cleared .bug-field {
+  background: var(--bg-deep) url("../sprites/trophy.svg") center / 72px 72px no-repeat;
+}
+
+/* ---------- Levels (education) ---------- */
+.levels { position: relative; display: grid; gap: var(--s-8); }
+
+/* Dotted pixel path that links the levels */
+.levels::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 40px;
+  left: 38px;
+  width: var(--px);
+  background: repeating-linear-gradient(var(--gold) 0 var(--px), transparent var(--px) calc(3 * var(--px)));
+}
+
+.level {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.level__sprite { position: relative; background: var(--bg-night); }
+
+.level__num {
+  margin-bottom: var(--s-1);
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  color: var(--ink-dim);
+}
+
+.level__name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  color: var(--ink);
+  margin-bottom: var(--s-1);
+}
+
+.level__meta { color: var(--ink-dim); margin-bottom: 0; }
+.level--locked .level__sprite { opacity: 0.6; }
+
+@media (max-width: 520px) {
+  .level { grid-template-columns: 1fr; gap: var(--s-3); }
+  .levels::before { display: none; }
+}
+
+/* ---------- Inventory ---------- */
+.slot__sprite,
+.item__sprite,
+.card__sprite,
+.quest__sprite,
+.panel__sprite,
+.github-card__sprite { flex: none; }
+
+.slot__sprite { margin-bottom: var(--s-3); }
+
+.slot__code {
+  margin-bottom: var(--s-1);
+  font-family: var(--font-hud);
+  font-size: 1.125rem;
+  color: var(--gold);
+}
+
+.slot__name { font-size: var(--fs-body); }
+.slot__note { margin-top: var(--s-2); color: var(--ink-dim); font-size: var(--fs-small); }
+.slot--active { box-shadow:
+    0 calc(-1 * var(--px)) 0 0 var(--gold),
+    0 var(--px) 0 0 var(--gold),
+    calc(-1 * var(--px)) 0 0 0 var(--gold),
+    var(--px) 0 0 0 var(--gold),
+    calc(3 * var(--px)) calc(3 * var(--px)) 0 0 var(--outline); }
+
+.item__sprite { position: absolute; top: var(--s-6); right: var(--s-6); }
+.item__name { font-size: 1.125rem; padding-right: 64px; color: var(--gold); }
+.item__kind { font-family: var(--font-hud); font-size: 1.125rem; color: var(--mint); margin-bottom: var(--s-3); }
+
+.github-card { display: flex; gap: var(--s-6); align-items: flex-start; }
+
+/* ---------- Cards (achievements) and quests ---------- */
+.card,
+.quest { display: flex; gap: var(--s-4); align-items: flex-start; }
+
+.card__name,
+.quest__name { font-size: 1.125rem; color: var(--ink); }
+
+.quests { display: grid; gap: var(--s-6); max-width: 760px; }
+.quest__name { font-family: var(--font-body); font-weight: 700; line-height: 1.4; margin: var(--s-2) 0; }
+.quest .badge { margin-top: 0; }
+
+@media (max-width: 420px) {
+  .card, .quest, .github-card { flex-direction: column; }
+}
+
+/* ---------- Save point: links and form ---------- */
+.panel__sprite { margin-bottom: var(--s-4); }
+
+.links { display: grid; gap: var(--s-4); }
+.links li { display: grid; }
+.links__label { font-family: var(--font-hud); font-size: 1.125rem; color: var(--ink-dim); }
+.links a { overflow-wrap: anywhere; }
+
+.form { display: grid; gap: var(--s-4); }
+.form__hint { color: var(--ink-dim); font-size: var(--fs-small); }
+
+.field { display: grid; gap: var(--s-1); }
+.field label { font-family: var(--font-hud); font-size: var(--fs-hud); color: var(--gold); }
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-deep);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.field textarea { resize: vertical; min-height: 140px; }
+.field input:focus-visible,
+.field textarea:focus-visible { outline-offset: 0; }
+.field [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--red); }
+
+.field__error { margin: 0; color: var(--red); font-size: var(--fs-small); }
+.field__error::before { content: "✖ "; }
+
+.form .btn { justify-self: start; }
+.form__status { color: var(--mint); margin: 0; }
+
+.privacy p { color: var(--ink-dim); }
+
+/* ---------- Achievement toasts (FR-12) ---------- */
+.toast-region {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 20;
+  max-width: min(360px, calc(100% - 2 * var(--s-4)));
+  pointer-events: none;
+}
+
+.toast {
+  margin: 0;
+  padding: var(--s-3) var(--s-4) var(--s-3) 64px;
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  line-height: 1.3;
+  color: var(--ink);
+  background: var(--panel-raised) url("../sprites/trophy.svg") var(--s-4) center / 36px 36px no-repeat;
+  box-shadow: 0 0 0 var(--px) var(--gold), var(--s-2) var(--s-2) 0 var(--px) var(--outline);
+  animation: toast-in 240ms steps(3) both;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ---------- Start screen (root index) and GAME OVER ---------- */
+.screen--start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s-4);
+}
+
+.start-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-1) var(--s-4);
+  font-family: var(--font-hud);
+  font-size: var(--fs-hud);
+  color: var(--ink-dim);
+}
+
+.start-menu { display: grid; gap: var(--s-3); margin: var(--s-4) 0; }
+
+.start-menu a {
+  display: block;
+  min-width: 260px;
+  padding: var(--s-2) var(--s-6) var(--s-2) var(--s-12);
+  font-family: var(--font-pixel);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  text-align: left;
+  text-decoration: none;
+  color: var(--ink);
+  position: relative;
+}
+
+/* The ▶ cursor shows on the item under the mouse or keyboard focus. */
+.start-menu a::before {
+  content: "▶";
+  position: absolute;
+  left: var(--s-4);
+  color: var(--gold);
+  visibility: hidden;
+}
+
+.start-menu a:hover,
+.start-menu a:focus-visible { color: var(--gold); outline: none; box-shadow: inset 0 0 0 var(--px) var(--gold); }
+.start-menu a:hover::before,
+.start-menu a:focus-visible::before { visibility: visible; animation: blink 1s steps(1, end) infinite; }
+
+.start-menu a { text-transform: uppercase; }
+.start-menu:not(:hover):not(:focus-within) li:first-child a::before { visibility: visible; }
+
+.start-help { font-family: var(--font-hud); font-size: var(--fs-hud); color: var(--ink-dim); }
+
+.game-over { font-size: clamp(2rem, 1rem + 6vw, 4rem); color: var(--red); margin: 0; }
+
+.continue-list { display: grid; gap: var(--s-6); margin-top: var(--s-4); }
+.continue-list p { margin: 0 auto var(--s-2); }
