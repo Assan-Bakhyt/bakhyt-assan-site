@@ -223,6 +223,7 @@ def tc12(ctx):
         text = p.inner_text("#privacy")
         check(words[lang] in text and len(text) > 200, f"{lang}: privacy statement incomplete")
         check(p.locator('a[href^="tel:"]').count() == 0, f"{lang}: phone link present")
+        check(p.locator('a[href="https://t.me/Sandew"]').count() == 1, f"{lang}: Telegram link missing")
 
 
 @test("TC-13", "Achievement toast: appears on scroll, is announced politely, not repeated", "AC-13, FR-12")
@@ -363,12 +364,35 @@ def tc29(ctx):
     check(btn.get_attribute("aria-label") == "Switch to dark theme", f"label: {btn.get_attribute('aria-label')}")
     btn.focus()
     p.keyboard.press("Enter")
+    # DEF-07: the theme now changes inside a View Transition, i.e. one frame later
+    p.wait_for_function("document.documentElement.dataset.theme === 'dark'", timeout=3000)
+    p.wait_for_timeout(800)                  # let the 0.7 s circle finish before reading colours
     check(theme() == "dark", "switch did not change the theme")
     bg = p.evaluate("getComputedStyle(document.body).backgroundColor")
     check(bg == "rgb(13, 16, 48)", f"dark colours not applied: {bg}")
     p.goto(f"{ctx.base}/ru/contact.html")
     check(theme() == "dark", "choice not kept on another page")
     check(p.get_attribute("[data-theme-toggle]", "aria-label") == "Включить светлую тему", "label not translated")
+    check(not p.errors, f"console errors: {p.errors}")
+
+
+@test("TC-30", "Motion: background and resume keep moving; the pause button stops them and is remembered", "AC-19, FR-16")
+def tc30(ctx):
+    p = ctx.page("ru/index.html")
+    p.wait_for_timeout(2500)              # longer than one 2 s cycle: still moving
+    running = p.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
+    check(running >= 13, f"only {running} animations running after 2.5 s (12 icons + resume expected)")
+    btn = p.locator("[data-motion-toggle]")
+    check(btn.get_attribute("aria-label") == "Остановить анимацию", f"label: {btn.get_attribute('aria-label')}")
+    btn.focus()
+    p.keyboard.press("Enter")
+    check(p.evaluate("document.documentElement.dataset.motion") == "paused", "not paused")
+    p.wait_for_timeout(100)
+    running = p.evaluate("document.getAnimations().filter(a => a.playState === 'running').length")
+    check(running == 0, f"{running} animations still running after pause")
+    p.goto(f"{ctx.base}/en/education.html")
+    check(p.evaluate("document.documentElement.dataset.motion") == "paused", "pause not kept on another page")
+    check(p.get_attribute("[data-motion-toggle]", "aria-label") == "Play animation", "label not switched")
     check(not p.errors, f"console errors: {p.errors}")
 
 
