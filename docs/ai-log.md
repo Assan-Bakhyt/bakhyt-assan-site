@@ -290,16 +290,16 @@ The same text is stored in `docs/initial-prompt.md` (Task 4 "exact initial promp
 1. Copied `frontend-design` into `.claude/skills/`; found that no photo had arrived.
 2. Drew 15 original ASCII sprites; wrote all site text in `content/{kk,ru,en}.json`;
    wrote `tools/build.py` (generates 18 language pages + start menu + 404),
-   4 CSS files, 5 JS feature modules, `.htaccess`, `robots.txt` → commit `18c412a`.
+   4 CSS files, 5 JS feature modules, `.htaccess`, `robots.txt` → commit `a6e05fc`.
 3. Checked: `check_i18n.py` (fixed one untranslated list), `html-validate` 0 errors,
    `privacy_scan.py` 0 HIGH (reworded two rule texts), screenshots at 360/1280 px
    (fixed resume position, slot overflow, bug overflow, star brightness).
 4. Wrote 22 Playwright tests incl. axe-core and Firefox/WebKit (`tests/run_tests.py`):
    first run 19/22 → DEF-01 (real: Kazakh intro below the fold at 360 px, fixed in
-   `da01882`), DEF-02 (test too strict, fixed), axe injection crash (fixed) → 22/22
-   (`af670f9`).
+   `e63758e`), DEF-02 (test too strict, fixed), axe injection crash (fixed) → 22/22
+   (`f44104f`).
 5. Wrote design, diagrams, wireframes, glossary, tests, traceability, defects,
-   security, README, launch template (`39ff33a`).
+   security, README, launch template (`d1733c2`).
 
 Full response → `docs/ai-transcripts/AI-02.md` (export with `/export`).
 
@@ -414,20 +414,20 @@ corrected finding has its own commit:
 
 | Commit | Findings |
 |---|---|
-| `94331cc` | R-10 |
-| `41e0b7c` | R-16 |
-| `ff9a2ad` | R-11 |
-| `be5f7d5` | R-09 |
-| `02a07e4` | R-12 |
-| `fdabc44` | R-13 |
-| `6788456` | R-14 |
-| `d332075` | R-06 |
-| `d4d4300` | R-07 |
-| `71e1728` | R-20 |
-| `6af0d41` | R-01, R-05, R-15 |
-| `83ba151` | R-04 |
-| `f2d6a91` | R-03 |
-| `0c84a2a` | DEF-06 |
+| `5035d28` | R-10 |
+| `19adb93` | R-16 |
+| `c50d16f` | R-11 |
+| `5659d0f` | R-09 |
+| `196ae43` | R-12 |
+| `d1fecab` | R-13 |
+| `29c5934` | R-14 |
+| `bff39a5` | R-06 |
+| `77233a5` | R-07 |
+| `7fedf3f` | R-20 |
+| `9430bea` | R-01, R-05, R-15 |
+| `e5af8fb` | R-04 |
+| `d5e056b` | R-03 |
+| `187b98c` | DEF-06 |
 
 Decisions were proposed and applied by the AI under the student's delegation. They are
 marked for the student's confirmation in `docs/agentic-review.md`.

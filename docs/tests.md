@@ -32,7 +32,7 @@
 | TC-01 | AC-03, FR-01 | Open `/index.html`, press ↓, press Enter | First item "Қазақша" focused; `/kk/index.html` opens with `lang="kk"` | As expected | Pass |
 | TC-02 | AC-04, FR-10 | Open `/ru/education.html`, click ENG | `/en/education.html` opens, ENG has `aria-current` | As expected | Pass |
 | TC-03 | AC-05 | JS disabled; open `/index.html`; click РУС | Three links `kk/ ru/ en/index.html`; Russian home opens | As expected | Pass |
-| TC-04 | AC-01, FR-02 | 360×740; open `/{kk,ru,en}/index.html`; measure name, role, intro | All three end above 740 px | First run: kk intro ended at 848 px → **DEF-01**; after fix `da01882`: as expected | Pass (retest) |
+| TC-04 | AC-01, FR-02 | 360×740; open `/{kk,ru,en}/index.html`; measure name, role, intro | All three end above 740 px | First run: kk intro ended at 848 px → **DEF-01**; after fix `e63758e`: as expected | Pass (retest) |
 | TC-05 | AC-02, FR-11 | Click resume; check focus; Esc; press Space; click Close | Dialog opens with focus inside; Esc closes, focus back on resume; Space opens; Close closes | As expected | Pass |
 | TC-06 | AC-06, NFR-02 | In each language click all six HUD links | Each page opens in one click, marked current; title differs per language; description present | As expected | Pass |
 | TC-07 | AC-07, FR-03, NFR-04 | Read Education text; scan all 18 pages | School No. 12, Karaganda Region, 2024, IS, 3rd year present; no "GPA", "/4.0" anywhere | As expected | Pass |
