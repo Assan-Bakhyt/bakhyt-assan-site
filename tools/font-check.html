@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<title>Font check: Kazakh / Russian / English</title>
+<!-- Local test page: proves the self-hosted fonts render Kazakh letters.
+     Open via: python3 -m http.server 8000  then  http://localhost:8000/tools/font-check.html -->
+<link rel="stylesheet" href="../site/assets/css/fonts.css">
+<style>
+  body { background: #0d1030; color: #e6e6ff; margin: 24px; }
+  p { margin: 0 0 4px; font-size: 20px; line-height: 1.6; }
+  small { display: block; font: 14px/1.4 monospace; color: #a9acd9; margin: 16px 0 4px; }
+  .ps { font-family: 'Press Start 2P', monospace; color: #ffd65c; }
+  .t5 { font-family: 'Tiny5', monospace; color: #5ce1e6; font-size: 24px; }
+  .px { font-family: 'IBM Plex Mono', monospace; }
+  .b { font-weight: 700; }
+</style>
+</head>
+<body>
+  <small>Press Start 2P 400</small>
+  <p class="ps">Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі</p>
+  <p class="ps">Привет — Hello — Сәлем</p>
+  <small>Tiny5 400</small>
+  <p class="t5">Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі — Привет — Hello</p>
+  <small>IBM Plex Mono 400</small>
+  <p class="px">Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі — Привет — Hello</p>
+  <small>IBM Plex Mono 700</small>
+  <p class="px b">Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі — Привет — Hello</p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Node / npm (fonts are installed in a temp folder, never here)
+node_modules/
+package.json
+package-lock.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local symlinks created by the skills CLI for other agents (absolute paths, machine-specific)
+.aider-desk/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/

@@ -1,0 +1,19 @@
+# Small bug for the QA "bug hunt" easter egg — example sprite (original)
+. transparent
+K #b8f5d0
+G #5ce1a0
+D #2a9d6e
+W #ffffff
+---
+..K......K..
+...K....K...
+....KKKK....
+...KGGGGK...
+.KKGWGGWGKK.
+K.KGGGGGGK.K
+..KDGGGGDK..
+.KKDGDDGDKK.
+K.KGGDDGGK.K
+..KDGGGGDK..
+...KKKKKK...
+..K......K..

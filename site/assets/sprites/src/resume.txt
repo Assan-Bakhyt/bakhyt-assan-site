@@ -1,0 +1,26 @@
+# Floating resume document — example sprite (original, drawn for this project)
+# Redraw or recolor freely; keep it original.
+. transparent
+K #1b1440
+W #f4f1e8
+G #c9c3b5
+B #5c6bc0
+Y #ffd65c
+R #e43b44
+---
+...KKKKKKKKK....
+...KWWWWWWWKK...
+...KWBBBBWWKYK..
+...KWWWWWWWKKKK.
+...KWBBBBBBBWGK.
+...KWWWWWWWWWGK.
+...KWBBBBBBBBGK.
+...KWWWWWWWWWGK.
+...KWBBBBBWWWGK.
+...KWWWWWWWWWGK.
+...KWBBBBBBBWGK.
+...KWWWWWWWRRGK.
+...KWWWWWWRYYRK.
+...KGGGGGGGRRGK.
+...KKKKKKKKKKKK.
+................
