@@ -33,9 +33,13 @@
       ]
     },
     "footerCopy": "© 2026 Bakhyt Assan",
-    "footerBuilt": "Built with Claude Code as a TSIS #01 project at KBTU",
+    "footerBuilt": "A TSIS #01 project at KBTU",
     "footerPrivacy": "Privacy",
-    "toastPrefix": "Achievement unlocked:"
+    "toastPrefix": "Achievement unlocked:",
+    "theme": {
+      "toLight": "Switch to light theme",
+      "toDark": "Switch to dark theme"
+    }
   },
   "index": {
     "title": "Bakhyt Assan — Information Systems student at KBTU",
@@ -43,7 +47,7 @@
     "h1": "Bakhyt Assan",
     "avatarAlt": "Pixel-art avatar of Bakhyt Assan",
     "role": "Information Systems, KBTU, 3rd year",
-    "intro": "I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: Claude Code, LLM APIs and AI-agent architecture.",
+    "intro": "I test, design and build software, and I am growing into a QA engineer. I am confident in AI-assisted development: LLM APIs and AI-agent architecture.",
     "start": "Press start",
     "resumeCaption": "Resume",
     "resumeOpen": "Open the resume",
@@ -65,7 +69,7 @@
         ],
         [
           "AI tools",
-          "Claude Code, LLM APIs, automating tasks with AI"
+          "LLM APIs, automating tasks with AI"
         ],
         [
           "Projects",
@@ -79,12 +83,45 @@
       "more": "See all items in the Inventory",
       "contact": "Go to the save point"
     },
-    "qa": {
-      "title": "QA zone",
-      "text": "Five bugs got into this screen. Catch them by clicking, or with Tab and Enter. You can also just ignore them.",
-      "counter": "Bugs caught: {n} of {total}",
-      "done": "QA achievement: all tests passed",
-      "bug": "Catch bug {n}"
+    "timeline": {
+      "title": "Timeline",
+      "text": "My journey, year by year.",
+      "prev": "Previous",
+      "next": "Next",
+      "planned": "planned",
+      "events": [
+        {
+          "date": "2017",
+          "tag": "Sport",
+          "label": "Started football with the team Zhastar"
+        },
+        {
+          "date": "2019",
+          "tag": "Sport",
+          "label": "MFK SDYUSSHOR Saran: 3rd place in national futsal"
+        },
+        {
+          "date": "2024",
+          "tag": "Study",
+          "label": "Finished school No. 12 and entered KBTU"
+        },
+        {
+          "date": "2026–2027",
+          "tag": "Community",
+          "label": "Vice-president, dormitory student council"
+        },
+        {
+          "date": "Nov 2026",
+          "tag": "IT",
+          "label": "FinTech hackathon: AI agent ReqCheck"
+        },
+        {
+          "date": "Summer 2027",
+          "tag": "Quest",
+          "label": "Internship in QA, backend or AI",
+          "future": true
+        }
+      ]
     }
   },
   "education": {
@@ -106,7 +143,8 @@
         "name": "KBTU — Kazakh-British Technical University",
         "meta": "Information Systems · 2024 – present · 3rd year",
         "status": "In progress",
-        "kind": "active"
+        "kind": "active",
+        "logo": "kbtu"
       },
       {
         "sprite": "flag",
@@ -357,7 +395,7 @@
       "subject": "Message from your website"
     },
     "privacyTitle": "Privacy",
-    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you."
+    "privacy": "This site itself sets no cookies and uses no analytics or trackers (the free hosting provider may set one technical cookie to protect against bots), and loads nothing from other websites. The contact form does not send or store your data: it only opens your own email app with the message filled in, and you decide whether to send it. Your email is used only to reply to you. Your theme choice (light or dark) is remembered only in your browser (localStorage) and is never sent anywhere."
   },
   "notFound": {
     "text": "This page was not found.",

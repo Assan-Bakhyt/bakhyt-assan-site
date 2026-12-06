@@ -13,6 +13,7 @@ __pycache__/
 
 # Original portrait photo: kept out of git, only the 48x48 pixel version is published
 Gemini_Generated_Image_*
+/images.png
 /photo-original.*
 
 # OS / editor
