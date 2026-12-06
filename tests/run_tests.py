@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "portfolio", "life", "plans", "contact"]
 RESULTS = []
+CONTENT = {l: __import__("json").loads((ROOT / "content" / f"{l}.json").read_text(encoding="utf-8")) for l in LANGS}
 
 
 def test(tc_id, title, covers):
@@ -153,7 +154,11 @@ def tc08(ctx):
         for i in range(6):
             it = items.nth(i)
             check(it.locator(".item__name").inner_text().strip() != "", f"{lang}: project {i} without name")
-            check(it.locator("dd").count() >= 2, f"{lang}: project {i} without role/stack")
+            labels = it.locator("dt").all_inner_texts()
+            lb = CONTENT[lang]["portfolio"]["labels"]
+            check(lb["role"] in labels and lb["stack"] in labels, f"{lang}: project {i} without role or stack: {labels}")
+            check(all(t.strip() for t in it.locator("dd").all_inner_texts()), f"{lang}: project {i} has an empty value")
+            check(it.locator(".item__kind").inner_text().strip() != "", f"{lang}: project {i} without team/solo")
         check(p.locator('a[href="https://github.com/Assan-Bakhyt"]').count() == 1, f"{lang}: GitHub link missing")
         check(p.locator(".slots").first.locator(".slot").count() == 8, f"{lang}: not 8 subjects")
         check("%" not in p.inner_text(".slots"), f"{lang}: percentage in subjects")
