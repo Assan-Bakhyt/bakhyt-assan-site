@@ -23,3 +23,6 @@ Thumbs.db
 
 # Duplicate skill folder created by the skills CLI (the copy Claude Code uses is .claude/skills/)
 .agents/
+
+# Upload archive for InfinityFree (rebuilt from site/ any time)
+release/
