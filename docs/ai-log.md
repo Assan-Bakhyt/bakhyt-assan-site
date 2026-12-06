@@ -2,7 +2,7 @@
 
 Coverage: planning ✓ · implementation ✓ · testing ✓ (inside AI-02) · debugging ✓ (inside AI-02; AI-10 on the deployed site) · refactoring ✓ (AI-06, icon pipeline) · review ✓ (AI-03)
 
-Entries: 10 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
+Entries: 11 / ≥ 6. Testing and debugging happened inside the AI-02 exchange; separate exchanges for testing (live), debugging and refactoring are still needed (suggested prompts at the end). Full transcripts: `docs/ai-transcripts/` (Claude Code `/export`).
 
 ---
 
@@ -812,6 +812,37 @@ Simulation: "BROKEN (old cached CSS)" without the fix, "OK (new CSS)" with it. T
 when one version is removed and passes on the build. Full suite with axe: 26 passed,
 0 failed, 3 skipped (live-only). html-validate OK, privacy 0 HIGH, i18n 0 errors.
 Still to do on the host: re-upload and check the live site (TC-23, TC-25, TC-28).
+
+### Student evaluation
+
+_To be written by the student._
+
+---
+
+## AI-11 · debugging (crooked footer)
+
+- **Date/time:** 2026-12-06, ~22:15 – 22:25 (Asia/Almaty, UTC+5)
+- **Tool / model:** Claude Code (VS Code extension) · Claude Opus 5.5 (`claude-opus-5-5`)
+- **Context given:** screenshot of the deployed footer in the light theme.
+
+### Exact prompt (verbatim)
+
+```text
+да, пушь в гитхаб
+и исправь кривость тут
+```
+
+### Response summary
+
+Two causes (DEF-09): the privacy link's tap-target padding pushed it below the other
+footer items, and the hills sprite kept its dark colour on the white light-theme footer.
+Fix: `align-items: baseline`; the hills became a CSS mask painted in `--panel` with a
+`--line` outline. Then pushed DEF-08 and DEF-09 to GitHub (student's OK in the prompt).
+
+### Verification
+
+Screenshots light/dark at 845 and 360 px; measured text bottoms equal on desktop; full suite
+with axe passed; html-validate OK.
 
 ### Student evaluation
 

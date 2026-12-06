@@ -248,12 +248,26 @@
 .tech--github    { --icon: url("../icons/tech/github.svg");    --x: 72%; --y: 24%; --delay: -1.2s; }
 
 /* ---------- Footer with a pixel steppe horizon ---------- */
+/* The hills sprite is used as a mask, so they are painted in the theme's panel colour and
+   always melt into the footer (the sprite's own colour only matched the dark theme). Two
+   layers: a --line outline 2 px higher, then the hills themselves on top of it. */
 .footer {
+  position: relative;
   padding-top: var(--s-8);
-  background:
-    url("../sprites/hills.svg") 0 0 / 128px 32px repeat-x,
-    linear-gradient(transparent 32px, var(--panel) 32px);
+  background: linear-gradient(transparent 32px, var(--panel) 32px);
 }
+.footer::before,
+.footer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 32px;
+  -webkit-mask: url("../sprites/hills.svg") 0 0 / 128px 32px repeat-x;
+  mask: url("../sprites/hills.svg") 0 0 / 128px 32px repeat-x;
+}
+.footer::before { top: -2px; background: var(--line); }
+.footer::after { top: 0; background: var(--panel); }
 
 .footer__inner {
   max-width: var(--content);
@@ -261,6 +275,7 @@
   padding: var(--s-6) var(--s-4) var(--s-8);
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;            /* the link has tap-target padding: align the text, not the boxes */
   gap: var(--s-2) var(--s-6);
   font-size: var(--fs-small);
   color: var(--ink-dim);
